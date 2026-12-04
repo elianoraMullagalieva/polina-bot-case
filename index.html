@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кейс · юрист Полина Шумилова</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Показ кейса для записи экрана: 1) лента постеров, 2) комментарии Эли + живой бот в телефоне.
+   SF Pro — основной, JetBrains Mono — только микро. Бордо — только точки. Фон — нейтральный серый, без песка. */
+:root{
+  --bg:#FAFAFA; --bg-2:#EEEFF1; --white:#FFFFFF; --tg-bg:#E5E7EA;
+  --ink:#121314; --ink-2:#5E6166; --mute:#9A9EA4; --line:rgba(18,19,20,.11);
+  --wine:#B3202E; --me:#DCE3EC;
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --ph:min(83svh,850px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sf);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.scr{height:100svh;scroll-snap-align:start;position:relative;overflow:hidden}
+.micro{font-family:var(--mono);font-size:.74rem;letter-spacing:.01em;color:var(--mute)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--wine);margin-right:.5rem;vertical-align:1px}
+.ava{border-radius:50%;background:url(assets/elya_ava.jpg) center/cover;flex:none}
+
+/* ═════ экран 1: по центру + постеры дугой ═════ */
+.hero{display:flex;flex-direction:column;align-items:center}
+.nav{width:100%;display:flex;justify-content:space-between;align-items:center;padding:clamp(1.2rem,2.6svh,2rem) clamp(1.5rem,5vw,7rem)}
+.who{display:flex;align-items:center;gap:.8rem}
+.who .ava{width:44px;height:44px}
+.who b{display:block;font-weight:500;font-size:1rem;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:.9rem;height:52px;padding:0 1.1rem 0 1.6rem;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:.98rem;font-weight:500;letter-spacing:-.01em;transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.center{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:clamp(1rem,5svh,4.5rem)}
+.chip{display:inline-flex;align-items:center;height:38px;padding:0 1.15rem;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(18,19,20,.16);font-size:.95rem;letter-spacing:-.01em;animation:fade .8s var(--ease) both}
+.center h1{margin:clamp(1rem,2.6svh,1.8rem) 0 0;font-weight:400;font-size:clamp(3rem,1rem + 5.4vw,7.2rem);line-height:.95;letter-spacing:-.055em}
+.center h1 em{font-style:normal;color:#76797E;font-weight:400}
+.center h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.center h1 .l>span{display:block;animation:up 1s var(--ease) both}
+.center h1 .l:nth-child(2)>span{animation-delay:.12s}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cta2{display:flex;gap:4px;margin-top:clamp(1.4rem,3.4svh,2.6rem);animation:fade 1s .3s var(--ease) both}
+.cta2 button{border:0;background:var(--ink);color:#fff;height:58px;border-radius:999px;font-size:1.02rem;font-weight:500;letter-spacing:-.01em;transition:transform .25s var(--ease)}
+.cta2 .t{padding:0 2.2rem}
+.cta2 .c{width:58px;display:grid;place-items:center;font-size:1.2rem}
+.cta2:hover .c{transform:rotate(-45deg)}
+.cta2 button:active{transform:scale(.96)}
+.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;width:min(820px,86vw);margin-top:clamp(1.4rem,4svh,3.4rem);text-align:left;animation:fade 1s .45s var(--ease) both}
+.stats div:last-child{text-align:right}.stats div:nth-child(2){text-align:left}
+.stats small{display:block;font-size:.88rem;color:var(--ink-2);margin-bottom:.4rem}
+.stats b{font-size:clamp(1.15rem,.9rem + .5vw,1.5rem);font-weight:500;letter-spacing:-.025em}
+/* лента-барабан во всю ширину — из camp-site-pages/style */
+.ribbon{position:relative;width:100%;margin-top:auto;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);perspective:1300px;perspective-origin:50% 50%;padding-block:24px clamp(1.5rem,4svh,3rem);cursor:grab;touch-action:pan-y;user-select:none}
+.ribbon.drag{cursor:grabbing}
+.ribbon-track{display:flex;gap:14px;width:max-content;transform-style:preserve-3d;will-change:transform}
+.ribbon img{height:clamp(190px,19vw,300px);aspect-ratio:3/2;width:auto;object-fit:cover;border-radius:8px;backface-visibility:hidden;will-change:transform;-webkit-user-drag:none;box-shadow:0 24px 50px -30px rgba(18,19,20,.5);background:var(--bg-2)}
+/* ═════ экран 2: комментарии + телефон ═════ */
+.case{display:grid;grid-template-columns:minmax(0,560px) auto;justify-content:center;gap:clamp(2.5rem,4.5vw,5rem);align-items:center;padding:0 clamp(1.5rem,4vw,5rem)}
+.left{height:var(--ph);position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.left h2{margin:1rem 0 1.8rem;font-weight:400;font-size:clamp(2rem,1rem + 2.2vw,3.4rem);letter-spacing:-.035em;line-height:1.02}
+.left h2 em{font-style:normal;color:var(--mute)}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.6rem;height:15.5rem}
+.note{display:flex;gap:.8rem;align-items:flex-start;width:100%;animation:nin .55s var(--ease) both;transition:opacity .5s var(--ease),transform .5s var(--ease),filter .5s}
+@keyframes nin{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+.note .ava{width:42px;height:42px;margin-top:.1rem}
+.note .b{flex:1;background:var(--white);border-radius:20px 20px 20px 6px;padding:.85rem 1.15rem 1rem;box-shadow:0 18px 40px -26px rgba(18,19,20,.45)}
+.note .h{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-bottom:.25rem}
+.note .h b{font-size:.95rem;font-weight:600;letter-spacing:-.01em}
+.note p{margin:0;font-size:1.12rem;line-height:1.4;letter-spacing:-.012em;color:var(--ink)}
+.note.on .h .micro::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--wine);margin-right:.45rem;vertical-align:1px}
+.note.a1{opacity:.38;transform:scale(.96);transform-origin:left bottom;filter:grayscale(.3)}
+.note.a1 .b{box-shadow:none;background:rgba(255,255,255,.6)}
+.note.a2{opacity:.16;transform:scale(.92);transform-origin:left bottom}
+.note.a2 .b{box-shadow:none;background:rgba(255,255,255,.5)}
+.lfoot{position:absolute;left:0;bottom:0}
+.back{display:inline-flex;align-items:center;gap:.45rem;height:34px;padding:0 1rem;border-radius:999px;border:1px solid rgba(18,19,20,.16)!important;background:transparent;color:var(--ink-2);transition:border-color .25s,color .25s}
+.back:hover{border-color:var(--ink)!important;color:var(--ink)}
+
+.phone{position:relative;height:var(--ph);width:calc(var(--ph) * .4621);font-size:calc(var(--ph) * .0182);background:#111214;border-radius:3.4em;padding:.62em;box-shadow:0 50px 90px -45px rgba(18,19,20,.5),0 0 0 1px rgba(18,19,20,.25)}
+.screen{position:relative;height:100%;border-radius:2.85em;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;background:var(--tg-bg);color:var(--ink)}
+.island{position:absolute;top:.65em;left:50%;transform:translateX(-50%);width:6.6em;height:1.9em;background:#111214;border-radius:1em;z-index:3}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:1em 1.9em .3em;height:3.3em;background:#F8F9FA;font-size:.95em;font-weight:600;letter-spacing:-.01em}
+.sbar .ic{display:flex;gap:.35em;align-items:center}
+.sig{display:flex;gap:2px;align-items:flex-end;height:.7em}.sig i{width:3px;background:var(--ink);border-radius:1px}
+.sig i:nth-child(1){height:35%}.sig i:nth-child(2){height:55%}.sig i:nth-child(3){height:78%}.sig i:nth-child(4){height:100%}
+.bat{width:1.55em;height:.75em;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(18,19,20,.45);padding:2px}.bat::before{content:"";display:block;height:100%;width:80%;background:var(--ink);border-radius:1px}
+.tg-head{display:flex;align-items:center;gap:.65em;padding:1em 1em .7em;background:#F8F9FA;border-bottom:1px solid var(--line)}
+.tg-head .bk{font-size:1.55em;line-height:1;color:#2E6DB4;margin-right:.1em}
+.tg-head .av{width:2.4em;height:2.4em;border-radius:50%;background:url(assets/portrait.jpg) 50% 12%/cover no-repeat;flex:none}
+.tg-head b{display:block;font-size:.98em;font-weight:600;letter-spacing:-.01em}
+.tg-head small{font-size:.78em;color:#8C9097}
+.tg-head .rst{margin-left:auto;border:0;background:transparent;color:#2E6DB4;font-size:.8em;padding:.3em}
+.feed{overflow:auto;padding:.9em .7em 1.1em;display:flex;flex-direction:column;gap:.5em;background-color:var(--tg-bg);background-image:radial-gradient(rgba(18,19,20,.06) 1px,transparent 1.2px);background-size:18px 18px;scroll-behavior:smooth;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.day{align-self:center;font-size:.72em;background:rgba(40,44,52,.32);color:#fff;padding:.2em .6em;border-radius:999px;margin-bottom:.3em}
+.msg{display:grid;gap:4px;animation:in .34s var(--ease) both;flex:none}
+.msg.bot{align-self:flex-start;width:92%}
+.msg.me{align-self:flex-end;max-width:78%}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bub{background:var(--white);border-radius:14px 14px 14px 4px;overflow:hidden;font-size:.86em;line-height:1.42;color:#141517;box-shadow:0 1px 1px rgba(18,19,20,.08)}
+.me .bub{background:var(--me);border-radius:14px 14px 4px 14px;padding:.5em .75em}
+.bub img,.bub video{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#D3D6DB}
+.cap{padding:.55em .75em .5em;overflow-wrap:anywhere}
+.cap blockquote{margin:.35em 0;padding:.1em 0 .1em .6em;border-left:2px solid var(--wine);color:#2A2C2F}
+.cap code{font-family:var(--mono);font-size:.82em}
+.cap a{color:#2E6DB4;text-decoration:none}
+.time{display:block;text-align:right;font-size:.75em;color:#9A9EA4;margin-top:.1em}
+.doc{display:flex;gap:.7em;align-items:center;padding:.65em .75em}
+.doc i{width:2.6em;height:2.6em;border-radius:50%;background:#2E6DB4;color:#fff;font-style:normal;display:grid;place-items:center;font-family:var(--mono);font-size:.7em;flex:none}
+.doc small{display:block;color:#8C9097;font-size:.85em}
+.ikb{display:grid;gap:4px}
+.ikb .row{display:flex;gap:4px;animation:none;width:auto}
+.ikb button,.ikb a{flex:1 1 0;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#FFFFFF;color:var(--ink);border:0;border-radius:10px;box-shadow:0 1px 0 rgba(18,19,20,.10),0 1px 2px rgba(18,19,20,.06);padding:.55em .5em;font-size:.8em;font-weight:500;line-height:1.2;min-height:2.6em;transition:background .15s,color .15s,transform .12s}
+.ikb button:hover,.ikb a:hover{background:#F6F7F8}
+.ikb button:active,.ikb a:active,.rkb button:active{transform:scale(.96);background:var(--ink);color:#fff}
+.ikb .url::after{content:"↗";position:absolute;top:3px;right:6px;font-size:.62em;opacity:.8}
+.typing{align-self:flex-start;background:var(--white);border-radius:14px;padding:.6em .8em;display:flex;gap:4px;flex:none}
+.typing span{width:6px;height:6px;border-radius:50%;background:#A3A7AD;animation:dt 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-2px)}}
+.rkb{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:6px;background:#EEF0F2;border-top:1px solid var(--line)}
+.rkb[hidden]{display:none!important}
+.rkb button{background:#FFFFFF;border:0;border-radius:8px;padding:.35em;font-size:.78em;min-height:2.4em;box-shadow:0 1px 0 rgba(18,19,20,.12);transition:transform .12s,background .15s,color .15s}
+.rkb .wide{grid-column:1/-1}
+.rkb button:focus,.ikb button:focus{outline:none}
+.comp{display:flex;gap:.5em;align-items:center;padding:.5em .7em 1.6em;background:#F8F9FA;border-top:1px solid var(--line);margin:0}
+.comp input{flex:1;min-width:0;border:0;background:#fff;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:.86em;padding:.55em .9em;color:var(--ink);outline:none}
+.comp input:disabled{background:transparent;box-shadow:none;color:#A0A4AA}
+.comp button{width:2.1em;height:2.1em;border-radius:50%;border:0;background:#2E6DB4;color:#fff;display:grid;place-items:center;font-size:.9em;flex:none}
+.comp button:disabled{background:#C9CDD3}
+.toast{position:absolute;left:50%;bottom:7em;transform:translate(-50%,10px);background:rgba(18,19,20,.86);color:#fff;font-size:.8em;padding:.55em .85em;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;z-index:4}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.case{grid-template-columns:1fr;justify-items:center}.left{display:none}}
+@media (prefers-reduced-motion:reduce){.row{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="scr hero" id="s1">
+  <div class="nav">
+    <div class="who"><div class="ava"></div><div><b>Элианора</b><span class="micro">дизайн и бот в Telegram</span></div></div>
+    <button class="btn" id="go2" type="button">Смотреть кейс <span>↘</span></button>
+  </div>
+  <div class="center">
+    <span class="chip">Бот в Telegram · кейс 2026</span>
+    <h1><span class="l"><span>Кейс · юрист</span></span><span class="l"><span><em>Полина Шумилова</em></span></span></h1>
+    <div class="cta2" id="go"><button class="t" type="button">Смотреть кейс</button><button class="c" type="button" aria-label="Смотреть кейс">↘</button></div>
+    <div class="stats"><div><small>Баннеров</small><b>60 в одной системе</b></div><div><small>Адвент</small><b>31 день</b></div><div><small>Внутри</small><b>5 тестов · 7 подарков</b></div></div>
+  </div>
+  <div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbon"></div></div>
+</section>
+
+<section class="scr case" id="s2">
+  <div class="left">
+    <div>
+      <div class="who" style="display:flex;align-items:center;gap:.8rem"><div class="ava" style="width:44px;height:44px"></div><div><b style="display:block;font-weight:500">Элианора</b><span class="micro">объясняю по экранам</span></div></div>
+      <h2>Бот юриста:<br><em>нажимайте и тестируйте</em></h2>
+    </div>
+    <ol class="notes" id="notes"></ol>
+    <div class="lfoot"><button class="back micro" id="up" type="button">↑ к постерам</button></div>
+  </div>
+
+  <div class="phone" aria-label="Бот в Telegram">
+    <div class="screen">
+      <div class="island" aria-hidden="true"></div>
+      <div class="sbar"><span>10:00</span><span class="ic"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="bat"></span></span></div>
+      <div class="tg-head"><span class="bk">‹</span><div class="av"></div><div><b>Полина Шумилова</b><small>бот</small></div><button class="rst" id="rst" type="button">заново</button></div>
+      <div class="feed" id="feed"></div>
+      <div class="rkb" id="rkb" hidden></div>
+      <form class="comp" id="comp">
+        <input id="inp" type="text" autocomplete="off" placeholder="Нажимайте кнопки в чате" disabled aria-label="Сообщение">
+        <button id="send" type="submit" disabled aria-label="Отправить">↑</button>
+      </form>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const D = {"okna": {"1": ["что уйдёт вместе с сотрудником", "Ответ на вопрос для разминки: если в договоре с дизайнером или менеджером написано «использование», а не «передача исключительных прав», всё, что он сделал, юридически остаётся его. Он может забрать сайт, презентации и даже шаблоны писем. Проверьте формулировку сегодня."], "2": ["оферта из интернета", "Скачанная оферта написана под усреднённый бизнес. В споре о возврате она чаще работает против вас: в ней нет критериев оказанной услуги, значит суд считает услугу не оказанной."], "3": ["согласие на рассылку", "С 1 сентября 2025 согласие на обработку данных — отдельный документ. Галочка «согласен со всем» внизу формы больше не работает и может стоить до 700 000 ₽."], "4": ["подарок: руководство «Юридическая безопасность онлайн-бизнеса»", "Сегодня пятница — дарю моё главное руководство: шесть направлений, реальные суммы ответственности на 2026 год и карта самодиагностики."], "5": ["уведомление в Роскомнадзор", "Собираете телефоны через сайт, форму или бота — вы оператор персональных данных. Без уведомления в РКН штраф от 100 000 до 300 000 ₽. При этом само уведомление бесплатное."], "6": ["реклама или информирование", "О своём продукте в своём канале можно информировать. Рекламой пост делает подача: «лучший», «успей», промокод с дедлайном."], "7": ["слово «диплом» на сайте", "Регуляторы смотрят на слова: «программа», «преподаватели», «студенты», «диплом». По совокупности таких слов проект признают образовательной деятельностью."], "8": ["самозанятый или сотрудник", "Постоянный график, подчинение и одна задача на месяцы — признаки трудовых отношений. Налоговая доначислит НДФЛ и взносы."], "9": ["домен .ru", "С 1 сентября 2026 продлить домен без идентификации через Госуслуги нельзя. Проверьте, на кого он оформлен: часто это веб-студия или бывший сотрудник."], "10": ["NDA, которое не защищает", "Соглашение о неразглашении из интернета обычно не перечисляет, что именно секретно. А значит, и нарушить его невозможно."], "11": ["подарок: тест «Реклама ваш пост или нет»", "Пятница — подарок: инструкция, по которой я сама проверяю каналы доверителей, и тест из 4 вопросов."], "12": ["товарный знак", "Пока название не зарегистрировано, конкурент может зарегистрировать его первым и запретить вам им пользоваться."], "13": ["блогер вне реестра РКН", "Реклама у блогера с 10 000+ подписчиков, которого нет в перечне РКН, незаконна. Проверяйте до оплаты и закрепляйте в договоре."], "14": ["возвраты через годы", "Человек проходит обучение, а через годы требует деньги назад. Защищает только оферта с критериями качества."], "15": ["маркировка рекламы", "Немаркированная реклама — до 500 000 ₽ для юрлица за каждый креатив."], "16": ["данные на серверах в России", "Google Docs и зарубежные CRM для базы клиентов — нарушение локализации."], "17": ["кураторы и лицензия", "ИП, который учит сам, лицензию не получает. Как только появляются кураторы, которые учат, исключение перестаёт работать."], "18": ["подарок: чек-лист стоп-слов", "Пятница — подарок: 9 слов, которые выдают образовательную деятельность, и чем их заменить."], "19": ["иностранные слова в названии", "С 1 марта вывески, сайты и упаковка должны быть на русском. Товарный знак — законный способ сохранить название."], "20": ["отзывы и самореклама", "Отзыв в разделе «отзывы» — информирование. Пять отзывов подряд с кнопкой «оплатить» — реклама."], "21": ["договор с подрядчиком", "Подрядчик сдал работу без акта — значит, формально не сдал. И права на результат к вам не перешли."], "22": ["утечка базы", "Штраф за утечку персональных данных — от 3 до 15 млн ₽. Пароль на ноутбуке с Excel — тоже защита данных."], "23": ["реквизиты на сайте", "На сайте должны быть полные реквизиты продавца. Без них покупатель вправе считать, что договор не заключён."], "24": ["взаимопиар", "Бесплатный взаимопиар — тоже реклама. Оплата не признак рекламы."], "25": ["подарок: памятка про домены", "Пятница — подарок: пошаговая памятка по идентификации домена с чек-листом из 9 пунктов."], "26": ["старые посты", "Старые рекламные посты не «прощаются» после 1 января: пока пост висит в канале, нарушение длится."], "27": ["момент принятия оферты", "Если не зафиксирован момент, когда клиент принял оферту, спорить о её условиях почти невозможно."], "28": ["регистрация в реестре РКН", "Если у вас больше 10 000 подписчиков — подайте сведения. Номер заявления передайте в соцсеть за 3 рабочих дня."], "29": ["авторские права на материалы", "Курс, тексты и методички защищены авторским правом с момента создания. Но доказывать авторство придётся вам."], "30": ["план на январь", "Подведите итог: какие из 30 окон про вас? Самое уязвимое место закрывайте первым."], "31": ["самый щедрый подарок", "Спасибо, что прошли календарь до конца. Все мои гайды одной папкой и бесплатный разбор вашего проекта в январе."]}, "pod": [4, 11, 18, 25, 31], "uslugi": {"upakovka": ["Юридическая упаковка онлайн-бизнеса", "Чтобы возвраты, претензии и споры не превращались в потерю выручки", ["оферта", "договоры", "согласия", "политика конфиденциальности", "документы под онлайн-продажи"], "Бизнес работает по закону и защищён от претензий клиентов и проверок."], "komanda": ["Защита команды и внутренних процессов", "Чтобы сотрудники, подрядчики и партнёры не уносили материалы, клиентов и деньги", ["договоры с командой", "NDA", "передача прав", "защита материалов проекта"], "Все права, роли и ответственность закреплены юридически."], "postoyanny": ["Постоянный юрист для онлайн-бизнеса", "Чтобы любые юридические вопросы решались сразу", ["регулярные консультации", "разбор претензий и спорных ситуаций", "ответы по рекламе и возвратам", "консультации по команде и продажам"], "Вы принимаете решения быстрее, а юридические риски не тормозят рост."], "reklama": ["Сопровождение рекламной кампании", "Чтобы одна формулировка в рекламе не обернулась штрафом", ["проверка рекламных материалов", "маркировка рекламы", "аудит обещаний результата"], "Реклама выходит безопасно."], "licenziya": ["Образовательная лицензия под ключ", "Чтобы обучать официально и избежать штрафов", ["аудит вашей модели обучения", "полный пакет документов", "программы и локальные акты", "сопровождение подачи", "взаимодействие с госорганами до получения лицензии"], "Доверие клиентов и партнёров и защита от штрафов."], "znak": ["Регистрация товарного знака", "Чтобы бренд, название курса и продукт не копировали конкуренты", ["проверка товарного знака", "подбор классов", "подача заявки", "сопровождение регистрации"], "Право использовать название в своей сфере."], "vip": ["ВИП-упаковка онлайн-бизнеса", "Юридическая система запуска для онлайн-школ и масштабных продаж", ["несколько оферт или многоуровневая оферта", "документы под сайт, бота, Telegram, Instagram*", "документы для возвратов", "договор с командой", "NDA"], "Бизнес выстроен юридически под рост и масштабирование."], "zapusk": ["Сопровождение запуска перед стартом продаж", "Чтобы до запуска увидеть слабые места", ["аудит документов", "проверка рекламы", "анализ схемы продаж", "PDF-отчёт с рисками"], "Понимание, что исправить до старта, чтобы не терять деньги после запуска."]}, "emoU": {"upakovka": "📦", "komanda": "👥", "postoyanny": "🧑‍💼", "reklama": "📣", "licenziya": "🎓", "znak": "®️", "vip": "💎", "zapusk": "🚀"}, "emoT": {"ads": "📣", "license": "🎓", "diag": "🗺", "domain": "🌐", "rkn": "📋"}, "emoG": {"guide": "📘", "ads": "📣", "license": "🎓", "domain": "🌐", "rkn": "📋", "razmeshchenie": "📍", "rassylka": "✍️"}, "testy": {"ads": {"n": "Ваш пост нарушает закон о рекламе?", "m": 1, "intro": "Откройте свой пост и отвечайте по порядку.", "tip": "derevo", "v": {"q1": ["В посте есть объект: товар, услуга, бренд, мероприятие?", [["Нет", "r_ne"], ["Да", "q2"]]], "q2": ["Продукт чужой: партнёр, спонсор, взаимопиар?", [["Да, чужой", "r_reklama"], ["Нет, мой", "q3"]]], "q3": ["Пост продаёт, а не сообщает? «Лучший», «успей», промокод с дедлайном, «купить»", [["Нет, сообщает", "r_inform"], ["Да, продаёт", "q4"]]], "q4": ["Если убрать последний абзац с призывом, пост остаётся полезным?", [["Да", "r_final"], ["Нет", "r_udalit"]]]}, "it": {"r_ne": "✓ Не реклама. В посте нет объекта рекламирования.", "r_reklama": "✕ Реклама. Чужой продукт в открытом канале — это реклама, даже без оплаты.", "r_inform": "✓ Информирование. О своём продукте в своём канале можно сообщать.", "r_final": "≈ Перепишите финал. Реклама в посте есть, но её можно отрезать вместе с последним абзацем.", "r_udalit": "✕ Реклама целиком. Такой пост лучше удалить до 1 января."}, "g": "ads"}, "license": {"n": "Нужна ли лицензия на ваши курсы?", "m": 1, "intro": "Отвечайте «да», если пункт про вас.", "tip": "bally", "v": ["На сайте или в соцсетях есть «обучение», «программа обучения» или «учебный план»?", "Клиентов называете студентами, учениками или слушателями?", "В продукте есть уроки, занятия или лекции с расписанием в часах?", "По итогам выдаёте диплом, удостоверение или документ «о квалификации»?", "В оферте предмет договора — «образовательные услуги»?", "Обещаете профессию или трудоустройство?", "В названии проекта есть «школа», «академия», «институт» или «университет»?"], "it": null, "dz": [[0, 1, "Риск низкий. Поправьте отдельные формулировки по таблице стоп-слов — и можно спать спокойно."], [2, 4, "Риск средний. Сайт и оферта говорят языком школы, нужна переупаковка текстов и договора."], [5, 7, "Риск высокий. По совокупности признаков проект похож на образовательную деятельность. Нужна юридическая оценка: лицензия или пересборка продукта."]], "g": "license"}, "diag": {"n": "Где ваш бизнес может потерять деньги?", "m": 3, "intro": "Честно отметьте, что у вас уже закрыто. Незакрытое — ваш фронт работ по приоритету.", "tip": "zony", "v": [["Упаковка", "Есть оферта, составленная под ваш формат услуг?"], ["Персональные данные", "Уведомление об обработке данных подано в Роскомнадзор?"], ["Персональные данные", "Согласие на обработку и согласие на рассылку разделены?"], ["Команда", "В договорах «передача исключительных прав», а не «использование»?"], ["Реклама", "Платная реклама маркируется через ОРД (erid + «реклама»)?"], ["Бренд", "Товарный знак зарегистрирован или подана заявка?"], ["Лицензия", "Формулировки сайта и оферты соответствуют модели?"]], "it": null, "g": "guide"}, "domain": {"n": "Не потеряете ли вы свой сайт?", "m": 1, "intro": "С 1 сентября 2026 продлить домен .ru без идентификации нельзя. Проверим за минуту.", "tip": "zony", "v": [["Администратор", "Домен оформлен на вас или вашу компанию, а не на подрядчика?"], ["Сроки", "Вы знаете регистратора и дату окончания регистрации?"], ["Трек", "Понимаете, по какому треку идентифицироваться: физлицо, ИП, юрлицо?"], ["Госуслуги", "Учётная запись на Госуслугах подтверждена?"], ["Данные", "ФИО, дата рождения, СНИЛС, ИНН совпадают в Госуслугах и в карточке домена?"], ["Идентификация", "В карточке домена статус «Данные подтверждены»?"], ["Все домены", "Проверили все домены: лендинги, почту, поддомены?"]], "it": null, "g": "domain"}, "rkn": {"n": "Можно ли вам продавать рекламу в блоге?", "m": 1, "intro": "Реестр для страниц с аудиторией больше 10 000 подписчиков.", "tip": "derevo", "v": {"q1": ["На одной вашей странице больше 10 000 подписчиков? Площадки не суммируются.", [["Да", "q2"], ["Нет", "r_net"]]], "q2": ["Страница уже есть в перечне РКН?", [["Да", "r_est"], ["Нет / не знаю", "r_nado"]]]}, "it": {"r_net": "✓ Пока не нужно. Но если покупаете рекламу у блогеров — проверяйте их в перечне до оплаты.", "r_est": "✓ Всё в порядке. Проверьте, что номер заявления виден в описании или закрепе.", "r_nado": "✕ Нужно подать сведения через Госуслуги. До включения в перечень нельзя размещать рекламу и собирать донаты. Номер заявления передайте в соцсеть за 3 рабочих дня."}, "g": "rkn"}}, "gaydy": {"guide": ["Руководство «Юридическая безопасность онлайн-бизнеса»", "guide.pdf", "То, что я объясняю клиентам на консультациях: 6 направлений, реальные суммы ответственности на 2026 год и карта самодиагностики."], "ads": ["Реклама или нет: как юристы проверяют посты в Telegram", "ads.pdf", "Тест из 4 вопросов, 20 примеров из практики, серые зоны и оговорка для договора с блогером."], "license": ["Чек-лист формулировок, которые выдают образовательную деятельность", "license.pdf", "9 стоп-слов и чем их заменить, где искать их у себя и тест на 1 минуту."], "domain": ["Памятка: идентификация домена через Госуслуги", "domain.pdf", "Что меняется с 1 сентября 2026, пошагово для физлиц, ИП и юрлиц, финальный чек-лист."], "rkn": ["Инструкция: регистрация страницы в РКН (10 000+ подписчиков)", "rkn.pdf", "Кому подавать, пять шагов на Госуслугах и главная ошибка, из-за которой отказывают."], "razmeshchenie": ["Памятка: где и как разместить юридические документы", "razmeshchenie.pdf", "Чтобы согласие клиента считалось полученным на каждой площадке: Яндекс.Диск, сайт, Яндекс.Формы, Telegram-бот и канал, ВКонтакте, переписки и e-mail. Тексты для копирования и финальный чек-лист."], "rassylka": ["Шаблон согласия на получение рекламных рассылок", "rassylka.docx", "Готовый документ в Word по ст. 18 закона «О рекламе»: заполните поля, оставьте нужные каналы связи и поставьте под формой отдельную галочку. Внутри инструкция, как пользоваться."]}, "gp": ["guide", "domain", "rkn", "license", "ads", "razmeshchenie", "rassylka"], "gk": {"guide": "Защита онлайн-бизнеса: всё в одном · 30 стр.", "domain": "Как не потерять домен в 2026", "rkn": "Блогам 10 000+: как не получить штраф", "license": "9 слов, из-за которых нужна лицензия", "ads": "Как юристы находят рекламу в постах", "razmeshchenie": "Где разместить документы: 8 площадок", "rassylka": "Шаблон согласия на рассылку · Word"}, "PRIVET": "Привет! Это Полина Шумилова, юрист для онлайн-бизнеса и эксперт на телевидении.\n\nЗдесь всё, что помогает вести бизнес спокойно: юридический адвент-календарь, тесты на риски, мои гайды и бесплатный разбор вашей ситуации.\n\nЧтобы я могла присылать материалы, подтвердите согласие на обработку данных.\nПолитика: https://polinashumilova.ru/politika\nСогласие: https://polinashumilova.ru/personal_dannie", "GLAVNAYA_HTML": "<b>[ Что внутри ]</b>\n\n<code>01</code>  адвент-календарь — 31 день\n<code>02</code>  тесты на риски — 1 минута\n<code>03</code>  услуги юриста — под ключ\n<code>04</code>  <b>бесплатный разбор — 20 минут</b>\n<code>05</code>  партнёрам — 2 уровня\n<code>06</code>  подарки — 7 материалов\n\n<i>Начните с адвента: каждый день в 10:00 новый совет, по пятницам подарки.</i>", "PRIVEDI": "\n\n· · ·\n🤝 <i>Полезно? Поделитесь с тем, кому нужно, — по вашей ссылке за рекомендации платят деньги.</i>", "ADVENT_INTRO": "[ Юридический адвент-календарь до 2027 ]\n\nС 1 по 31 декабря каждый день в 10:00 — новый совет: риск, который всплывает, когда бизнес уже вырос, и одна мысль, которую захочется переслать партнёру. Читается за минуту.\n\nПо пятницам подарки на 48 часов. 31 декабря самый щедрый.", "TESTY_INTRO": "[ Пройдите тест на риски ]\n\nПроверьте бизнес за минуту. В конце — итог, гайд по теме и бесплатный разбор, если нужно.", "USLUGI_INTRO": "[ Услуги юриста Полины Шумиловой ]\n\nВыберите, что нужно — расскажу, что входит, и запишу на бесплатный разбор.", "RAZBOR_INTRO": "[ Бесплатный разбор ]\n\n20 минут: разберём вашу ситуацию, найдём самое уязвимое место и составим план, что закрывать в первую очередь.\n\nЗапись в два нажатия. Что сейчас беспокоит больше всего?", "PARTNER_INTRO": "[ Партнёрская программа ]\n\nМы приглашаем вас к партнёрству, где за ваши рекомендации платят деньги 🤝\n\nКак это работает:\n1. Вы получаете личную ссылку на бота или любой его раздел.\n2. Человек приходит по ней — он закрепляется за вами навсегда.\n3. Когда он становится клиентом, вы получаете 10% от суммы. Если клиент пришёл от того, кого привели вы, — ещё 5%.\n4. Выплата от 3 000 ₽ по запросу из личного кабинета.\n\nПодходит блогерам, продюсерам, маркетологам, бухгалтерам и всем, кто знает онлайн-бизнес изнутри.", "PARTNER_USLOVIYA": "<i>Условия программы — черновик, финальные утверждает Полина.</i>", "PODARKI_INTRO": "[ Подарки юриста ]\n\nГайды, памятки и готовый шаблон документа — бесплатно. Выбирайте:", "META_SNOSKA": "\n\n<i>* Instagram принадлежит Meta, признанной экстремистской и запрещённой в РФ.</i>", "bolit": ["Оферта и возвраты", "Реклама", "Команда и NDA", "Бренд", "Лицензия", "Персональные данные", "Другое"], "RAZBOR_SVYAZ_KNOPKI": ["Telegram — напишите сюда", "WhatsApp", "MAX", "Звонок"], "RAZBOR_NOMER": "Оставьте номер для связи: нажмите кнопку внизу — Telegram отправит его сам. Или напишите номер сообщением.", "RAZBOR_NOMER_KNOPKA": "📱 Отправить мой номер", "RAZBOR_LUCHSHE_TG": "← Лучше в Telegram", "RAZBOR_SPASIBO": "✅ Заявка отправлена. Напишу в течение рабочего дня и предложу время для разбора 🤍\n\nЕсли хотите, опишите ситуацию парой слов — передам вместе с заявкой. Это необязательно.", "RAZBOR_DOP_OK": "Добавила к заявке 🤍", "EMO_BOLIT": ["🧾", "📣", "👥", "®️", "🎓", "🔐", "💬"], "EMO_SVYAZ": ["✈️", "🟢", "🔵", "📞"]};
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad = n => String(n).padStart(2,'0');
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ── лента-барабан (код из camp-site-pages/style): во всю ширину, выгнута цилиндром, тянется мышкой ── */
+const POST = ['privet','glavnaya','advent','testy','uslugi','razbor','partner','podarki','napisat','okno_04','test_ads','usluga_reklama','gift_guide','okno_12','okno_01','usluga_znak','gift_ads','okno_19','test_rkn','usluga_vip','okno_31'];
+const tr = $('#ribbon');
+[...POST,...POST].forEach(n=>{const i=new Image();i.src='assets/'+n+'.jpg';i.alt='';i.width=1500;i.height=1000;i.decoding='async';tr.appendChild(i)});
+(()=>{
+  const rb=tr.parentElement,cards=[...tr.children],still=reduce;
+  let off=0,vel=0,last=0,half=0,lefts=[],widths=[],W=0,R=1,hover=false,drag=null;
+  const measure=()=>{W=rb.clientWidth;R=(W/2)/0.62;half=tr.scrollWidth/2;lefts=cards.map(c=>c.offsetLeft);widths=cards.map(c=>c.offsetWidth)};
+  const paint=()=>{
+    if(half){off%=half;if(off>0)off-=half}
+    tr.style.transform=`translate3d(${off}px,0,0)`;
+    for(let i=0;i<cards.length;i++){
+      const sx=lefts[i]+widths[i]/2+off-W/2,a=sx/R;
+      if(Math.abs(a)>1.45){cards[i].style.visibility='hidden';continue}
+      cards[i].style.visibility='visible';
+      const x=R*Math.sin(a)-sx,z=R*Math.cos(a)-R;
+      cards[i].style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${(a*57.2958).toFixed(2)}deg)`;
+    }
+  };
+  const tick=t=>{const dt=last?Math.min((t-last)/1000,.1):0;last=t;
+    if(!drag){if(Math.abs(vel)>4){off+=vel*dt;vel*=.95}else if(!hover&&!still)off-=38*dt}
+    paint();requestAnimationFrame(tick)};
+  rb.addEventListener('pointerenter',()=>hover=true);rb.addEventListener('pointerleave',()=>hover=false);
+  rb.addEventListener('pointerdown',e=>{drag={x:e.clientX};vel=0;rb.classList.add('drag');rb.setPointerCapture(e.pointerId)});
+  rb.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;drag.x=e.clientX;off+=d;vel=d*60});
+  const up=()=>{drag=null;rb.classList.remove('drag')};rb.addEventListener('pointerup',up);rb.addEventListener('pointercancel',up);
+  const re=()=>{measure();paint()};addEventListener('resize',re);cards.forEach(c=>c.addEventListener('load',re));
+  re();requestAnimationFrame(tick);
+})();
+$('#go').onclick = $('#go2').onclick = () => $('#s2').scrollIntoView({behavior:'smooth'});
+$('#up').onclick = () => $('#s1').scrollIntoView({behavior:'smooth'});
+
+/* ── комментарии Эли по экранам ── */
+const NOTES = [
+  ['privet','01 · обложка','Сразу видно, кто это и что внутри. Одна кнопка —&nbsp;и&nbsp;вы в&nbsp;боте.'],
+  ['glavnaya','02 · главная','Главная как оглавление: шесть разделов, меню всегда&nbsp;внизу.'],
+  ['advent','03 · адвент','Адвент на&nbsp;31&nbsp;день: каждое утро совет юриста, по&nbsp;пятницам подарок. Возвращаются&nbsp;сами.'],
+  ['testy','04 · тесты','Тест за&nbsp;минуту показывает, где риск. В&nbsp;конце гайд по&nbsp;теме и&nbsp;запись на&nbsp;разбор.'],
+  ['uslugi','05 · услуги','Услуги карточками: что входит и&nbsp;какой результат. До&nbsp;записи один&nbsp;шаг.'],
+  ['razbor','06 · разбор','Бесплатный разбор в&nbsp;два нажатия: что беспокоит и&nbsp;где связаться. Печатать&nbsp;не&nbsp;нужно.'],
+  ['podarki','07 · подарки','Подарки — настоящие гайды. PDF приходит прямо в&nbsp;чат, делятся одной&nbsp;кнопкой.'],
+  ['partner','08 · партнёрка','А&nbsp;здесь бот сам приводит клиентов: 10% + 5% за&nbsp;рекомендации.'],
+  ['napisat','09 · вопрос','Вопрос Полине пишут прямо здесь, ответ приходит в&nbsp;этот&nbsp;же&nbsp;чат.']
+];
+const OF = {okno:'advent',test:'testy',usluga:'uslugi',gift:'podarki',vopros:'napisat'};
+const NK = Object.fromEntries(NOTES.map(n=>[n[0],n]));
+let hist = [];
+function noteHTML(k,cls){ const [,l,t] = NK[k]; return `<li class="note ${cls}"><span class="ava"></span><span class="b"><span class="h"><b>Элианора</b><span class="micro">${l}</span></span><p>${t}</p></span></li>`; }
+function setNote(k){
+  k = OF[k] || k; if(!NK[k] || hist[hist.length-1]===k) return;
+  hist = hist.filter(x=>x!==k).concat(k).slice(-2);
+  const box = $('#notes'), last = hist.length-1;
+  // старые остаются (без повторной анимации), новый въезжает снизу
+  box.querySelectorAll('.note').forEach(n=>n.remove());
+  hist.forEach((key,i)=>{ const age = last-i; box.insertAdjacentHTML('beforeend', noteHTML(key, age===0?'on':'a'+age));
+    if(age>0) box.lastElementChild.style.animation='none'; });
+}
+/* ── оформление подписи как в боте: [ Заголовок ] жирным, переносы ── */
+function fmt(s, html){
+  let t = html ? s : esc(s);
+  t = t.replace(/^\[ (.+?) \]/, '<b>[ $1 ]</b>');
+  return t.replace(/\n/g,'<br>');
+}
+const PRIVEDI = fmt(D.PRIVEDI,true);
+const SHARE = 'https://t.me/share/url?url='+encodeURIComponent('https://t.me/lawyer_shumilova_bot')+'&text='+encodeURIComponent('Юрист для онлайн-бизнеса Полина Шумилова: адвент-календарь, тесты на риски и бесплатные гайды');
+const PODPIS = '<i>— Полина Шумилова, юрист</i>';
+
+/* ── состояние ── */
+const feed = $('#feed'), rkb = $('#rkb'), inp = $('#inp'), send = $('#send');
+let S, busy = false;
+function reset(){ S = {open:new Set(), today:2, test:null, razbor:null, consent:false}; }
+
+/* ── вывод сообщений ── */
+function now(){ return '10:0'+Math.min(9,feed.children.length%10); }
+function mediaHTML(m){
+  if(!m) return '';
+  if(m.endsWith('.mp4')) return `<video src="assets/${m}" autoplay muted loop playsinline width="1500" height="1000"></video>`;
+  return `<img src="assets/${m}" width="1500" height="1000" alt="">`;
+}
+function kbHTML(kb){
+  if(!kb) return '';
+  return '<div class="ikb">'+kb.map(r=>'<div class="row">'+r.map(b=> b.url
+    ? `<a class="url" href="${SHARE}" target="_blank" rel="noopener">${esc(b.t)}</a>`
+    : `<button type="button" data-go="${esc(b.go||'')}">${esc(b.t)}</button>`).join('')+'</div>').join('')+'</div>';
+}
+function add(html, cls, instant){
+  const el = document.createElement('div');
+  el.className = 'msg '+cls; el.innerHTML = html;
+  if(instant) el.style.animation='none';
+  feed.appendChild(el);
+  requestAnimationFrame(()=>{
+    const top = el.offsetTop - 10, fit = el.offsetHeight < feed.clientHeight - 20;
+    feed.scrollTop = fit ? feed.scrollHeight : top;
+  });
+  return el;
+}
+function botMsg(m, instant){
+  const body = m.doc
+    ? `<div class="doc"><i>${/\.docx$/.test(m.doc)?'DOC':'PDF'}</i><div><b>${esc(m.doc)}</b><small>${m.size||'PDF'}</small></div></div>`
+    : `${mediaHTML(m.media)}<div class="cap">${m.cap}<span class="time">${now()}</span></div>`;
+  add(`<div class="bub">${body}</div>${kbHTML(m.kb)}`, 'bot', instant);
+}
+function meMsg(t){ add(`<div class="bub">${esc(t)}<span class="time">${now()} ✓✓</span></div>`, 'me'); }
+const wait = ms => new Promise(r=>setTimeout(r, reduce?0:ms));
+async function say(list, note){
+  busy = true;
+  for(const m of list){
+    const ty = document.createElement('div'); ty.className='typing'; ty.innerHTML='<span></span><span></span><span></span>';
+    feed.appendChild(ty); feed.scrollTop = feed.scrollHeight;
+    await wait(m.doc?260:420); ty.remove(); botMsg(m);
+    await wait(120);
+  }
+  if(note) setNote(note);
+  busy = false;
+}
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),1800); }
+
+/* ── экраны бота (тексты из content.py) ── */
+const MENU_NAZAD = [{t:'← Меню', go:'glavnaya'}];
+const SCR = {
+  privet(){
+    const t = D.PRIVET.replace(/Политика: \S+\nСогласие: \S+/, '');
+    return [{media:'privet.jpg', cap: fmt(t) + '<a>Политика</a> · <a>Согласие</a>', kb:[[{t:'Согласен(на), поехали 🎄', go:'consent'}]]}];
+  },
+  glavnaya(){
+    return [{media:'glavnaya.jpg', cap: fmt(D.GLAVNAYA_HTML,true)+PRIVEDI, kb:[
+      [{t:'🎄 Открыть адвент', go:'advent'}],
+      [{t:'🧭 Тесты', go:'testy'},{t:'🎁 Подарки', go:'podarki'}],
+      [{t:'⚖️ Услуги', go:'uslugi'},{t:'🤝 Партнёрам', go:'partner'}],
+      [{t:'📞 Бесплатный разбор 20 минут', go:'razbor'}]]}];
+  },
+  advent(){
+    const d = S.today, rows = [];
+    rows.push([{t: S.open.has(d) ? `✓ День ${d} открыт · перечитать` : `${D.pod.includes(d)?'🎁':'✨'} Открыть день ${d}`, go:'okno:'+d}]);
+    const past = []; for(let i=1;i<d;i++) past.push({t:(S.open.has(i)?'✓':'🎁')+i, go:'okno:'+i});
+    if(past.length) rows.push(past);
+    rows.push([{t:'🔔 Уведомления: Каждый день', go:'toast:Здесь выбирают: каждый день или только пятницы'}]);
+    rows.push(MENU_NAZAD);
+    return [{media:'advent.mp4', cap: fmt(D.ADVENT_INTRO)+PRIVEDI, kb:rows}];
+  },
+  okno(d){
+    d = +d; S.open.add(d);
+    const [tema, tekst] = D.okna[d];
+    const meta = d===31 ? '  ·  финал' : (D.pod.includes(d) ? '  ·  пятница, подарок' : '  ·  совет юриста');
+    return [{media:`okno_${pad(d)}.jpg`, cap: fmt(`[ День ${pad(d)} из 31 ]${meta}`)+`<br><br><b>${esc(tema)}</b><blockquote>${esc(tekst)}</blockquote>${PODPIS}`, kb:[
+      [{t:'← Адвент', go:'advent'},{t:'📞 Бесплатный разбор', go:'razbor'}],
+      [{t:'↗️ Поделиться с другом', url:1}]]}];
+  },
+  testy(){
+    const kb = Object.entries(D.testy).map(([k,t])=>[{t:`${D.emoT[k]} ${t.n}`, go:'test:'+k}]);
+    kb.push(MENU_NAZAD);
+    return [{media:'testy.mp4', cap: fmt(D.TESTY_INTRO)+PRIVEDI, kb}];
+  },
+  test(k){
+    const t = D.testy[k];
+    S.test = {k, uzel:'q1', i:0, da:0, net:[]};
+    return [{media:`test_${k}.jpg`, cap: `<b>[ Тест ]</b>  ·  ${t.m} мин<br><br><b>${esc(t.n)}</b><blockquote>${esc(t.intro)}</blockquote>`}, vopros()];
+  },
+  uslugi(){
+    const kb = Object.entries(D.uslugi).map(([k,v])=>[{t:`${D.emoU[k]} ${v[0]}`, go:'usluga:'+k}]);
+    kb.push(MENU_NAZAD);
+    return [{media:'uslugi.mp4', cap: fmt(D.USLUGI_INTRO)+PRIVEDI, kb}];
+  },
+  usluga(k){
+    const [n,z,v,it] = D.uslugi[k];
+    let c = `<b>${esc(n)}</b><br><br>${esc(z)}<br><br><b>Что входит:</b><br>${v.map(x=>'— '+esc(x)).join('<br>')}<br><br><b>Результат:</b> ${esc(it)}`;
+    if(k==='vip') c += fmt(D.META_SNOSKA,true);
+    return [{media:`usluga_${k}.jpg`, cap:c, kb:[
+      [{t:'📞 Записаться на бесплатный разбор', go:'razbor'}],
+      [{t:'✉️ Задать вопрос', go:'vopros'}],
+      [{t:'↗️ Поделиться с другом', url:1}],
+      [{t:'← Все услуги', go:'uslugi'},{t:'← Меню', go:'glavnaya'}]]}];
+  },
+  razbor(){
+    S.razbor = {shag:'bolit'}; S.test = null;
+    const kb = chunk(D.bolit.map((b,i)=>({t:D.EMO_BOLIT[i]+' '+b, go:'rb:'+i})),2); kb.push(MENU_NAZAD);
+    return [{media:'razbor.jpg', cap: fmt(D.RAZBOR_INTRO), kb}];
+  },
+  partner(){
+    return [{media:'partner.jpg', cap: fmt(D.PARTNER_INTRO)+'<br><br>'+D.PARTNER_USLOVIYA, kb:[[{t:'🤝 Стать партнёром', go:'toast:Дальше личный кабинет с реферальной ссылкой'}], MENU_NAZAD]}];
+  },
+  podarki(){
+    const kb = D.gp.map(k=>[{t:`${D.emoG[k]} ${D.gk[k]}`, go:'gift:'+k}]);
+    kb.push([{t:'↗️ Поделиться подарками с другом', url:1}], MENU_NAZAD);
+    return [{media:'podarki.jpg', cap: fmt(D.PODARKI_INTRO)+PRIVEDI, kb}];
+  },
+  gift(k){
+    const [n,f,o] = D.gaydy[k];
+    return [{media:`gift_${k}.jpg`, cap:`🎁 <b>${esc(n)}</b><br><br>${esc(o)}`},
+            {doc:f, size:(f.endsWith('.docx')?'Word':'PDF')+' · подарок от Полины', kb:[[{t:'📞 Разобрать мою ситуацию', go:'razbor'}],[{t:'↗️ Поделиться с другом', url:1}],[{t:'← Подарки', go:'podarki'},{t:'← Меню', go:'glavnaya'}]]}];
+  },
+  napisat(){
+    askText('Ваш вопрос Полине…', 'vopros');
+    return [{media:'napisat.jpg', cap: fmt('[ Написать Полине ]\n\nНапишите вопрос сюда одним сообщением — я передам Полине, ответ придёт в этот чат.\n\nИли напрямую: ')+'<a>t.me/lawyer_polina_shumilova</a>', kb:[MENU_NAZAD]}];
+  },
+  vopros(){
+    askText('Ваш вопрос Полине…', 'vopros');
+    return [{media:'napisat.jpg', cap: fmt('[ Задать вопрос ]\n\nНапишите вопрос одним сообщением — передам Полине, ответ придёт сюда.'), kb:[MENU_NAZAD]}];
+  }
+};
+
+/* ── тесты: вопрос и итог по логике бота ── */
+function vopros(){
+  const s = S.test, t = D.testy[s.k], back = [{t:'← Другие тесты', go:'testy'}];
+  if(t.tip==='derevo'){
+    const [q, vars] = t.v[s.uzel];
+    return {cap:`<b>[ Вопрос ]</b><br><br>${esc(q)}`, kb:[...vars.map(([txt,nxt])=>[{t:txt, go:'ans:'+nxt}]), back]};
+  }
+  const n = t.v.length, i = s.i, q = t.tip==='bally' ? t.v[i] : t.v[i][0]+'<br>'+esc(t.v[i][1]);
+  const done = Math.max(i>0?1:0, Math.round(i/n*10));
+  const bar = '■'.repeat(done)+'□'.repeat(10-done);
+  return {cap:`<b>( ${pad(i+1)} / ${pad(n)} )</b>  <code>${bar}</code><br><br>${t.tip==='bally'?esc(q):q}`, kb:[[{t:'✅ Да', go:'ans:da'},{t:'✖️ Нет', go:'ans:net'}], back]};
+}
+function itog(txt){
+  const s = S.test, t = D.testy[s.k]; S.test = null;
+  return {media:`test_${s.k}.jpg`, cap:`<b>[ Итог теста ]</b>  ·  ${esc(t.n)}<blockquote>${txt}</blockquote>Хотите, разберём это на вашем проекте? Бесплатно, 20 минут.`, kb:[
+    [{t:'🎁 Забрать гайд по теме', go:'gift:'+t.g}],
+    [{t:'📞 Бесплатный разбор', go:'razbor'}],
+    [{t:'← Другие тесты', go:'testy'},{t:'↗️ Поделиться с другом', url:1}], MENU_NAZAD]};
+}
+function answer(a){
+  const s = S.test; if(!s) return null; const t = D.testy[s.k];
+  if(t.tip==='derevo'){
+    if(a.startsWith('q')){ s.uzel = a; return [vopros()]; }
+    return [itog(esc(t.it[a]))];
+  }
+  if(a==='da') s.da++; else s.net.push(s.i);
+  s.i++;
+  if(s.i < t.v.length) return [vopros()];
+  if(t.tip==='bally'){
+    const r = t.dz.find(([lo,hi])=>lo<=s.da && s.da<=hi)[2];
+    return [itog(`Отметок: ${s.da} из ${t.v.length}.<br><br>${esc(r)}`)];
+  }
+  if(!s.net.length) return [itog('Всё закрыто — вы в редкой лиге. Раз в полгода проверяйте, не изменились ли правила.')];
+  const z = {}; s.net.forEach(i=>{ const [zona,p]=t.v[i]; (z[zona]=z[zona]||[]).push(p.replace(/\?$/,'')); });
+  let txt = `Закрыто ${s.da} из ${t.v.length}. Ваш фронт работ:<br>`;
+  for(const [zona,ps] of Object.entries(z)) txt += `<br><b>${esc(zona)}</b><br>`+ps.map(p=>'— '+esc(p)).join('<br>')+'<br>';
+  return [itog(txt)];
+}
+
+/* ── ввод текста: анкета разбора и вопрос ── */
+let textMode = null;
+function askText(ph, mode='razbor'){ textMode = mode; inp.disabled = false; send.disabled = false; inp.placeholder = ph; }
+function stopText(){ textMode = null; inp.disabled = true; send.disabled = true; inp.value=''; inp.placeholder = 'Нажимайте кнопки в чате'; }
+$('#comp').addEventListener('submit', async e=>{
+  e.preventDefault(); const v = inp.value.trim(); if(!v || busy) return;
+  meMsg(v); inp.value='';
+  if(textMode==='vopros'){ stopText(); return say([{cap:'Передала Полине ✉️ Ответ придёт сюда, в этот чат.', kb:[MENU_NAZAD]}]); }
+  if(textMode==='dop'){ stopText(); return say([{cap:esc(D.RAZBOR_DOP_OK)}]); }
+  if(textMode==='nomer'){ return zayavka(); }
+});
+async function zayavka(){
+  S.razbor = null; stopText(); if(S.consent) showRkb(); else rkb.hidden = true;
+  await say([{cap: fmt(D.RAZBOR_SPASIBO), kb:[MENU_NAZAD]}], 'razbor');
+  askText('Пара слов о ситуации — необязательно', 'dop');
+  toast('Полине пришла заявка: имя, ник, тема, связь');
+}
+function chunk(a,n){ const r=[]; for(let i=0;i<a.length;i+=n) r.push(a.slice(i,i+n)); return r; }
+
+/* ── нажатия ── */
+async function go(cmd){
+  if(busy) return;
+  const [k, arg] = cmd.split(/:(.*)/s);
+  if(k==='toast') return toast(arg);
+  if(k==='consent'){ S.consent = true; await say(SCR.glavnaya(),'glavnaya'); await say([{cap:'Меню всегда внизу 👇'}]); showRkb(); return; }
+  if(k==='ans'){ const r = answer(arg); if(r) await say(r,'test'); return; }
+  if(k==='rb'){ if(!S.razbor) return; S.razbor.shag='svyaz';
+    const sv = D.RAZBOR_SVYAZ_KNOPKI.map((t,i)=>({t:D.EMO_SVYAZ[i]+' '+t, go:'rs:'+i}));
+    return say([{cap:'Где удобнее связаться?', kb:[[sv[0]],[sv[1],sv[2],sv[3]]]}]); }
+  if(k==='rs'){ if(!S.razbor) return;
+    if(arg==='0') return zayavka();
+    S.razbor.shag='nomer'; await say([{cap:esc(D.RAZBOR_NOMER)}]);
+    rkb.innerHTML = `<button type="button" class="wide" data-rk="nomer">${esc(D.RAZBOR_NOMER_KNOPKA)}</button><button type="button" class="wide" data-rk="lucshe">${esc(D.RAZBOR_LUCHSHE_TG)}</button>`;
+    rkb.hidden = false; askText('+7 … или кнопка внизу', 'nomer'); return; }
+  if(!SCR[k]) return;
+  if(k!=='razbor' && k!=='napisat' && k!=='vopros') stopText();
+  if(k!=='test' && !cmd.startsWith('ans')) S.test = k==='testy'?null:S.test;
+  await say(SCR[k](arg), k==='vopros'?'napisat':k);
+}
+function showRkb(){
+  const m = [['🎄 Адвент','advent'],['🧭 Тесты','testy'],['⚖️ Услуги','uslugi'],['📞 Бесплатный разбор','razbor'],['🤝 Партнёрам','partner'],['🎁 Подарки','podarki']];
+  rkb.innerHTML = m.map(([t,g])=>`<button type="button" data-rk="${g}">${t}</button>`).join('')+'<button type="button" class="wide" data-rk="napisat">✉️ Написать Полине</button>';
+  rkb.hidden = false;
+}
+feed.addEventListener('click', e=>{
+  const b = e.target.closest('.ikb button'); if(!b) return;
+  go(b.dataset.go);
+});
+rkb.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b || busy) return;
+  if(b.dataset.rk==='nomer'){ add(`<div class="bub">📱 <b>Номер телефона</b><br>+7 9•• •••-••-••<span class="time">${now()} ✓✓</span></div>`, 'me'); return zayavka(); }
+  if(b.dataset.rk==='lucshe'){ meMsg(b.textContent); return zayavka(); }
+  meMsg(b.textContent); go(b.dataset.rk);
+});
+
+
+function start(){
+  hist = []; reset(); stopText(); feed.innerHTML = '<div class="day">2 декабря</div>'; rkb.hidden = true;
+  add(`<div class="bub">/start<span class="time">10:00 ✓✓</span></div>`, 'me', true);
+  SCR.privet().forEach(m=>botMsg(m,true)); setNote('privet');
+}
+$('#rst').addEventListener('click', ()=>{ if(!busy) start(); });
+start();
+/* варианты фона чата: пыльно-серые без желтизны. ?tg=1|2|3 или клавиши 1, 2, 3 */
+const TG = {1:'#E6E8EB', 2:'#D9DFE6', 3:'#D5D6D8'};  // 1 светлый пыльный, 2 пыльно-голубой, 3 графитовый пыльный
+const setTg = n => { if(TG[n]) document.documentElement.style.setProperty('--tg-bg', TG[n]); };
+setTg(new URLSearchParams(location.search).get('tg') || 1);
+addEventListener('keydown', e => { if(document.activeElement && document.activeElement.tagName==='INPUT') return; setTg(e.key); });
+</script>
+</body>
+</html>
