@@ -97,7 +97,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tg-head b{display:block;font-size:.98em;font-weight:600;letter-spacing:-.01em}
 .tg-head small{font-size:.78em;color:#8C9097}
 .tg-head .rst{margin-left:auto;border:0;background:transparent;color:#2E6DB4;font-size:.8em;padding:.3em}
-.feed{overflow:auto;padding:.9em .7em 1.1em;display:flex;flex-direction:column;gap:.5em;background-color:var(--tg-bg);background-image:radial-gradient(rgba(18,19,20,.06) 1px,transparent 1.2px);background-size:18px 18px;scroll-behavior:smooth;scrollbar-width:none}
+.feed{position:relative;overflow:auto;padding:.9em .7em 1.1em;display:flex;flex-direction:column;gap:.5em;background-color:var(--tg-bg);background-image:radial-gradient(rgba(18,19,20,.06) 1px,transparent 1.2px);background-size:18px 18px;scroll-behavior:smooth;scrollbar-width:none}
 .feed::-webkit-scrollbar{display:none}
 .day{align-self:center;font-size:.72em;background:rgba(40,44,52,.32);color:#fff;padding:.2em .6em;border-radius:999px;margin-bottom:.3em}
 .msg{display:grid;gap:4px;animation:in .34s var(--ease) both;flex:none}
@@ -137,6 +137,31 @@ button{font:inherit;color:inherit;cursor:pointer}
 .comp button:disabled{background:#C9CDD3}
 .toast{position:absolute;left:50%;bottom:7em;transform:translate(-50%,10px);background:rgba(18,19,20,.86);color:#fff;font-size:.8em;padding:.55em .85em;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;z-index:4}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+/* ── только телефон: ?only=phone, ?rec=1 (запись видео) и сам на мобиле ── */
+.mcap{display:none}
+body.only{overflow:hidden}
+body.only .hero{display:none}
+body.only .left{display:none}
+body.only .case{grid-template-columns:auto;justify-content:center;align-content:center;gap:0;padding:0}
+body.only{--ph:min(86svh,200vw)}
+body.only .mcap{display:flex;position:absolute;top:clamp(.8rem,2.4svh,1.6rem);left:0;right:0;justify-content:center;align-items:center;gap:.6rem}
+body.only .mcap .ava{width:30px;height:30px}
+body.only .mcap span{font-size:.92rem;letter-spacing:-.01em;color:var(--ink-2)}
+body.only .mcap b{font-weight:500;color:var(--ink)}
+body.only .case{padding-top:clamp(2.4rem,6svh,3.6rem)}
+body.rec{--ph:92svh}
+body.rec .mcap{display:none}
+body.rec .case{padding-top:0}
+body.rec .phone{box-shadow:0 40px 80px -40px rgba(18,19,20,.35),0 0 0 1px rgba(18,19,20,.25)}
+.screen::after{content:"";position:absolute;left:50%;bottom:.55em;width:36%;height:.3em;border-radius:1em;background:#121314;transform:translateX(-50%);z-index:4}
+/* ── голый экран для мокапа: ?bare=1 — только экран телефона во весь вьюпорт ── */
+body.bare{--ph:100vh;overflow:hidden}
+body.bare .hero,body.bare .left,body.bare .mcap{display:none!important}
+body.bare .case{display:block;padding:0;height:100vh}
+body.bare .phone{width:100vw;height:100vh;padding:0;border-radius:0;background:none;box-shadow:none}
+body.bare .screen{border-radius:0}
+.tapring{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(18,19,20,.14);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 4px 14px -4px rgba(18,19,20,.4);pointer-events:none;z-index:50;animation:tap .55s var(--ease) forwards}
+@keyframes tap{0%{transform:scale(.6);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(1.6);opacity:0}}
 @media (max-width:900px){.case{grid-template-columns:1fr;justify-items:center}.left{display:none}}
 @media (prefers-reduced-motion:reduce){.row{animation:none}}
 </style>
@@ -158,6 +183,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <section class="scr case" id="s2">
+  <div class="mcap"><span class="ava"></span><span><b>Кейс</b> · бот юриста Полины Шумиловой</span></div>
   <div class="left">
     <div>
       <div class="who" style="display:flex;align-items:center;gap:.8rem"><div class="ava" style="width:44px;height:44px"></div><div><b style="display:block;font-weight:500">Элианора</b><span class="micro">объясняю по экранам</span></div></div>
@@ -493,6 +519,25 @@ function start(){
 }
 $('#rst').addEventListener('click', ()=>{ if(!busy) start(); });
 start();
+/* ── режимы «только телефон» и «запись» ── */
+const QP = new URLSearchParams(location.search);
+if(QP.get('only')==='phone' || QP.has('rec') || matchMedia('(max-width:700px)').matches){ document.body.classList.add('only'); document.documentElement.style.scrollSnapType='none'; }
+if(QP.has('rec')) document.body.classList.add('rec');
+if(QP.has('bare')){ document.body.classList.add('only','bare','rec'); document.documentElement.style.scrollSnapType='none'; }
+// круг на месте нажатия — видно на записи экрана
+addEventListener('pointerdown', e=>{ if(!document.body.classList.contains('rec')) return; const r=document.createElement('div'); r.className='tapring'; r.style.left=e.clientX+'px'; r.style.top=e.clientY+'px'; document.body.appendChild(r); setTimeout(()=>r.remove(),700); });
+// одинаковый кадр «главное меню» для начала и конца каждого ролика
+window.canon = function(){
+  stopText(); S.test=null; S.razbor=null; S.consent=true;
+  let g = [...feed.querySelectorAll('.msg.bot')].reverse().find(m=>m.querySelector('img[src$="glavnaya.jpg"]'));
+  if(!g){ feed.innerHTML=''; SCR.glavnaya().forEach(m=>botMsg(m,true)); g = feed.querySelector('.msg.bot'); }
+  while(g.previousSibling) g.previousSibling.remove();
+  while(g.nextSibling) g.nextSibling.remove();
+  g.style.animation='none'; g.querySelectorAll('.time').forEach(t=>t.textContent='10:00');
+  showRkb(); feed.style.scrollBehavior='auto'; feed.scrollTop=Math.max(0,g.offsetTop-10); feed.style.scrollBehavior='';
+  return g.offsetHeight+'/'+feed.clientHeight;
+};
+window.isBusy = () => busy;
 /* варианты фона чата: пыльно-серые без желтизны. ?tg=1|2|3 или клавиши 1, 2, 3 */
 const TG = {1:'#E6E8EB', 2:'#D9DFE6', 3:'#D5D6D8'};  // 1 светлый пыльный, 2 пыльно-голубой, 3 графитовый пыльный
 const setTg = n => { if(TG[n]) document.documentElement.style.setProperty('--tg-bg', TG[n]); };
