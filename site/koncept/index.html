@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Сайт Полины · два концепта</title>
+<link rel="icon" href="assets/avatar.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+body{display:grid;place-items:center;min-height:100svh;padding:var(--pad)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,860px)}
+.pick a{background:var(--white);box-shadow:0 0 0 1px var(--line);border-radius:var(--r-win);padding:clamp(1.25rem,3vw,2rem);display:flex;flex-direction:column;gap:.75rem;transition:transform .3s var(--ease)}
+.pick a:hover{transform:translateY(-4px)}
+.pick b{font-weight:300;font-size:clamp(1.8rem,1.4rem + 1.4vw,2.8rem);letter-spacing:-.045em;line-height:1.05}
+.pick span{color:var(--ink2);line-height:1.45}
+h1{font-weight:300;font-size:clamp(1.3rem,1.1rem + .8vw,2rem);letter-spacing:-.03em;margin-bottom:1.25rem;text-align:center}
+@media (max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div>
+  <h1>Сайт Полины · первые два блока</h1>
+  <div class="pick">
+    <a href="a.html"><b>А · Напишите Полине</b><span>Сайт говорит голосом Полины, как бот. Приглашение — окно переписки прямо на фото: опишите запрос, Полина ответит.</span></a>
+    <a href="b.html"><b>Б · Созвон</b><span>Бесплатная консультация как видеозвонок с Полиной: повестка 00:00, 10:00, 20:00 и кнопка «Записаться».</span></a>
+  </div>
+</div>
+</body>
+</html>

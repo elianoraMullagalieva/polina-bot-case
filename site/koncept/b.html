@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Концепт Б · «Созвон» — Полина Шумилова</title>
+<link rel="icon" href="assets/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/p_desk.jpg" fetchpriority="high">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Б · «Созвон»: бесплатная консультация показана как видеозвонок с Полиной — как баннер «Разбор» в боте.
+   Повестка 00:00 / 10:00 / 20:00 — это и есть обещание консультации. */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);min-height:min(calc(100svh - 86px),62vw);padding-bottom:var(--pad)}
+.hero .tx{display:flex;flex-direction:column;justify-content:center;gap:clamp(1.75rem,3vw,3rem);padding:clamp(1.5rem,4vw,4rem) clamp(0rem,2.5vw,3.5rem);container-type:inline-size}
+.hero h1{font-weight:300;font-size:calc(100cqi / 16.4);line-height:1.04;letter-spacing:-.045em}
+.plan h2{display:flex;align-items:center;gap:.6rem;font-weight:500;font-size:clamp(1rem,.95rem + .2vw,1.15rem);letter-spacing:-.01em}
+.plan ol{list-style:none;margin-top:.9rem;border-top:1px solid var(--line);max-width:36rem}
+.plan li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);align-items:baseline;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:clamp(1rem,.95rem + .25vw,1.2rem);letter-spacing:-.01em}
+.plan time{font-family:var(--mono);font-size:14px;color:var(--mute)}
+.plan li.now time{color:var(--acc)}
+.acts{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.5rem}
+.ask{font-size:15px;border-bottom:1px solid var(--line);padding:4px 0;transition:border-color .25s}
+.ask:hover{border-color:var(--acc)}
+.trust{font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:.25rem .75rem}
+.trust span{display:inline-flex;align-items:center;gap:.75rem;white-space:nowrap}
+.trust span+span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--mute)}
+
+/* окно звонка */
+.call{display:flex;flex-direction:column;gap:10px;background:var(--white);border-radius:var(--r-win);box-shadow:0 0 0 1px var(--line);padding:10px}
+.call .bar{display:flex;justify-content:space-between;align-items:center;padding:2px 6px;font-size:13px;color:var(--ink2)}
+.call .rec{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:13px;color:var(--ink)}
+.call .feed{position:relative;flex:1;min-height:420px;border-radius:var(--r-in);overflow:hidden;background:var(--half)}
+.call .feed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.call .name{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:.5rem;height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:14px;color:#151414;white-space:nowrap}
+.call .me{position:absolute;right:12px;bottom:12px;width:clamp(96px,22%,170px);aspect-ratio:4/3;border-radius:8px;background:#2A2928;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.call .me b{width:38px;height:38px;border-radius:50%;background:#45423F;display:grid;place-items:center;font-weight:400;font-size:13px}
+.call .me span{color:rgba(255,255,255,.7)}
+.call .ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:2px}
+.call .ctl button{height:40px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;transition:background .2s,color .2s}
+.call .ctl button:hover,.call .ctl button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.call .ctl .btn{margin-left:auto}
+@media (max-width:899px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero .tx{padding:clamp(1.25rem,6vw,2.25rem) 0 clamp(1.25rem,5vw,2rem)}
+  .hero h1{font-size:calc(100cqi / 15.9)}
+  .call .feed{flex:none;min-height:0;aspect-ratio:4/5}
+  .call .ctl .btn{margin-left:0;width:100%;justify-content:space-between}
+  .trust{flex-direction:column;gap:.35rem}
+  .trust span+span::before{display:none}
+  .trust span{white-space:normal;text-wrap:balance}
+}
+
+/* обо мне — тёмный блок, как адвент в боте */
+.ab{margin-top:var(--sec);background:var(--night);color:#fff;border-radius:var(--r-photo);padding:clamp(1.5rem,4vw,5rem) clamp(1rem,3.5vw,5rem);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,6rem);align-items:center}
+.ab .hd{container-type:inline-size}
+.ab h2{font-weight:300;font-size:min(calc(100cqi / 12.6),4rem);line-height:1.04;letter-spacing:-.045em}
+.rows{margin-top:clamp(2rem,3.5vw,3.5rem);border-top:1px solid rgba(255,255,255,.16)}
+.rows div{display:grid;grid-template-columns:minmax(6.5rem,10rem) minmax(0,1fr);align-items:baseline;gap:1rem;padding:clamp(.9rem,1.3vw,1.3rem) 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.rows b{font-weight:300;font-size:clamp(1.6rem,1.3rem + 1vw,2.6rem);letter-spacing:-.045em;line-height:1}
+.rows span{font-size:clamp(.98rem,.92rem + .2vw,1.15rem);line-height:1.4;color:rgba(255,255,255,.72);max-width:28rem}
+.ab .q{margin-top:clamp(1.75rem,3vw,3rem);font-weight:300;font-size:clamp(1.3rem,1.1rem + .8vw,2.1rem);line-height:1.2;letter-spacing:-.03em;max-width:32rem}
+.ab .q::before{content:"";display:block;width:24px;height:1px;background:var(--acc);margin-bottom:1rem}
+.ab .side{position:relative}
+.ab .side>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:var(--r-photo)}
+.tv{position:absolute;left:clamp(-4rem,-3vw,-1rem);bottom:clamp(1rem,2vw,2rem);width:min(320px,74%);background:var(--white);color:#151414;border-radius:12px;padding:8px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.tv .scr{position:relative;border-radius:7px;overflow:hidden;aspect-ratio:350/209;background:#222}
+.tv .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tv .scr i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--acc)}
+.tv .cap{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.6rem .35rem .2rem}
+.tv .cap span{font-size:14px;line-height:1.3}
+.tv .dots{display:flex;gap:4px;flex:none}
+.tv .dots button{width:22px;height:22px;display:grid;place-items:center}
+.tv .dots button::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s}
+.tv .dots button[aria-pressed="true"]::after{background:var(--acc)}
+@media (max-width:899px){
+  .ab{grid-template-columns:minmax(0,1fr);margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);border-radius:0;padding:3rem var(--pad)}
+  .ab h2{font-size:calc(100cqi / 12.4)}
+  .rows div{grid-template-columns:minmax(0,1fr);gap:.35rem}
+  .tv{position:relative;left:auto;bottom:auto;width:auto;margin:-4rem .6rem 0}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <a class="brand" href="#"><img src="assets/avatar.jpg" alt=""><span><b>Полина Шумилова</b><small><span class="dot live-dot"></span>на связи</small></span></a>
+    <nav class="nav" aria-label="Разделы"><a href="#uslugi">Услуги</a><a href="#obo-mne">Обо мне</a><a href="#keisy">Кейсы</a><a href="#riski">Риски</a><a href="#testy">Тесты</a><a href="#kontakty">Контакты</a></nav>
+    <div class="r"><div data-cg></div><button class="burger" aria-label="Меню"><span></span></button></div>
+  </header>
+
+  <!-- 01 · первый экран -->
+  <section class="hero" id="hero">
+    <div class="tx">
+      <h1 aria-label="Юрист для онлайн-бизнеса. Защищаю ваш доход от возвратов, штрафов и претензий клиентов"><span class="ln">Юрист для онлайн&#8209;бизнеса.</span><span class="ln">Защищаю ваш доход от возвратов,</span><span class="ln">штрафов и претензий клиентов</span></h1>
+      <div class="plan">
+        <h2><span class="dot"></span>Бесплатная консультация, 20 минут</h2>
+        <ol id="plan">
+          <li class="now"><time>00:00</time><span>Разберём вашу ситуацию</span></li>
+          <li><time>10:00</time><span>Найдём юридические&nbsp;уязвимости</span></li>
+          <li><time>20:00</time><span>Составим план, как обезопасить проект</span></li>
+        </ol>
+      </div>
+      <div class="acts"><a class="btn" data-start="razbor" href="#">Записаться на консультацию<i>↗</i></a><button class="ask" type="button" data-ask>или задайте вопрос</button></div>
+      <div class="trust"><span>Яндекс 4.9</span><span>Красный диплом магистра по цифровому праву</span><span>Эксперт на ТВ</span></div>
+    </div>
+    <div class="call">
+      <div class="bar"><span class="rec"><span class="dot live-dot"></span><span id="timer">00:00:00</span></span><span>2 участника</span></div>
+      <div class="feed">
+        <img src="assets/p_desk.jpg" alt="Полина Шумилова на видеозвонке" fetchpriority="high">
+        <span class="name"><span class="dot"></span>Полина Шумилова · юрист</span>
+        <div class="me"><b>Вы</b><span>подключитесь</span></div>
+      </div>
+      <div class="ctl"><button type="button" aria-pressed="false">Микрофон</button><button type="button" aria-pressed="false">Камера</button><button type="button" data-ask>Чат</button><a class="btn s" data-start="razbor" href="#">Записаться<i>↗</i></a></div>
+    </div>
+  </section>
+
+  <!-- 02 · обо мне -->
+  <section class="ab" id="obo-mne">
+    <div>
+      <div class="hd rv"><h2><span class="ln">Юрист, которому доверяют</span><span class="ln">крупные региональные</span><span class="ln">компании и медиа</span></h2></div>
+      <div class="rows rv">
+        <div><b>6 лет</b><span>практики в цифровом праве, сотни отзывов от онлайн&#8209;бизнеса</span></div>
+        <div><b>ТВ</b><span>веду экспертную рубрику по&nbsp;юридическим&nbsp;вопросам</span></div>
+        <div><b>Спикер</b><span>всероссийских профессиональных&nbsp;площадок</span></div>
+      </div>
+      <p class="q rv">Объясняю сложные юридические вопросы понятным языком</p>
+    </div>
+    <div class="side rv">
+      <img src="assets/p_red.jpg" alt="Портрет Полины Шумиловой" loading="lazy">
+      <div class="tv" id="tv">
+        <div class="scr"><img src="assets/smi1.png" alt="" id="tvimg"><i>▶</i></div>
+        <div class="cap"><span id="tvcap">Новый закон: запрет иностранных слов с 1&nbsp;марта</span><div class="dots"><button aria-pressed="true" aria-label="Эфир 1"></button><button aria-pressed="false" aria-label="Эфир 2"></button><button aria-pressed="false" aria-label="Эфир 3"></button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="end">Концепт Б · дальше: риски, услуги, кейсы, отзывы</p>
+</main>
+
+<nav class="drawer" id="drawer" aria-label="Меню">
+  <button class="x" aria-label="Закрыть">✕</button>
+  <a class="m" href="#uslugi">Услуги</a><a class="m" href="#obo-mne">Обо мне</a><a class="m" href="#keisy">Кейсы</a><a class="m" href="#riski">Риски</a><a class="m" href="#testy">Тесты</a><a class="m" href="#kontakty">Контакты</a>
+  <div data-cg></div>
+</nav>
+
+<script src="base.js"></script>
+<script>
+/* таймер звонка и «текущий пункт» повестки */
+(function(){
+  const t = document.getElementById("timer"), rows = [...document.querySelectorAll("#plan li")]; let s = 0;
+  const p = n => String(n).padStart(2, "0");
+  setInterval(() => { s++; t.textContent = `00:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; if (!reduce && s % 4 === 0) { const i = (s / 4) % rows.length; rows.forEach((r, k) => r.classList.toggle("now", k === i)); } }, 1000);
+})();
+/* кнопки звонка — просто переключатели */
+document.querySelectorAll(".call .ctl button:not([data-ask])").forEach(b => b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"));
+/* эфиры: смена кадра склейкой, без наплыва */
+(function(){
+  const T = [["assets/smi1.png", "Новый закон: запрет иностранных слов с 1 марта"], ["assets/smi2.png", "Персональные данные: как не стать жертвой утечек"], ["assets/smi3.png", "Законное увольнение: как избежать суда и штрафов"]];
+  const img = document.getElementById("tvimg"), cap = document.getElementById("tvcap"), ds = [...document.querySelectorAll("#tv .dots button")]; let i = 0, auto = true;
+  const set = k => { i = k; img.src = T[k][0]; cap.textContent = nb(T[k][1]); ds.forEach((d, j) => d.setAttribute("aria-pressed", j === k)); };
+  ds.forEach((d, k) => d.onclick = () => { auto = false; set(k); });
+  T.forEach(x => { const im = new Image(); im.src = x[0]; });
+  setInterval(() => auto && !reduce && set((i + 1) % T.length), 4000);
+})();
+mountFab(document.getElementById("hero"));
+const fab = document.querySelector(".fab");
+document.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", () => { fab.classList.add("show", "open"); const c = fab.querySelector(".chat"); c.start(); setTimeout(() => c.querySelector("textarea").focus({ preventScroll: true }), 400); }));
+</script>
+</body>
+</html>
