@@ -279,10 +279,12 @@ p,li,small{text-wrap:pretty}
 .rail.auto:hover .track,.rail.auto.hold .track{animation-play-state:paused}
 @keyframes marq{to{transform:translateX(calc(-50% - var(--g,0px) / 2))}}
 .smi .rail{margin-top:1rem;padding-bottom:.25rem}
-.vid{flex:none;width:clamp(260px,46cqi,660px);scroll-snap-align:start;border-radius:clamp(12px,1vw,18px);overflow:hidden;position:relative;aspect-ratio:16 / 9;background:#222;border:0;padding:0;cursor:pointer;display:block}
+.vid{flex:none;width:clamp(260px,46cqi,660px);scroll-snap-align:start;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;gap:.7rem;text-align:left;color:var(--ink);font:inherit}
+.vid .th{display:block;position:relative;width:100%;aspect-ratio:16 / 9;border-radius:clamp(12px,1vw,18px);overflow:hidden;background:var(--half)}
+.vid .vt{font-size:var(--fs-s);line-height:1.35;color:var(--ink2);max-width:34ch;text-wrap:pretty}
 .smi .rail::after{content:"";flex:none;width:1px}
 .smi .rail{scroll-padding-left:0}
-.vid img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .vid:hover img{transform:scale(1.04)}
 .vid:hover i{transform:translate(-50%,-50%) scale(1.08)}
 .vid i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(44px,3.4vw,60px);height:clamp(44px,3.4vw,60px);transition:transform .35s var(--ease);border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:var(--fs-cap);color:var(--acc);box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
@@ -617,9 +619,13 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
       <div class="smi rv">
         <div class="row"><h3>Выступления в СМИ:</h3><span class="mono">тяните вправо →</span></div>
         <div class="rail">
-          <button class="vid" type="button" data-vk="456268864" aria-label="Смотреть эфир: Запрет иностранных слов: как будет работать новый закон"><img src="assets/img/smi-1.jpg" alt="Запрет иностранных слов: как будет работать новый закон" width="1102" height="620" loading="lazy" decoding="async"><i>▶</i></button>
-          <button class="vid" type="button" data-vk="456266830" aria-label="Смотреть эфир: Персональные данные: как не стать жертвой утечек"><img src="assets/img/smi-2.jpg" alt="Персональные данные: как не стать жертвой утечек" width="1102" height="620" loading="lazy" decoding="async"><i>▶</i></button>
-          <button class="vid" type="button" data-vk="456266595" aria-label="Смотреть эфир: Законное увольнение: как избежать суда и штрафов"><img src="assets/img/smi-3.jpg" alt="Законное увольнение: как избежать суда и штрафов" width="1102" height="620" loading="lazy" decoding="async"><i>▶</i></button>
+          <button class="vid" type="button" data-vk="456268864"><span class="th"><img src="assets/img/smi-1.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async"><i>▶</i></span><span class="vt">Запрет иностранных слов: как будет работать новый закон</span></button>
+          <button class="vid" type="button" data-vk="456266830"><span class="th"><img src="assets/img/smi-2.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async"><i>▶</i></span><span class="vt">Персональные данные: как не стать жертвой утечек</span></button>
+          <button class="vid" type="button" data-vk="456266595"><span class="th"><img src="assets/img/smi-3.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async"><i>▶</i></span><span class="vt">Законное увольнение: как избежать суда и штрафов</span></button>
+          <button class="vid" type="button" data-vk="456266313"><span class="th"><img src="assets/img/smi-4.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async"><i>▶</i></span><span class="vt">Почему бизнесу важно регистрировать товарный знак</span></button>
+          <button class="vid" type="button" data-vk="456267116"><span class="th"><img src="assets/img/smi-5.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async"><i>▶</i></span><span class="vt">Как привлечь к ответственности должника</span></button>
+          <button class="vid" type="button" data-vk="456267686"><span class="th"><img src="assets/img/smi-6.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async"><i>▶</i></span><span class="vt">Неиспользованный сертификат: как вернуть деньги</span></button>
+          <button class="vid" type="button" data-vk="456267318"><span class="th"><img src="assets/img/smi-8.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async"><i>▶</i></span><span class="vt">Официальный брак: юридические плюсы и минусы</span></button>
         </div>
       </div>
     </div>
