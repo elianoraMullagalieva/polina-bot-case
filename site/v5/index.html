@@ -83,6 +83,7 @@ p,li,small{text-wrap:pretty}
 .btn.w{background:#fff;color:var(--ink)}.btn.w i{background:var(--ink);color:#fff}
 .btn.s{height:40px;font-size:var(--fs-s);padding-left:18px;gap:10px}.btn.s i{width:30px;height:30px;font-size:var(--fs-cap)}
 .btn.full{width:100%;justify-content:space-between}
+.btn.l{height:clamp(58px,3.4vw + 10px,66px);padding:0 7px 0 clamp(24px,2vw,32px);gap:18px;font-size:var(--fs-h4)}.btn.l i{width:clamp(44px,2.6vw + 8px,52px);height:clamp(44px,2.6vw + 8px,52px)}
 .mono{font-family:var(--mono);font-size:var(--fs-cap);letter-spacing:.01em;color:var(--mute)}
 .tag{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor;font-size:var(--fs-cap);white-space:nowrap}
 .msg{display:inline-flex;gap:4px}
@@ -114,25 +115,26 @@ p,li,small{text-wrap:pretty}
 
 /* ── 01 · первый экран ── */
 .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:auto minmax(0,1fr);column-gap:var(--gap);padding:var(--pad) 0;min-height:min(100svh,64vw)}
-.hbar{grid-column:1 / -1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;padding-bottom:var(--pad)}
+.hbar{grid-column:1;grid-row:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1rem;padding-bottom:var(--pad)}
 .hbar .brand{display:flex;align-items:center;gap:.6rem;justify-self:start}
 .hbar .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .hbar .brand b{display:block;font-weight:500;font-size:var(--fs-m);line-height:1.2}
 .hbar .brand small{display:flex;align-items:center;gap:.4em;font-size:var(--fs-cap);color:var(--ink2)}
-.nav{display:flex;justify-content:center;gap:clamp(1rem,2.2vw,3rem);font-size:var(--fs-m)}
+.nav{display:flex;justify-content:flex-end;gap:clamp(.9rem,1.9vw,2.5rem);font-size:var(--fs-m);padding-right:clamp(0rem,1vw,1rem)}
 .nav a{position:relative;padding:.4rem 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .nav a:hover::after{transform:none}
-.cpill{justify-self:end;display:flex;align-items:center;gap:.25rem;height:52px;padding:0 6px 0 22px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.cpill{position:absolute;top:clamp(.75rem,1.2vw,1.25rem);right:clamp(.75rem,1.2vw,1.25rem);z-index:2;display:flex;align-items:center;gap:.25rem;height:52px;padding:0 6px 0 22px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
 .cpill .tel{font-size:var(--fs-m);font-weight:500;letter-spacing:.01em;white-space:nowrap;padding-right:.85rem;margin-right:.25rem;border-right:1px solid var(--line)}
 .cpill .msg a{width:40px;height:40px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .cpill .msg a:hover{background:var(--half);color:var(--ink)}
-.hero .left{display:flex;flex-direction:column;padding:0 clamp(.5rem,1.6vw,2.75rem)}
+.hero .left{grid-column:1;grid-row:2;display:flex;flex-direction:column;padding:0 clamp(.5rem,1.6vw,2.75rem)}
 .copy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:min(100%,48rem);margin:0 auto;container-type:inline-size;padding:clamp(2rem,4vw,4rem) 0}
 .copy h1{margin-top:clamp(1rem,1.5vw,1.75rem);font-weight:400;font-size:min(calc(100cqi / 14.9),var(--fs-h1));line-height:1.08;letter-spacing:-.028em}
 .copy .lead{margin-top:clamp(1rem,1.4vw,1.6rem);font-size:min(calc(100cqi / 25),var(--fs-m));line-height:1.5;color:var(--ink2)}
 .copy .btn{margin-top:clamp(1.5rem,2.4vw,2.5rem)}
 .photo{position:relative;border-radius:var(--r);overflow:hidden;background:var(--half);isolation:isolate}
+.hero .photo{grid-column:2;grid-row:1 / -1}
 .photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .photo .b{position:absolute;left:clamp(.75rem,1.2vw,1.25rem);right:clamp(.75rem,1.2vw,1.25rem);bottom:clamp(.75rem,1.2vw,1.25rem);display:flex;flex-wrap:wrap;gap:8px}
 .photo .b .pill{height:38px;padding:0 16px 0 12px;gap:.5em;box-shadow:none}
@@ -145,6 +147,8 @@ p,li,small{text-wrap:pretty}
 @media (max-width:899px){
   .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0;padding-top:0}
   .hbar{display:none}
+  .hero .photo{grid-column:1;grid-row:auto}
+  .hero .cpill{display:none}
   .hero .left{padding:0}
   .copy{padding:clamp(1.5rem,6vw,2.5rem) 0 clamp(1.25rem,5vw,2rem)}
   .copy h1{font-size:min(calc(100cqi / 14.4),var(--fs-h1))}
@@ -153,6 +157,44 @@ p,li,small{text-wrap:pretty}
 }
 @media (max-width:1180px) and (min-width:900px){.hbar .brand span{display:none}}
 @media (max-width:480px){.photo .b{gap:6px}.photo .b .pill{height:auto;min-height:34px;padding:7px 12px 7px 10px;line-height:1.3;white-space:normal;border-radius:17px;font-size:var(--fs-cap)}.photo .b .pill svg{width:16px;height:16px}}
+
+/* ── доверители ── */
+.trust .tf{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:clamp(1.5rem,2.5vw,2.5rem)}
+.trust .tf .pill{height:40px;padding:0 16px;gap:.6em;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.trust .tf .pill span{font-size:var(--fs-cap);color:var(--mute);font-variant-numeric:tabular-nums}
+.trust .tf .pill:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.trust .tf .pill[aria-pressed="true"]{background:var(--ink);color:var(--white);box-shadow:none}
+.trust .tf .pill[aria-pressed="true"] span{color:var(--n3)}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:var(--gap);margin-top:clamp(1.25rem,2vw,2rem)}
+.tr{background:var(--white);border-radius:var(--rc);padding:clamp(1.35rem,1.9vw,2.1rem);display:flex;flex-direction:column;gap:clamp(.75rem,1vw,1rem)}
+.tr[hidden]{display:none}
+.tr h3{font-weight:400;font-size:var(--fs-h3);line-height:1.12;letter-spacing:-.02em;margin-top:-.25rem}
+.tr .did{font-size:var(--fs-s);line-height:1.5;color:var(--ink2)}
+.tr blockquote{position:relative;font-size:var(--fs-s);line-height:1.55;color:var(--ink);padding-top:clamp(.9rem,1.2vw,1.25rem);border-top:1px solid var(--line)}
+.tr blockquote::before{content:"";position:absolute;left:0;top:-1px;width:24px;height:1px;background:var(--acc)}
+.tr .lnk{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.35em;font-size:var(--fs-cap);color:var(--ink2);padding-top:.25rem}
+.tr .lnk svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.tr .lnk:hover{color:var(--ink)}.tr .lnk:hover svg{transform:translate(2px,-2px)}
+.hero-tr{grid-column:1 / -1;background:var(--ink);color:var(--n1);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(1.25rem,3vw,3.5rem);align-items:end;padding:clamp(1.5rem,3vw,3.25rem)}
+.hero-tr h3{font-size:var(--fs-h2);line-height:1.05;margin:.5rem 0 .75rem}
+.hero-tr .did{color:var(--n2)}
+.hero-tr .num{display:flex;flex-direction:column;gap:.4rem}
+.hero-tr .num b{font-weight:400;font-size:clamp(2.5rem,1.4rem + 4vw,5.5rem);line-height:.95;letter-spacing:-.04em;white-space:nowrap}
+.hero-tr .res{display:flex;align-items:center;gap:.55rem;font-size:var(--fs-m);color:var(--n1)}
+.hero-tr .res::before{content:"";width:7px;height:7px;background:var(--acc);flex:none}
+.hero-tr blockquote{font-size:var(--fs-m);line-height:1.5;color:var(--n1);border-color:var(--nline)}
+.hero-tr .lnk{grid-column:3;color:var(--n2);margin-top:-.5rem}
+.hero-tr .lnk:hover{color:var(--n1)}
+.c-n3{color:var(--n3)}
+.trust .tmore{display:flex;justify-content:center;margin-top:clamp(1.25rem,2vw,2rem)}
+.trust .tmore[hidden]{display:none}
+@media (max-width:1100px){.hero-tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero-tr blockquote{grid-column:1 / -1}.hero-tr .lnk{grid-column:1}}
+@media (max-width:599px){
+  .trust .tf{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);padding:0 var(--pad)}
+  .trust .tf::-webkit-scrollbar{display:none}
+  .trust .tf .pill{flex:none}
+  .hero-tr{grid-template-columns:minmax(0,1fr);align-items:start}
+}
 
 /* ── 02 · обо мне ── */
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);padding:var(--sec) 0 clamp(2rem,4vw,4rem)}
@@ -244,10 +286,11 @@ p,li,small{text-wrap:pretty}
 .ck input.bad{box-shadow:inset 0 0 0 1.5px var(--acc)}
 .ck a{text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line)}
 .ck a:hover{text-decoration-color:currentColor}
-.lf .btn{align-self:stretch;justify-content:space-between;margin-top:.25rem;white-space:normal;text-align:left;height:auto;min-height:60px;padding-top:8px;padding-bottom:8px;padding-left:26px;line-height:1.25}
-.lf .btn i{width:46px;height:46px}
+.lf .btn{align-self:stretch;justify-content:space-between;margin-top:.25rem;white-space:normal;text-align:left;height:auto;min-height:68px;padding-top:8px;padding-bottom:8px;padding-left:30px;font-size:var(--fs-h4);line-height:1.25}
+.lf .btn i{width:52px;height:52px}
 .lf .btn[disabled]{opacity:.6;pointer-events:none}
 .lf .st{font-size:var(--fs-s);line-height:1.45;min-height:1px}
+.lf .st:empty{display:none}
 .lf .st a{text-decoration:underline;text-underline-offset:2px}
 .lf.ok>*:not(.done){display:none}
 .lf .done{display:none}
@@ -258,15 +301,17 @@ p,li,small{text-wrap:pretty}
 @media (max-width:479px){.lf .two{grid-template-columns:minmax(0,1fr)}}
 
 /* ── 04 и 09 · консультация с формой ── */
-.cons{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:var(--gap);padding:var(--sec) 0 0;align-items:stretch}
-.cons .tx{display:flex;flex-direction:column;justify-content:center;gap:clamp(1.5rem,2.6vw,2.75rem);padding:clamp(1rem,3vw,4rem) clamp(0rem,2vw,3rem) clamp(1rem,3vw,4rem) clamp(.5rem,2.5vw,4rem)}
-.cons .hd{container-type:inline-size;width:100%;max-width:44rem}
-.cons h2{font-weight:400;font-size:min(calc(100cqi / 11),var(--fs-h2));line-height:1.1;letter-spacing:-.028em}
+.cons{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:var(--gap);padding:var(--sec) 0 0;align-items:stretch}
+.cons .tx{display:flex;flex-direction:column;justify-content:center;gap:clamp(1.5rem,2.6vw,2.75rem);padding:0 clamp(0rem,2vw,3rem) 0 clamp(.5rem,2.5vw,4rem)}
+.cons .hd{container-type:inline-size;width:100%;max-width:52rem}
+.cons h2{font-weight:400;font-size:min(calc(100cqi / var(--k,17.8)),var(--fs-h2));line-height:1.1;letter-spacing:-.028em}
 .note{display:flex;gap:1rem;align-items:center;font-size:var(--fs-m);line-height:1.5;color:var(--ink2);max-width:44rem}
+.note>span:last-child{flex:1;min-width:0;container-type:inline-size}
+.note .dsk .ln{font-size:min(calc(100cqi / 26.5),var(--fs-m))}
 .note .ic{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--sh-s)}
 .note .ic svg{width:22px;height:22px}
-.cons .photo{min-height:clamp(420px,40vw,780px)}
-.cons:not(.final) .photo>img{left:auto;right:0;width:112.5%;object-position:100% 22%} /* в исходнике слева светлая полоса ~11% ширины — прячем за край */
+.cons .photo{min-height:0}
+.cons:not(.final) .photo>img{left:auto;right:0;width:112.5%;max-width:none;object-position:100% 22%} /* в исходнике слева светлая полоса ~11% ширины — прячем за край */
 @media (max-width:899px){
   .cons{grid-template-columns:minmax(0,1fr)}
   .cons .tx{padding:0}
@@ -401,7 +446,7 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
 .cmp .lf .two{grid-template-columns:minmax(0,1fr)}
 .cmp .fld input,.cmp .fld select{height:48px;font-size:var(--fs-in)}
 .cmp .fld,.cmp .ck{font-size:var(--fs-cap)}
-.cmp .lf .btn i{width:36px;height:36px}
+.cmp .lf .btn{min-height:52px;font-size:var(--fs-m);padding-left:20px}.cmp .lf .btn i{width:40px;height:40px}
 .cmp .ck{font-size:var(--fs-cap)}
 .cmp .lf .btn{min-height:46px}
 .cmp .lf .done{display:none!important}
@@ -438,6 +483,7 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
   <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.8C10.2 5.4 7.8 4.7 4.6 4.7a1 1 0 0 0-1 1v11.6a1 1 0 0 0 1 1c3 0 5.3.6 7.4 2 2.1-1.4 4.4-2 7.4-2a1 1 0 0 0 1-1V5.7a1 1 0 0 0-1-1c-3.2 0-5.6.7-7.4 2.1Z"/><path d="M12 6.8v13.5"/></g></symbol>
   <symbol id="i-voice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.2v3.6a1 1 0 0 0 1 1h2.3l6.2 4V5.2l-6.2 4H4.5a1 1 0 0 0-1 1Z"/><path d="M16.5 9.4a3.7 3.7 0 0 1 0 5.2"/><path d="M19.1 6.8a7.4 7.4 0 0 1 0 10.4"/></g></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h11a1.5 1.5 0 0 1 1.5 1.5v6.5A1.5 1.5 0 0 1 15 15H9l-3.5 3v-3H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5Z"/><path d="M16.5 9H20a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 1-1.5 1.5h-1.5V21L15 18.5h-3.5"/></g></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M7 7l10 10M17 9v8H9"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 12 5l9.5 4.5L12 14Z"/><path d="M6.5 11.6v4.2c1.4 1.4 3.3 2.2 5.5 2.2s4.1-.8 5.5-2.2v-4.2"/><path d="M21.5 9.5v5"/></g></symbol>
@@ -464,17 +510,18 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
     <div class="hbar">
       <a class="brand" href="#obo-mne"><img src="assets/avatar.jpg" alt="" width="160" height="160"><span><b>Полина Шумилова</b><small><span class="dot live-dot"></span>на связи</small></span></a>
       <nav class="nav" aria-label="Разделы"><a href="#uslugi">Услуги</a><a href="#obo-mne">Обо мне</a><a href="#keisy">Кейсы</a><a href="#riski">Риски</a><a href="#kontakty">Контакты</a></nav>
-      <div class="cpill"><a class="tel" href="tel:+79029748535">+7 (902) 974-85-35</a><span class="msg" data-msg></span></div>
+
     </div>
     <div class="left">
       <div class="copy">
         <a class="who" href="#obo-mne" style="--i:0"><svg><use href="#crown"/></svg><span>Полина Шумилова</span></a>
         <h1 aria-label="Юрист для онлайн-бизнеса, который защищает ваш доход от возвратов, штрафов и претензий клиентов"><span class="ln" style="--i:1">Юрист для онлайн&#8209;бизнеса,</span><span class="ln" style="--i:2">который защищает ваш доход</span><span class="ln" style="--i:3">от возвратов, штрафов</span><span class="ln" style="--i:4">и претензий клиентов</span></h1>
         <p class="lead" aria-label="На консультации разберём вашу ситуацию, найдём уязвимости и составим план защиты"><span class="dsk" aria-hidden="true"><span class="ln" style="--i:5">На консультации разберём вашу ситуацию,</span><span class="ln" style="--i:6">найдём уязвимости и составим план защиты</span></span><span class="mob" aria-hidden="true"><span class="ln" style="--i:5">На консультации разберём</span><span class="ln" style="--i:6">вашу ситуацию, найдём уязвимости</span><span class="ln" style="--i:7">и составим план защиты</span></span></p>
-        <button class="btn" type="button" data-lead style="--i:8">Бесплатная консультация<i>↗</i></button>
+        <button class="btn l" type="button" data-lead>Бесплатная консультация<i>↗</i></button>
       </div>
     </div>
     <div class="photo">
+      <div class="cpill"><a class="tel" href="tel:+79029748535">+7 (902) 974-85-35</a><span class="msg" data-msg></span></div>
       <img src="assets/img/hero-1680.jpg" srcset="assets/img/hero-800.jpg 800w, assets/img/hero-1200.jpg 1200w, assets/img/hero-1680.jpg 1680w, assets/img/hero-2200.jpg 2200w" sizes="(max-width:899px) 100vw, 50vw" alt="Полина Шумилова" width="2200" height="2448" fetchpriority="high">
       <div class="b"><span class="pill" style="--i:0"><svg aria-hidden="true"><use href="#i-star"/></svg>Яндекс 4.9</span><span class="pill" style="--i:1"><svg aria-hidden="true"><use href="#i-cap"/></svg>Красный диплом магистра по&nbsp;цифровому праву</span><span class="pill" style="--i:2"><svg aria-hidden="true"><use href="#i-tv"/></svg>Эксперт на&nbsp;ТВ</span></div>
     </div>
@@ -529,8 +576,8 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
   <!-- 04 · консультация -->
   <section class="cons lazy">
     <div class="tx">
-      <div class="hd rv"><h2>Мои клиенты приходят не&nbsp;потому, что уже случилась проблема. А&nbsp;потому что хотят заранее понимать, где бизнес может потерять деньги</h2></div>
-      <p class="note rv"><span class="ic"><svg><use href="#i-chat"/></svg></span><span>На бесплатной консультации мы спокойно разберём вашу ситуацию и&nbsp;поймём, где сейчас самое уязвимое место и&nbsp;как вас обезопасить</span></p>
+      <div class="hd rv"><h2 aria-label="Мои клиенты приходят не потому, что уже случилась проблема. А потому что хотят заранее понимать, где бизнес может потерять деньги"><span class="dsk" aria-hidden="true"><span class="ln">Мои клиенты приходят не&nbsp;потому, что</span><span class="ln">уже случилась проблема. А&nbsp;потому</span><span class="ln">что хотят заранее понимать, где</span><span class="ln">бизнес может потерять деньги</span></span><span class="mob" aria-hidden="true">Мои клиенты приходят не&nbsp;потому, что уже случилась проблема. А&nbsp;потому что хотят заранее понимать, где бизнес может потерять деньги</span></h2></div>
+      <p class="note rv"><span class="ic"><svg><use href="#i-chat"/></svg></span><span aria-label="На бесплатной консультации мы спокойно разберём вашу ситуацию и поймём, где сейчас самое уязвимое место и как вас обезопасить"><span class="dsk" aria-hidden="true"><span class="ln">На бесплатной консультации мы спокойно разберём</span><span class="ln">вашу ситуацию и&nbsp;поймём, где сейчас самое уязвимое</span><span class="ln">место и&nbsp;как вас обезопасить</span></span><span class="mob" aria-hidden="true">На бесплатной консультации мы спокойно разберём вашу ситуацию и&nbsp;поймём, где сейчас самое уязвимое место и&nbsp;как вас обезопасить</span></span></p>
       <form class="lf rv" data-where="Блок «Мои клиенты приходят…»" novalidate></form>
     </div>
     <div class="photo rv">
@@ -581,6 +628,45 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
   </section>
 
   <!-- 08 · отзывы -->
+  <!-- доверители -->
+  <section class="sec trust lazy" id="doveriteli">
+    <div class="top rv">
+      <span class="tag">Мне доверяют</span>
+      <div class="hd"><h2 style="--k:22.6;--km:14.4" aria-label="Кофейни, онлайн-школы, сервисы и блогеры, которые доверили мне юридическую защиту"><span class="dsk" aria-hidden="true"><span class="ln">Кофейни, онлайн-школы, сервисы и&nbsp;блогеры,</span><span class="ln">которые доверили мне юридическую защиту</span></span><span class="mob" aria-hidden="true"><span class="ln">Кофейни, онлайн-школы,</span><span class="ln">сервисы и&nbsp;блогеры, которые</span><span class="ln">доверили мне юридическую</span><span class="ln">защиту</span></span></h2></div>
+    </div>
+    <div class="tf rv" role="group" aria-label="Сфера"><button class="pill" type="button" data-f="all" aria-pressed="true">Все<span>18</span></button><button class="pill" type="button" data-f="edu" aria-pressed="false">Онлайн-школы и эксперты<span>4</span></button><button class="pill" type="button" data-f="svc" aria-pressed="false">Сервисы и агентства<span>5</span></button><button class="pill" type="button" data-f="brand" aria-pressed="false">Бренды и магазины<span>2</span></button><button class="pill" type="button" data-f="blog" aria-pressed="false">Блогеры и творчество<span>3</span></button><button class="pill" type="button" data-f="off" aria-pressed="false">Офлайн-бизнес<span>4</span></button></div>
+    <div class="tg">
+      <article class="tr hero-tr" data-g="blog">
+        <div class="hl">
+          <span class="t-cap c-n3">Блогер, научпоп о&nbsp;косметике · 45,2 тыс.</span>
+          <h3>Илья Туров</h3>
+          <p class="did">Ответ на&nbsp;претензию и&nbsp;пояснения в&nbsp;Роспотребнадзор</p>
+        </div>
+        <div class="num"><span class="t-cap c-n3">Претензия</span><b>30&nbsp;млн&nbsp;₽</b><span class="res">Полный отказ, в&nbsp;суд не&nbsp;пошли</span></div>
+        <blockquote>Мне выставили претензию на&nbsp;30 миллионов за&nbsp;правду о&nbsp;составе продукта. Полина подготовила ответ, и&nbsp;в&nbsp;суд никто не&nbsp;пошёл. Знаю, что есть кому меня защитить.</blockquote>
+        <a class="lnk" href="https://t.me/iliaturov" target="_blank" rel="nofollow noopener">t.me/iliaturov<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </article>
+      <article class="tr" data-g="off"><span class="t-cap c-mute">Сеть кофеен, Москва</span><h3>Rébellion Clubhouse</h3><p class="did">Полная юридическая упаковка сайта: 2&nbsp;оферты (ИП и ООО), политики, согласия, cookie, программа лояльности, инструкция по внедрению</p><blockquote>Сайт объединяет кофейню, магазин, тренировки и программу лояльности, и для каждой части теперь есть понятные правила. Полина разобралась во всех направлениях и собрала комплект, который легко внедрить.</blockquote><a class="lnk" href="https://theclubhouse.ru/" target="_blank" rel="nofollow noopener">theclubhouse.ru<svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+      <article class="tr" data-g="edu"><span class="t-cap c-mute">Диана Пушкова · онлайн-школа ухода за&nbsp;волосами, блог 192&nbsp;тыс.</span><h3>Push Dish</h3><p class="did">Аудит бота, сайта и Instagram, юридическая упаковка сайта, сведения для РКН</p><blockquote>Полина проверила бота, сайт и Instagram и оформила блог с юридической точностью. Теперь продажи и реклама работают спокойно.</blockquote><a class="lnk" href="https://pushdish.ru/" target="_blank" rel="nofollow noopener">pushdish.ru<svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+      <article class="tr" data-g="svc"><span class="t-cap c-mute">Онлайн-платформа турниров</span><h3>SERV</h3><p class="did">Аудит платформы, оферты для участников и организаторов, пользовательское соглашение, уведомление в РКН</p><blockquote>Полина разобрала платформу целиком и подготовила документы и для участников, и для организаторов. Теперь мы понимаем, кто за что отвечает, и спокойно масштабируемся.</blockquote><a class="lnk" href="https://servace.ru/" target="_blank" rel="nofollow noopener">servace.ru<svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+      <article class="tr" data-g="brand"><span class="t-cap c-mute">Бренд, интернет-магазин</span><h3>Moon &amp; Dawn</h3><p class="did">Аудит сайта, юридическая упаковка, партнёрское соглашение, заключение по товарному знаку</p><blockquote>Аудит показал риски на сайте, о которых мы не задумывались, а заключение по товарному знаку помогло понять, как защитить название бренда.</blockquote></article>
+      <article class="tr" data-g="brand"><span class="t-cap c-mute">Бренд косметики</span><h3>Космо</h3><p class="did">Заявление о недобросовестной конкуренции</p><blockquote>Полина помогла защитить бизнес от недобросовестного конкурента и подготовила заявление с сильной позицией.</blockquote><a class="lnk" href="https://cosmo-hair.ru/" target="_blank" rel="nofollow noopener">cosmo-hair.ru<svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+      <article class="tr" data-g="blog"><span class="t-cap c-mute">Художница, блог 11,6 тыс.</span><h3>Тонечка Углова</h3><p class="did">Правовой аудит сайта, оферта, персональные данные, переход на ИП, юридическая упаковка</p><blockquote>Аудит показал слабые места сайта, а Полина помогла всё исправить и перейти на ИП без ошибок.</blockquote></article>
+      <article class="tr" data-g="svc"><span class="t-cap c-mute">AI-агентство: ИИ-аватары для экспертов и бизнеса</span><h3>Brandy AI Agency</h3><p class="did">Юридическая упаковка</p><blockquote>Полина быстро разобралась в специфике AI-продукта и собрала документы, с которыми можно работать с клиентами без лишних рисков.</blockquote></article>
+      <article class="tr" data-g="off"><span class="t-cap c-mute">Гостевой дом</span><h3>Резиденция 372</h3><p class="did">Комплект документов для сайта: оферта, политика и согласия на обработку ПДн, уведомление в РКН, памятки по размещению и домену</p><blockquote>Получили полный комплект документов для сайта и понятную инструкцию, куда что разместить. Всё сделано аккуратно и под наш формат бронирования.</blockquote><a class="lnk" href="https://hotel372.ru/" target="_blank" rel="nofollow noopener">hotel372.ru<svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+      <article class="tr" data-g="svc"><span class="t-cap c-mute">Онлайн-сервис анализа футбольных матчей</span><h3>FutsalStat</h3><p class="did">Пользовательское соглашение, политика ПДн, согласия, уведомление в РКН</p><blockquote>Для веб-сервиса нужен был полный пакет документов по данным пользователей. Полина подготовила его под наш продукт, всё понятно и структурно.</blockquote><a class="lnk" href="https://futsalstat.ru/" target="_blank" rel="nofollow noopener">futsalstat.ru<svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+      <article class="tr" data-g="edu"><span class="t-cap c-mute">Клуб предпринимателей бьюти-индустрии</span><h3>Бьюти-бизнес со страстью</h3><p class="did">Оферта клубной подписки и инструкция по размещению</p><blockquote>Полина подготовила оферту клуба под нашу модель подписки и подробно показала, как разместить её на сайте.</blockquote><a class="lnk" href="https://alexandravailenko.ru/" target="_blank" rel="nofollow noopener">alexandravailenko.ru<svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+      <article class="tr" data-g="blog"><span class="t-cap c-mute">Музыка и релизы</span><h3>Музыкальный проект</h3><p class="did">Договоры записи и сведения, лицензионный договор, руководство по правам на треки</p><blockquote>Полина разобрала все договоры по трекам и собрала руководство, в котором видно, у кого какие права. Теперь мы уверены в каждом релизе.</blockquote></article>
+      <article class="tr" data-g="edu"><span class="t-cap c-mute">Онлайн-уроки иврита</span><h3>Иврит онлайн</h3><p class="did">Оферта, политика и согласия на обработку ПДн, согласие на рассылку</p><blockquote>Теперь у моих уроков есть оферта и все документы по персональным данным. Работаю с учениками спокойно.</blockquote><a class="lnk" href="https://t.me/ivritpolina" target="_blank" rel="nofollow noopener">t.me/ivritpolina<svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+      <article class="tr" data-g="svc"><span class="t-cap c-mute">Креативное агентство</span><h3>NLP Studio</h3><p class="did">Регистрация товарного знака: ответ на запрос ФИПС</p><blockquote>Регистрация товарного знака прошла спокойно и без сложностей. Теперь бренд юридически закреплён и защищён.</blockquote></article>
+      <article class="tr" data-g="off"><span class="t-cap c-mute">СПА-салон</span><h3>Солнце Египта</h3><p class="did">Юридическая упаковка</p><blockquote>Помогли собрать документы для салона и сайта, объяснили всё простым языком.</blockquote><a class="lnk" href="https://solnce-egipta.ru/" target="_blank" rel="nofollow noopener">solnce-egipta.ru<svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+      <article class="tr" data-g="off"><span class="t-cap c-mute">ООО</span><h3>Клематис</h3><p class="did">Упрощённая ликвидация компании</p><blockquote>Ликвидацию провели по шагам и без лишних хлопот, всё было понятно на каждом этапе.</blockquote></article>
+      <article class="tr" data-g="svc"><span class="t-cap c-mute">Онлайн-сервис знакомств</span><h3>Make Meet</h3><p class="did">Юридическое сопровождение сервиса</p><a class="lnk" href="https://make-meet.ru/" target="_blank" rel="nofollow noopener">make-meet.ru<svg aria-hidden="true"><use href="#i-ext"/></svg></a></article>
+      <article class="tr" data-g="edu"><span class="t-cap c-mute">Психолог</span><h3>Лилия Воложанина</h3><p class="did">Юридическое сопровождение эксперта</p></article>
+    </div>
+    <div class="tmore"><button class="btn s" type="button" id="tmore">Показать всех<i>↓</i></button></div>
+  </section>
+
   <section class="night lazy" id="otzyvy">
     <div class="in top rv">
       <img class="ava" src="assets/polina.png" alt="Полина Шумилова" width="518" height="518" loading="lazy" decoding="async">
@@ -620,8 +706,8 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
   <!-- 09 · финал -->
   <section class="cons final lazy" id="kontakty">
     <div class="tx">
-      <div class="hd rv"><h2>Иногда один короткий разговор помогает увидеть риск, который потом стоил бы гораздо дороже</h2></div>
-      <p class="note rv"><span class="ic"><svg><use href="#i-chat"/></svg></span><span>На бесплатной консультации мы спокойно разберём вашу ситуацию и&nbsp;поймём, где сейчас самое уязвимое место и&nbsp;как вас обезопасить</span></p>
+      <div class="hd rv"><h2 style="--k:15.4" aria-label="Иногда один короткий разговор помогает увидеть риск, который потом стоил бы гораздо дороже"><span class="dsk" aria-hidden="true"><span class="ln">Иногда один короткий разговор</span><span class="ln">помогает увидеть риск, который</span><span class="ln">потом стоил бы гораздо дороже</span></span><span class="mob" aria-hidden="true">Иногда один короткий разговор помогает увидеть риск, который потом стоил бы гораздо дороже</span></h2></div>
+      <p class="note rv"><span class="ic"><svg><use href="#i-chat"/></svg></span><span aria-label="На бесплатной консультации мы спокойно разберём вашу ситуацию и поймём, где сейчас самое уязвимое место и как вас обезопасить"><span class="dsk" aria-hidden="true"><span class="ln">На бесплатной консультации мы спокойно разберём</span><span class="ln">вашу ситуацию и&nbsp;поймём, где сейчас самое уязвимое</span><span class="ln">место и&nbsp;как вас обезопасить</span></span><span class="mob" aria-hidden="true">На бесплатной консультации мы спокойно разберём вашу ситуацию и&nbsp;поймём, где сейчас самое уязвимое место и&nbsp;как вас обезопасить</span></span></p>
       <form class="lf rv" data-where="Финальный блок «Иногда один короткий разговор…»" novalidate></form>
     </div>
     <div class="photo rv">
@@ -731,6 +817,7 @@ document.querySelectorAll(".hero h1 .ln, .rv .ln").forEach(l => { l.classList.ad
     hero.classList.add("go");
     if (reduce) return;
     const k = innerWidth < 620 ? .75 : 1;
+    rise(hero.querySelector(".photo .cpill"), 650, -10, 800);
     hero.querySelectorAll(".hbar>*").forEach((el, i) => play(el, [{ opacity: 0, transform: "translateY(-10px)" }, { opacity: 1, transform: "none" }], 80 + i * 90, 800));
     const ph = hero.querySelector(".photo"), im = ph.querySelector("img");
     play(ph, [{ opacity: 0, transform: `translateY(${40 * k}px)` }, { opacity: 1, transform: "none" }], 100, 1300);
@@ -757,6 +844,32 @@ const io = new IntersectionObserver(es => {
     });
 }, { threshold: 0, rootMargin: "0px 0px -6% 0px" });
 document.querySelectorAll(".rv, .rail:not([data-auto])").forEach(el => io.observe(el));
+
+/* доверители: фильтр по сферам и «показать всех» — карточки входят каскадом */
+(function(){
+  const sec = document.getElementById("doveriteli"); if (!sec) return;
+  const cards = [...sec.querySelectorAll(".tr")], more = document.getElementById("tmore"), pills = [...sec.querySelectorAll(".tf .pill")];
+  const N = () => { const c = getComputedStyle(sec.querySelector(".tg")).gridTemplateColumns.split(" ").length; return 1 + (c > 1 ? c * 2 : 4); };   // карточка Турова + два полных ряда (на телефоне 4)
+  const Q = "cubic-bezier(.16,1,.3,1)";
+  let f = "all", open = false;
+  const show = from => {
+    const list = cards.filter(c => f === "all" || c.dataset.g === f);
+    const lim = f === "all" && !open ? N() : Infinity, vis = list.slice(0, lim);
+    cards.forEach(c => c.hidden = !vis.includes(c));
+    more.parentElement.hidden = !(f === "all" && !open && list.length > lim);
+    if (from != null && !reduce) vis.slice(from).forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(22px)" }, { opacity: 1, transform: "none" }], { delay: i * 70, duration: 800, easing: Q, fill: "backwards" }));
+  };
+  pills.forEach(p => p.addEventListener("click", () => { f = p.dataset.f; pills.forEach(x => x.setAttribute("aria-pressed", x === p)); show(0); }));
+  more.addEventListener("click", () => { const from = N(); open = true; show(from); });
+  more.firstChild.nodeValue = "Показать всех " + cards.length;
+  show(null);
+  const io2 = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io2.disconnect(); if (!reduce) cards.filter(c => !c.hidden).forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], { delay: 150 + i * 90, duration: 1000, easing: Q, fill: "backwards" })); }, { rootMargin: "0px 0px -8% 0px" });
+  io2.observe(sec.querySelector(".tg"));
+})();
+
+/* картинки: подгрузить и декодировать за два экрана до появления — без рывков при прокрутке */
+const pre = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const im = e.target; pre.unobserve(im); im.loading = "eager"; if (im.decode) im.decode().catch(() => {}); }), { rootMargin: "200% 0px" });
+document.querySelectorAll("main img, section img").forEach(im => { im.decoding = "async"; pre.observe(im); });
 
 /* шапка на телефоне */
 const mh = document.getElementById("mhead"); let ly = 0, tick = false;
