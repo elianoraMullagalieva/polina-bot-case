@@ -271,7 +271,8 @@ p,li,small{text-wrap:pretty}
 .smi .row{padding-right:var(--bleed)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
 .smi h3{font-weight:400;font-size:var(--fs-h3);letter-spacing:-.02em}
-.rail{display:flex;gap:clamp(.6rem,1vw,1rem);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+/* лента листается только по горизонтали: вертикальный жест всегда уходит странице */
+.rail{display:flex;gap:clamp(.6rem,1vw,1rem);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
 .rail::-webkit-scrollbar{display:none}
 .rail.drag{scroll-snap-type:none;cursor:grabbing}
 .rail.auto{overflow:hidden;cursor:default;scroll-snap-type:none}
