@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,8 +21,8 @@
   --sh-s:0 4px 14px -6px rgba(0,0,0,.18); --sh-l:0 30px 70px -30px rgba(0,0,0,.45);
   /* 7 ролей текста: H1–H4, M, S, подпись. Заголовки с .ln ещё подгоняются под ширину колонки, но не крупнее своей роли */
   --fs-h1:clamp(1.6rem,.9rem + 2.9vw,3.6rem);   --lh-h1:1.06;
-  --fs-h2:clamp(1.45rem,1rem + 1.4vw,2.5rem);   --lh-h2:1.1;
-  --fs-h3:clamp(1.2rem,1.05rem + .55vw,1.75rem); --lh-h3:1.15;
+  --fs-h2:clamp(1.75rem,1rem + 2vw,3rem);   --lh-h2:1.1;
+  --fs-h3:clamp(1.25rem,1.05rem + .75vw,1.9rem); --lh-h3:1.15;
   --fs-h4:clamp(1.05rem,1rem + .25vw,1.25rem);  --lh-h4:1.25;
   --fs-m:clamp(.95rem,.9rem + .2vw,1.0625rem);  --lh-m:1.5;
   --fs-s:.875rem;                               --lh-s:1.45;
@@ -35,7 +35,7 @@
   --r:clamp(1rem,.7rem + .8vw,1.75rem);
   --rc:clamp(14px,1.2vw,20px);
   --sec:clamp(3.5rem,7vw,8rem);
-  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease:cubic-bezier(.2,.8,.2,1); --quint:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -51,7 +51,7 @@ button{background:none;border:0;cursor:pointer}
 h1,h2,h3,h4{text-wrap:balance}
 p,li,small{text-wrap:pretty}
 /* блоки ниже первого экрана браузер рисует, только когда до них долистали */
-.lazy{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.lazy{}
 
 /* роли текста: в новых блоках только они */
 .t-h1{font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:400;letter-spacing:-.03em}
@@ -64,8 +64,9 @@ p,li,small{text-wrap:pretty}
 .c-ink2{color:var(--ink2)}.c-mute{color:var(--mute)}
 
 /* ── элементы кита ── */
-.who{display:inline-flex;align-items:center;gap:.5em;font-size:var(--fs-m);border-bottom:1px solid currentColor;padding-bottom:1px}
-.who svg{width:1.4em;height:1.4em}
+.who{display:inline-flex;align-items:center;gap:.6em;font-size:var(--fs-m);line-height:1.3}
+.who svg{width:1.6em;height:1.6em;flex:none}
+.who span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.38em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);padding-bottom:.2em}
 .pill{display:inline-flex;align-items:center;gap:.45em;height:34px;padding:0 14px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);font-size:var(--fs-s);white-space:nowrap;color:var(--ink)}
 .pill.s{height:30px;font-size:var(--fs-cap);padding:0 12px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
@@ -112,38 +113,46 @@ p,li,small{text-wrap:pretty}
 .drawer .ft .tel{font-size:var(--fs-h4)}
 
 /* ── 01 · первый экран ── */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);padding:var(--pad) 0;min-height:min(100svh,64vw)}
-.hero .left{display:flex;flex-direction:column;padding:clamp(.5rem,1vw,1.5rem) clamp(.5rem,2.5vw,4rem)}
-.nav{display:flex;gap:clamp(1.25rem,2.2vw,3rem);font-size:var(--fs-m)}
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:auto minmax(0,1fr);column-gap:var(--gap);padding:var(--pad) 0;min-height:min(100svh,64vw)}
+.hbar{grid-column:1 / -1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;padding-bottom:var(--pad)}
+.hbar .brand{display:flex;align-items:center;gap:.6rem;justify-self:start}
+.hbar .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.hbar .brand b{display:block;font-weight:500;font-size:var(--fs-m);line-height:1.2}
+.hbar .brand small{display:flex;align-items:center;gap:.4em;font-size:var(--fs-cap);color:var(--ink2)}
+.nav{display:flex;justify-content:center;gap:clamp(1rem,2.2vw,3rem);font-size:var(--fs-m)}
 .nav a{position:relative;padding:.4rem 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .nav a:hover::after{transform:none}
-.copy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:min(100%,48rem);margin:0 auto;container-type:inline-size;padding:clamp(2rem,5vw,5rem) 0}
+.cpill{justify-self:end;display:flex;align-items:center;gap:.25rem;height:52px;padding:0 6px 0 22px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.cpill .tel{font-size:var(--fs-m);font-weight:500;letter-spacing:.01em;white-space:nowrap;padding-right:.85rem;margin-right:.25rem;border-right:1px solid var(--line)}
+.cpill .msg a{width:40px;height:40px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.cpill .msg a:hover{background:var(--half);color:var(--ink)}
+.hero .left{display:flex;flex-direction:column;padding:0 clamp(.5rem,1.6vw,2.75rem)}
+.copy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:min(100%,48rem);margin:0 auto;container-type:inline-size;padding:clamp(2rem,4vw,4rem) 0}
 .copy h1{margin-top:clamp(1rem,1.5vw,1.75rem);font-weight:400;font-size:min(calc(100cqi / 14.9),var(--fs-h1));line-height:1.08;letter-spacing:-.028em}
-.copy .lead{margin-top:clamp(1rem,1.4vw,1.6rem);font-size:min(calc(100cqi / 26),var(--fs-m));line-height:1.45;color:var(--ink2)}
+.copy .lead{margin-top:clamp(1rem,1.4vw,1.6rem);font-size:min(calc(100cqi / 25),var(--fs-m));line-height:1.5;color:var(--ink2)}
 .copy .btn{margin-top:clamp(1.5rem,2.4vw,2.5rem)}
 .photo{position:relative;border-radius:var(--r);overflow:hidden;background:var(--half);isolation:isolate}
 .photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
-.hero .photo>img{transform:scale(1.06);transition:transform 1.6s var(--ease)}
-.loaded .hero .photo>img{transform:none}
-.photo .t{position:absolute;left:clamp(.75rem,1.2vw,1.25rem);right:clamp(.75rem,1.2vw,1.25rem);top:clamp(.75rem,1.2vw,1.25rem);display:flex;justify-content:space-between;align-items:center;gap:.5rem}
-.photo .t .r{display:flex;align-items:center;gap:6px}
-.photo .tel{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink);background:var(--glass2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:var(--fs-s);white-space:nowrap;color:var(--ink)}
-.photo .b{position:absolute;left:clamp(.75rem,1.2vw,1.25rem);right:clamp(.75rem,1.2vw,1.25rem);bottom:clamp(.75rem,1.2vw,1.25rem);display:flex;flex-wrap:wrap;gap:6px}
-.photo .b .pill{box-shadow:none}
+.photo .b{position:absolute;left:clamp(.75rem,1.2vw,1.25rem);right:clamp(.75rem,1.2vw,1.25rem);bottom:clamp(.75rem,1.2vw,1.25rem);display:flex;flex-wrap:wrap;gap:8px}
+.photo .b .pill{height:38px;padding:0 16px 0 12px;gap:.5em;box-shadow:none}
+.photo .b .pill svg{width:18px;height:18px;flex:none}
+/* оркестр: строки заголовков поднимаются из-под маски, элементы входят внахлёст */
+.ln.m{overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ln.m>.li{display:inline-block}
+.js .hero{visibility:hidden}
+.js .hero.go{visibility:visible}
 @media (max-width:899px){
-  .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:0}
-  .nav{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0;padding-top:0}
+  .hbar{display:none}
   .hero .left{padding:0}
   .copy{padding:clamp(1.5rem,6vw,2.5rem) 0 clamp(1.25rem,5vw,2rem)}
   .copy h1{font-size:min(calc(100cqi / 14.4),var(--fs-h1))}
-  .copy .lead{font-size:min(calc(100cqi / 24.5),var(--fs-m))}
+  .copy .lead{font-size:min(calc(100cqi / 21),var(--fs-m))}
   .photo{aspect-ratio:4/5}
-  .photo .t .live{display:none}
-  .photo .t{justify-content:flex-end}
 }
-@media (max-width:439px){.photo .t .tel{display:none}}
-@media (max-width:420px){.photo .b .pill{height:auto;min-height:30px;padding:6px 12px;line-height:1.3;white-space:normal;border-radius:15px}}
+@media (max-width:1180px) and (min-width:900px){.hbar .brand span{display:none}}
+@media (max-width:480px){.photo .b{gap:6px}.photo .b .pill{height:auto;min-height:34px;padding:7px 12px 7px 10px;line-height:1.3;white-space:normal;border-radius:17px;font-size:var(--fs-cap)}.photo .b .pill svg{width:16px;height:16px}}
 
 /* ── 02 · обо мне ── */
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);padding:var(--sec) 0 clamp(2rem,4vw,4rem)}
@@ -163,12 +172,17 @@ p,li,small{text-wrap:pretty}
 .rail{display:flex;gap:clamp(.6rem,1vw,1rem);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .rail.drag{scroll-snap-type:none;cursor:grabbing}
+.rail.auto{overflow:hidden;cursor:default;scroll-snap-type:none}
+.rail.auto .track{display:flex;gap:inherit;width:max-content;animation:marq var(--dur,90s) linear infinite}
+.rail.auto:hover .track,.rail.auto.hold .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(calc(-50% - var(--g,0px) / 2))}}
 .smi .rail{margin-top:1rem;padding-bottom:.25rem}
-.vid{flex:none;width:min(350px,72vw);scroll-snap-align:start;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:350/209;background:#222}
+.vid{flex:none;width:clamp(200px,calc((100% - 2rem) / 2.3),350px);scroll-snap-align:start;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:350/209;background:#222}
 .vid img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .vid:hover img{transform:scale(1.04)}
 .vid i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:var(--fs-cap);color:var(--acc);box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 @media (max-width:899px){
+  .vid{width:min(350px,72vw)}
   .about{grid-template-columns:minmax(0,1fr)}
   .about .ph{aspect-ratio:4/5}
   .about .tx{padding:0}
@@ -189,14 +203,14 @@ p,li,small{text-wrap:pretty}
 .risks .lead{color:var(--glass)}
 .risks .hint{color:var(--n3)}
 .cards{padding:1rem clamp(1rem,3vw,4rem) .5rem;scroll-padding:0 clamp(1rem,3vw,4rem)}
-.card{flex:none;width:clamp(280px,24vw,440px);scroll-snap-align:start;background:var(--white);color:var(--ink);border-radius:var(--rc);padding:clamp(1.1rem,1.5vw,1.6rem);display:flex;flex-direction:column;gap:.75rem;transition:transform .35s var(--ease)}
+.card{flex:none;width:clamp(280px,24vw,440px);scroll-snap-align:start;background:var(--white);color:var(--ink);border-radius:var(--rc);padding:clamp(1.35rem,1.9vw,2.1rem);display:flex;flex-direction:column;gap:clamp(1rem,1.3vw,1.4rem);transition:transform .35s var(--ease)}
 .card:hover{transform:translateY(-4px)}
 .card .tag{align-self:flex-start;height:28px;font-size:var(--fs-cap);box-shadow:inset 0 0 0 1px var(--line)}
 .card h3{font-weight:400;font-size:var(--fs-h3);line-height:1.15;letter-spacing:-.02em;min-height:2.3em}
-.card p{font-size:var(--fs-s);line-height:1.5;color:var(--ink2)}
-.card .sum{margin-top:auto;padding-top:.75rem;border-top:1px solid var(--line)}
+.card p{font-size:var(--fs-s);line-height:1.6;color:var(--ink2);padding-bottom:.25rem}
+.card .sum{margin-top:auto;padding-top:clamp(1rem,1.3vw,1.4rem);border-top:1px solid var(--line)}
 .card .sum small{display:block;font-size:var(--fs-cap);color:var(--mute)}
-.card .sum b{display:flex;align-items:center;gap:.55rem;font-weight:500;font-size:var(--fs-h4);margin-top:.2rem;white-space:nowrap}
+.card .sum b{display:flex;align-items:center;gap:.55rem;font-weight:500;font-size:var(--fs-h4);margin-top:.4rem;white-space:nowrap}
 .card .sum b::before{content:"";width:7px;height:7px;background:var(--acc);flex:none}
 .mine{display:inline-flex;align-items:center;gap:.5em;height:34px;padding:0 14px 0 6px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:var(--fs-s);transition:background .2s,color .2s;align-self:flex-start}
 .mine i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-style:normal;font-size:var(--fs-cap);color:transparent;transition:.2s}
@@ -215,21 +229,23 @@ p,li,small{text-wrap:pretty}
 }
 
 /* ── форма заявки ── */
-.lf{display:flex;flex-direction:column;gap:.9rem;width:100%;max-width:36rem}
-.lf .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem}
-.fld{display:flex;flex-direction:column;gap:.35rem;font-size:var(--fs-cap);color:var(--ink2)}
-.fld input,.fld select{height:52px;border:0;border-radius:14px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);padding:0 16px;font-size:var(--fs-in);color:var(--ink);outline:none;transition:box-shadow .2s;width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+.lf{display:flex;flex-direction:column;gap:1.1rem;width:100%;max-width:44rem;container-type:inline-size}
+@container (max-width:460px){.lf .two{grid-template-columns:minmax(0,1fr)}}
+.lf .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75rem}
+.fld{display:flex;flex-direction:column;gap:.5rem;font-size:var(--fs-s);color:var(--ink2)}
+.fld input,.fld select{height:60px;border:0;border-radius:16px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);padding:0 18px;font-size:max(var(--fs-in),var(--fs-m));color:var(--ink);outline:none;transition:box-shadow .2s;width:100%;min-width:0;-webkit-appearance:none;appearance:none}
 .fld select{background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23151414' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:40px}
 .fld input:focus,.fld select:focus{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .fld input.bad{box-shadow:inset 0 0 0 1.5px var(--acc)}
-.ck{display:flex;gap:.65rem;align-items:flex-start;font-size:var(--fs-cap);line-height:1.45;color:var(--ink2);cursor:pointer}
-.ck input{flex:none;width:20px;height:20px;margin-top:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(21,20,20,.3);-webkit-appearance:none;appearance:none;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.ck{display:flex;gap:.75rem;align-items:flex-start;font-size:var(--fs-s);line-height:1.5;color:var(--ink2);cursor:pointer}
+.ck input{flex:none;width:22px;height:22px;margin-top:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(21,20,20,.3);-webkit-appearance:none;appearance:none;display:grid;place-items:center;cursor:pointer;transition:background .2s}
 .ck input:checked{background:var(--ink);box-shadow:none}
 .ck input:checked::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 1.5px 1.5px;transform:translateY(-1px) rotate(-45deg)}
 .ck input.bad{box-shadow:inset 0 0 0 1.5px var(--acc)}
 .ck a{text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line)}
 .ck a:hover{text-decoration-color:currentColor}
-.lf .btn{align-self:stretch;justify-content:space-between;margin-top:.25rem;white-space:normal;text-align:left;height:auto;min-height:52px;padding-top:6px;padding-bottom:6px;line-height:1.25}
+.lf .btn{align-self:stretch;justify-content:space-between;margin-top:.25rem;white-space:normal;text-align:left;height:auto;min-height:60px;padding-top:8px;padding-bottom:8px;padding-left:26px;line-height:1.25}
+.lf .btn i{width:46px;height:46px}
 .lf .btn[disabled]{opacity:.6;pointer-events:none}
 .lf .st{font-size:var(--fs-s);line-height:1.45;min-height:1px}
 .lf .st a{text-decoration:underline;text-underline-offset:2px}
@@ -242,15 +258,15 @@ p,li,small{text-wrap:pretty}
 @media (max-width:479px){.lf .two{grid-template-columns:minmax(0,1fr)}}
 
 /* ── 04 и 09 · консультация с формой ── */
-.cons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);padding:var(--sec) 0 0;align-items:stretch}
-.cons .tx{display:flex;flex-direction:column;justify-content:center;gap:clamp(1.25rem,2.2vw,2.25rem);padding:clamp(0rem,2vw,2rem) clamp(0rem,3vw,4rem) clamp(0rem,2vw,2rem) clamp(.5rem,2.5vw,4rem)}
-.cons .hd{container-type:inline-size;width:min(100%,40rem)}
-.cons h2{font-weight:400;font-size:min(calc(100cqi / 15.6),var(--fs-h2));line-height:1.12;letter-spacing:-.028em}
-.note{display:flex;gap:.9rem;align-items:center;font-size:var(--fs-m);line-height:1.45;color:var(--ink2);max-width:34rem}
+.cons{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:var(--gap);padding:var(--sec) 0 0;align-items:stretch}
+.cons .tx{display:flex;flex-direction:column;justify-content:center;gap:clamp(1.5rem,2.6vw,2.75rem);padding:clamp(1rem,3vw,4rem) clamp(0rem,2vw,3rem) clamp(1rem,3vw,4rem) clamp(.5rem,2.5vw,4rem)}
+.cons .hd{container-type:inline-size;width:100%;max-width:44rem}
+.cons h2{font-weight:400;font-size:min(calc(100cqi / 11),var(--fs-h2));line-height:1.1;letter-spacing:-.028em}
+.note{display:flex;gap:1rem;align-items:center;font-size:var(--fs-m);line-height:1.5;color:var(--ink2);max-width:44rem}
 .note .ic{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--sh-s)}
 .note .ic svg{width:22px;height:22px}
-.cons .photo{min-height:clamp(420px,46vw,860px)}
-.cons .photo>img{object-position:50% 22%}
+.cons .photo{min-height:clamp(420px,40vw,780px)}
+.cons:not(.final) .photo>img{left:auto;right:0;width:112.5%;object-position:100% 22%} /* в исходнике слева светлая полоса ~11% ширины — прячем за край */
 @media (max-width:899px){
   .cons{grid-template-columns:minmax(0,1fr)}
   .cons .tx{padding:0}
@@ -383,7 +399,9 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
 .wr button svg{width:18px;height:18px}
 .cmp .lf{max-width:none;gap:.7rem}
 .cmp .lf .two{grid-template-columns:minmax(0,1fr)}
-.cmp .fld input,.cmp .fld select{height:46px}
+.cmp .fld input,.cmp .fld select{height:48px;font-size:var(--fs-in)}
+.cmp .fld,.cmp .ck{font-size:var(--fs-cap)}
+.cmp .lf .btn i{width:36px;height:36px}
 .cmp .ck{font-size:var(--fs-cap)}
 .cmp .lf .btn{min-height:46px}
 .cmp .lf .done{display:none!important}
@@ -398,9 +416,11 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
 @keyframes td{0%,60%,100%{opacity:.35}30%{opacity:1}}
 
 /* появление */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform 1s var(--quint);transition-delay:var(--d,0ms)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero .photo>img{transform:none}html{scroll-behavior:auto}}
+.rv .ln.m>.li{transform:translateY(105%);transition:transform 1.05s var(--quint);transition-delay:calc(var(--d,0ms) + 140ms + var(--j,0) * 90ms)}
+.rv.in .ln.m>.li{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rv .ln.m>.li{transform:none}.js .hero{visibility:visible}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -417,6 +437,10 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
   <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3c-2.4 2.5-3.6 5.5-3.6 9s1.2 6.5 3.6 9c2.4-2.5 3.6-5.5 3.6-9S14.4 5.5 12 3Z"/><path d="M3.6 9h16.8M3.6 15h16.8"/></g></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.8C10.2 5.4 7.8 4.7 4.6 4.7a1 1 0 0 0-1 1v11.6a1 1 0 0 0 1 1c3 0 5.3.6 7.4 2 2.1-1.4 4.4-2 7.4-2a1 1 0 0 0 1-1V5.7a1 1 0 0 0-1-1c-3.2 0-5.6.7-7.4 2.1Z"/><path d="M12 6.8v13.5"/></g></symbol>
   <symbol id="i-voice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.2v3.6a1 1 0 0 0 1 1h2.3l6.2 4V5.2l-6.2 4H4.5a1 1 0 0 0-1 1Z"/><path d="M16.5 9.4a3.7 3.7 0 0 1 0 5.2"/><path d="M19.1 6.8a7.4 7.4 0 0 1 0 10.4"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h11a1.5 1.5 0 0 1 1.5 1.5v6.5A1.5 1.5 0 0 1 15 15H9l-3.5 3v-3H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5Z"/><path d="M16.5 9H20a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 1-1.5 1.5h-1.5V21L15 18.5h-3.5"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M7 7l10 10M17 9v8H9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 12 5l9.5 4.5L12 14Z"/><path d="M6.5 11.6v4.2c1.4 1.4 3.3 2.2 5.5 2.2s4.1-.8 5.5-2.2v-4.2"/><path d="M21.5 9.5v5"/></g></symbol>
 </svg>
 
 <header class="mhead" id="mhead">
@@ -437,19 +461,22 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
 
   <!-- 01 · первый экран -->
   <section class="hero" id="hero">
-    <div class="left">
+    <div class="hbar">
+      <a class="brand" href="#obo-mne"><img src="assets/avatar.jpg" alt="" width="160" height="160"><span><b>Полина Шумилова</b><small><span class="dot live-dot"></span>на связи</small></span></a>
       <nav class="nav" aria-label="Разделы"><a href="#uslugi">Услуги</a><a href="#obo-mne">Обо мне</a><a href="#keisy">Кейсы</a><a href="#riski">Риски</a><a href="#kontakty">Контакты</a></nav>
+      <div class="cpill"><a class="tel" href="tel:+79029748535">+7 (902) 974-85-35</a><span class="msg" data-msg></span></div>
+    </div>
+    <div class="left">
       <div class="copy">
-        <a class="who" href="#obo-mne"><svg><use href="#crown"/></svg>Полина Шумилова</a>
-        <h1 aria-label="Юрист для онлайн-бизнеса, который защищает ваш доход от возвратов, штрафов и претензий клиентов"><span class="ln">Юрист для онлайн&#8209;бизнеса,</span><span class="ln">который защищает ваш доход</span><span class="ln">от возвратов, штрафов</span><span class="ln">и претензий клиентов</span></h1>
-        <p class="lead"><span class="ln">На консультации мы разберём вашу ситуацию,</span><span class="ln">найдём юридические уязвимости.</span><span class="ln">И составим план, как обезопасить проект</span></p>
-        <button class="btn" type="button" data-lead>Бесплатная консультация<i>↗</i></button>
+        <a class="who" href="#obo-mne" style="--i:0"><svg><use href="#crown"/></svg><span>Полина Шумилова</span></a>
+        <h1 aria-label="Юрист для онлайн-бизнеса, который защищает ваш доход от возвратов, штрафов и претензий клиентов"><span class="ln" style="--i:1">Юрист для онлайн&#8209;бизнеса,</span><span class="ln" style="--i:2">который защищает ваш доход</span><span class="ln" style="--i:3">от возвратов, штрафов</span><span class="ln" style="--i:4">и претензий клиентов</span></h1>
+        <p class="lead" aria-label="На консультации разберём вашу ситуацию, найдём уязвимости и составим план защиты"><span class="dsk" aria-hidden="true"><span class="ln" style="--i:5">На консультации разберём вашу ситуацию,</span><span class="ln" style="--i:6">найдём уязвимости и составим план защиты</span></span><span class="mob" aria-hidden="true"><span class="ln" style="--i:5">На консультации разберём</span><span class="ln" style="--i:6">вашу ситуацию, найдём уязвимости</span><span class="ln" style="--i:7">и составим план защиты</span></span></p>
+        <button class="btn" type="button" data-lead style="--i:8">Бесплатная консультация<i>↗</i></button>
       </div>
     </div>
     <div class="photo">
       <img src="assets/img/hero-1680.jpg" srcset="assets/img/hero-800.jpg 800w, assets/img/hero-1200.jpg 1200w, assets/img/hero-1680.jpg 1680w, assets/img/hero-2200.jpg 2200w" sizes="(max-width:899px) 100vw, 50vw" alt="Полина Шумилова" width="2200" height="2448" fetchpriority="high">
-      <div class="t"><span class="live"><img src="assets/avatar.jpg" alt="" width="160" height="160">Полина Шумилова <span class="st"><span class="dot live-dot"></span>на связи</span></span><div class="r"><a class="tel dsk" href="tel:+79029748535">+7 (902) 974-85-35</a><span class="msg" data-msg></span></div></div>
-      <div class="b"><span class="pill s">Яндекс 4.9</span><span class="pill s">красный диплом магистра по цифровому праву</span><span class="pill s">Эксперт на ТВ</span></div>
+      <div class="b"><span class="pill" style="--i:0"><svg aria-hidden="true"><use href="#i-star"/></svg>Яндекс 4.9</span><span class="pill" style="--i:1"><svg aria-hidden="true"><use href="#i-cap"/></svg>Красный диплом магистра по&nbsp;цифровому праву</span><span class="pill" style="--i:2"><svg aria-hidden="true"><use href="#i-tv"/></svg>Эксперт на&nbsp;ТВ</span></div>
     </div>
   </section>
 
@@ -458,7 +485,7 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
     <div class="ph rv"><img src="assets/img/about-1680.jpg" srcset="assets/img/about-800.jpg 800w, assets/img/about-1200.jpg 1200w, assets/img/about-1680.jpg 1680w, assets/img/about-2400.jpg 2400w, assets/img/about-2667.jpg 2667w" sizes="(max-width:899px) 100vw, 42vw" alt="Полина Шумилова в офисе" width="2667" height="4000" loading="lazy" decoding="async"></div>
     <div class="tx">
       <div class="hd rv">
-        <span class="who"><svg><use href="#crown"/></svg>Полина Шумилова</span>
+        <span class="who"><svg><use href="#crown"/></svg><span>Полина Шумилова</span></span>
         <h2><span class="ln">Юрист, которому доверяют</span><span class="ln">крупные региональные</span><span class="ln">компании и медиа</span></h2>
       </div>
       <ul class="pts rv">
@@ -503,7 +530,7 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
   <section class="cons lazy">
     <div class="tx">
       <div class="hd rv"><h2>Мои клиенты приходят не&nbsp;потому, что уже случилась проблема. А&nbsp;потому что хотят заранее понимать, где бизнес может потерять деньги</h2></div>
-      <p class="note rv"><span class="ic"><svg><use href="#hand"/></svg></span><span>На бесплатной консультации мы спокойно разберём вашу ситуацию и&nbsp;поймём, где сейчас самое уязвимое место и&nbsp;как вас обезопасить</span></p>
+      <p class="note rv"><span class="ic"><svg><use href="#i-chat"/></svg></span><span>На бесплатной консультации мы спокойно разберём вашу ситуацию и&nbsp;поймём, где сейчас самое уязвимое место и&nbsp;как вас обезопасить</span></p>
       <form class="lf rv" data-where="Блок «Мои клиенты приходят…»" novalidate></form>
     </div>
     <div class="photo rv">
@@ -534,7 +561,7 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
   <!-- 06 · полоса -->
   <a class="strip rv lazy" href="#keisy" aria-label="Изучите результаты моих клиентов">
     <img src="assets/strip.png" alt="" width="1680" height="255" loading="lazy" decoding="async">
-    <span class="note"><span class="ic"><svg><use href="#hand"/></svg></span><span>Изучите результаты моих клиентов</span></span>
+    <span class="note"><span class="ic"><svg><use href="#i-arrow"/></svg></span><span>Изучите результаты моих клиентов</span></span>
   </a>
 
   <!-- 07 · кейсы -->
@@ -557,11 +584,10 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
   <section class="night lazy" id="otzyvy">
     <div class="in top rv">
       <img class="ava" src="assets/polina.png" alt="Полина Шумилова" width="518" height="518" loading="lazy" decoding="async">
-      <span class="who"><svg><use href="#crown"/></svg>Полина Шумилова</span>
+      <span class="who"><svg><use href="#crown"/></svg><span>Полина Шумилова</span></span>
       <div class="hd"><h2 style="--k:21.6;--km:12.4" aria-label="Среди моих клиентов — проекты, которые уже выросли и понимают цену юридической защиты"><span class="dsk" aria-hidden="true"><span class="ln">Среди моих клиентов — проекты, которые уже</span><span class="ln">выросли и понимают цену юридической защиты</span></span><span class="mob" aria-hidden="true"><span class="ln">Среди моих клиентов —</span><span class="ln">проекты, которые уже</span><span class="ln">выросли и понимают цену</span><span class="ln">юридической защиты</span></span></h2></div>
-      <span class="mono hint">тяните вправо →</span>
-    </div>
-    <div class="rail">
+      </div>
+    <div class="rail" data-auto>
       <div class="rv-c"><span class="lg"><img src="assets/logo/shkola-dizaina.png" alt="" width="150" height="150" loading="lazy">Онлайн-школа дизайна</span><p class="bub">Полина быстро помогла закрыть срочный вопрос с Роскомнадзором и спокойно объяснила, какие документы нужны бизнесу уже сейчас. Стало понятно, как выстроить юр. базу без хаоса и постоянного страха ошибок.</p></div>
       <div class="rv-c"><span class="lg"><img src="assets/logo/servis-postavshikov.svg" alt="" width="150" height="150" loading="lazy">Онлайн-сервис поиска&nbsp;поставщиков</span><p class="bub">Получили понятную юридическую базу для сервиса и быстро закрыли важные риски перед развитием проекта. Всё было структурно, оперативно и с пониманием специфики digital&#8209;продукта.</p></div>
       <div class="rv-c"><span class="lg"><img src="assets/logo/magazin-odezhdy.svg" alt="" width="150" height="150" loading="lazy">Магазин женской&nbsp;одежды</span><p class="bub">Очень переживала из-за новых требований к брендам, но регистрация прошла спокойно и быстро. Теперь могу работать под своим названием без страха потерять бренд.</p></div>
@@ -576,9 +602,8 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
       <div class="in top rv">
         <span class="ic"><svg><use href="#user"/></svg></span>
         <div class="hd"><h2 aria-label="И блогеры, которым важна репутация и безопасность"><span class="dsk" aria-hidden="true"><span class="ln">И блогеры, которым важна</span><span class="ln">репутация и безопасность</span></span><span class="mob" aria-hidden="true"><span class="ln">И блогеры, которым</span><span class="ln">важна репутация</span><span class="ln">и безопасность</span></span></h2></div>
-        <span class="mono hint">тяните вправо →</span>
-      </div>
-      <div class="rail">
+        </div>
+      <div class="rail" data-auto>
         <div class="bl"><p class="bub">Всё было сделано быстро, понятно и без лишних сложностей. Когда рядом есть специалист, которому можно доверить юридические вопросы, это сильно облегчает работу.</p><img src="assets/blog/b1.svg" alt="Профиль блогера" width="361" height="214" loading="lazy"></div>
         <div class="bl"><p class="bub">После консультации стало намного спокойнее: появился план, как правильно выстроить юридическую сторону работы с брендом. Многие моменты, которые раньше вызывали сомнения, стали понятны.</p><img src="assets/blog/b17.png" alt="Профиль блогера" width="361" height="214" loading="lazy"></div>
         <div class="bl"><p class="bub">После аудита контента стало спокойно за публикации и возможные претензии. Теперь понимаю, как работать с контентом безопаснее.</p><img src="assets/blog/b18.png" alt="Профиль блогера" width="361" height="214" loading="lazy"></div>
@@ -596,7 +621,7 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
   <section class="cons final lazy" id="kontakty">
     <div class="tx">
       <div class="hd rv"><h2>Иногда один короткий разговор помогает увидеть риск, который потом стоил бы гораздо дороже</h2></div>
-      <p class="note rv"><span class="ic"><svg><use href="#hand"/></svg></span><span>На бесплатной консультации мы спокойно разберём вашу ситуацию и&nbsp;поймём, где сейчас самое уязвимое место и&nbsp;как вас обезопасить</span></p>
+      <p class="note rv"><span class="ic"><svg><use href="#i-chat"/></svg></span><span>На бесплатной консультации мы спокойно разберём вашу ситуацию и&nbsp;поймём, где сейчас самое уязвимое место и&nbsp;как вас обезопасить</span></p>
       <form class="lf rv" data-where="Финальный блок «Иногда один короткий разговор…»" novalidate></form>
     </div>
     <div class="photo rv">
@@ -610,7 +635,7 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
 <footer class="wrap">
   <div class="foot">
     <div class="c1">
-      <a class="who" href="#top"><svg><use href="#crown"/></svg>Полина Шумилова</a>
+      <a class="who" href="#top"><svg><use href="#crown"/></svg><span>Полина Шумилова</span></a>
       <p>Юрист для онлайн-бизнеса, который защищает ваш доход от возвратов, штрафов и претензий клиентов</p>
       <small>© 2021–2026 «PolinaShumilova.ru». Все права защищены</small>
     </div>
@@ -694,10 +719,44 @@ const nb = t => t.replace(NB, "$1$2 ").replace(NB, "$1$2 ").replace(/\s+([—�
 })();
 
 addEventListener("load", () => document.documentElement.classList.add("loaded"));
+/* строки заголовков — в маски */
+document.querySelectorAll(".hero h1 .ln, .rv .ln").forEach(l => { l.classList.add("m"); l.innerHTML = `<span class="li">${l.innerHTML}</span>`; });
+
+/* первый экран — оркестр: следующий входит, пока предыдущий ещё движется */
+(function(){
+  const hero = document.getElementById("hero"), Q = "cubic-bezier(.16,1,.3,1)", vis = el => el && el.offsetParent !== null;
+  const play = (el, frames, delay, dur) => vis(el) && el.animate(frames, { delay, duration: dur, easing: Q, fill: "backwards" });
+  const rise = (el, delay, d = 16, dur = 900) => play(el, [{ opacity: 0, transform: `translateY(${d}px)` }, { opacity: 1, transform: "none" }], delay, dur);
+  const run = () => {
+    hero.classList.add("go");
+    if (reduce) return;
+    const k = innerWidth < 620 ? .75 : 1;
+    hero.querySelectorAll(".hbar>*").forEach((el, i) => play(el, [{ opacity: 0, transform: "translateY(-10px)" }, { opacity: 1, transform: "none" }], 80 + i * 90, 800));
+    const ph = hero.querySelector(".photo"), im = ph.querySelector("img");
+    play(ph, [{ opacity: 0, transform: `translateY(${40 * k}px)` }, { opacity: 1, transform: "none" }], 100, 1300);
+    play(im, [{ transform: "scale(1.06)", filter: "blur(8px)" }, { transform: "none", filter: "blur(0)" }], 100, 1600);
+    rise(hero.querySelector(".who"), 240, 12, 800);
+    hero.querySelectorAll("h1 .li").forEach((el, i) => play(el, [{ transform: "translateY(105%)" }, { transform: "none" }], 320 + i * 110, 1000));
+    hero.querySelectorAll(".lead .ln").forEach((el, i) => rise(el, 780 + i * 90, 14 * k, 850));
+    rise(hero.querySelector(".copy .btn"), 1000, 16 * k, 900);
+    hero.querySelectorAll(".b .pill").forEach((el, i) => rise(el, 1150 + i * 110, 14, 800));
+  };
+  const im = hero.querySelector(".photo>img"); let done = false; const go = () => { if (!done) { done = true; requestAnimationFrame(run); } };
+  setTimeout(go, 900); (im.decode ? im.decode() : Promise.resolve()).then(go, go);
+})();
 
 /* появление блоков */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -5% 0px" });
-document.querySelectorAll(".rv").forEach(el => io.observe(el));
+document.querySelectorAll(".rv").forEach(el => el.querySelectorAll(".ln.m").forEach((l, j) => l.style.setProperty("--j", j)));
+const io = new IntersectionObserver(es => {
+  es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+    .forEach((e, i) => {
+      const el = e.target; io.unobserve(el);
+      if (el.classList.contains("rv")) { el.style.setProperty("--d", i * 120 + "ms"); el.classList.add("in"); return; }
+      if (reduce) return;   // лента: карточки входят каскадом
+      [...el.children].slice(0, 6).forEach((c, j) => c.animate([{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], { delay: 150 + i * 120 + j * 80, duration: 1000, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
+    });
+}, { threshold: 0, rootMargin: "0px 0px -6% 0px" });
+document.querySelectorAll(".rv, .rail:not([data-auto])").forEach(el => io.observe(el));
 
 /* шапка на телефоне */
 const mh = document.getElementById("mhead"); let ly = 0, tick = false;
@@ -707,8 +766,21 @@ document.getElementById("burger").onclick = () => dr.classList.add("on");
 document.getElementById("dx").onclick = () => dr.classList.remove("on");
 dr.querySelectorAll("a.m,[data-lead]").forEach(a => a.addEventListener("click", () => dr.classList.remove("on")));
 
+/* отзывы и блогеры: медленная бегущая лента, пауза при наведении и касании */
+document.querySelectorAll(".rail[data-auto]").forEach(el => {
+  if (reduce) return;
+  const tr = document.createElement("div"); tr.className = "track";
+  [...el.children].forEach(c => tr.append(c));
+  [...tr.children].forEach(c => { const k = c.cloneNode(true); k.setAttribute("aria-hidden", "true"); k.querySelectorAll("a,button").forEach(a => a.tabIndex = -1); tr.append(k); });
+  el.append(tr); el.classList.add("auto");
+  const set = () => { const g = parseFloat(getComputedStyle(el).columnGap) || 0; el.style.setProperty("--g", g + "px"); el.style.setProperty("--dur", Math.round(tr.scrollWidth / 2 / 22) + "s"); };
+  set(); addEventListener("resize", set);
+  el.addEventListener("touchstart", () => { el.classList.add("hold"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("hold"), 4000); }, { passive: true });
+  new IntersectionObserver(es => tr.style.animationPlayState = es[0].isIntersecting ? "" : "paused").observe(el);
+});
+
 /* ленты: тянуть мышью */
-document.querySelectorAll(".rail").forEach(el => {
+document.querySelectorAll(".rail:not(.auto)").forEach(el => {
   let x = 0, s = 0, moved = 0;
   const move = e => { const d = e.clientX - x; moved = Math.max(moved, Math.abs(d)); el.scrollLeft = s - d; };
   const up = () => { el.classList.remove("drag"); removeEventListener("pointermove", move); removeEventListener("pointerup", up); };
@@ -821,7 +893,7 @@ pmf.addEventListener("sent", async () => {
   await say(DEMO ? "Спасибо! Это черновик сайта, поэтому номер никуда не ушёл. На сервере Полины он придёт ей в Telegram." : "Спасибо, номер у меня. Свяжусь с вами в ближайшее время.", 800);
 });
 const hero = document.getElementById("hero");
-new IntersectionObserver(es => { if (!es[0].isIntersecting) pm.classList.add("on"); }, { threshold: .35 }).observe(hero);
+new IntersectionObserver(es => { if (!es[0].isIntersecting) pm.classList.add("on"); }, { threshold: 0 }).observe(hero);
 </script>
 </body>
 </html>
