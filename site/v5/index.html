@@ -415,6 +415,58 @@ dialog.vkd .x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:
 .cs .eq+h4{margin-top:0}
 @media (max-width:899px){.svc,.cs{width:min(86vw,380px)}.cs h3{min-height:0}}
 
+/* ── 05 · услуги: список слева, панель выбранной услуги справа; на телефоне — аккордеон ── */
+.svl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:repeat(8,auto) 1fr;column-gap:clamp(1.5rem,4vw,5rem);margin-top:clamp(1.75rem,3vw,3rem)}
+.sv{display:contents}
+.sv-h{grid-column:1;grid-row:var(--r);display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;align-items:center;gap:1rem;width:100%;padding:clamp(1rem,1.5vw,1.4rem) 0;border:0;border-top:1px solid var(--line);background:none;color:var(--mute);font:inherit;text-align:left;cursor:pointer;transition:color .35s var(--ease)}
+.sv:nth-child(8) .sv-h{border-bottom:1px solid var(--line)}
+.sv-h .n{position:relative;color:var(--mute)}
+.sv-h .n::before{content:"";position:absolute;left:-14px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--acc);transform:scale(0);transition:transform .35s var(--quint)}
+.sv-h .t{font-size:var(--fs-h3);line-height:1.15;letter-spacing:-.02em;color:inherit;transition:transform .45s var(--quint)}
+.sv-h .ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:opacity .3s}
+.sv-h .pl{display:none}
+.sv-h:hover{color:var(--ink2)}
+.sv.on .sv-h{color:var(--ink)}
+.sv.on .sv-h .n::before{transform:none}
+.sv.on .sv-h .t{transform:translateX(6px)}
+.sv.on .sv-h .ic{opacity:1}
+.sv-b{grid-column:2;grid-row:1 / -1;align-self:start;position:sticky;top:var(--pad);background:var(--ink);color:var(--n1);border-radius:var(--rc);padding:clamp(1.5rem,2.6vw,3rem);display:flex;flex-direction:column;gap:clamp(.8rem,1.1vw,1.1rem);min-height:100%;visibility:hidden;opacity:0;transition:opacity .3s var(--ease),visibility 0s .3s}
+.sv.on .sv-b{visibility:visible;opacity:1;transition:opacity .2s var(--ease)}
+.sv-b>*,.sv-b .chips li{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .8s var(--quint)}
+.sv.on .sv-b>*,.sv.on .sv-b .chips li{opacity:1;transform:none;transition-delay:calc(var(--j,0) * 60ms + 80ms)}
+.sv-b .chips{opacity:1!important;transform:none!important}
+.sv-top{display:flex;justify-content:space-between;align-items:flex-start;color:var(--n3)}
+.sv-top .big{width:clamp(48px,4vw,64px);height:clamp(48px,4vw,64px);fill:none;stroke:var(--n1);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.sv-b h3{font-weight:400;font-size:var(--fs-h2);line-height:1.08;letter-spacing:-.028em;margin-top:clamp(.5rem,1.5vw,1.5rem);text-wrap:balance}
+.sv-b .why{font-size:var(--fs-m);line-height:1.5;color:var(--n2);max-width:44ch}
+.sv-b .lab{color:var(--n3);margin-top:.5rem}
+.sv-b .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.sv-b .chips li{display:inline-flex;align-items:center;min-height:36px;padding:.4rem 14px;border-radius:999px;background:var(--nfill);box-shadow:inset 0 0 0 1px var(--nline);font-size:var(--fs-s);line-height:1.3;color:var(--n1)}
+.sv-b .res{position:relative;margin-top:auto;padding-top:1.1rem;border-top:1px solid var(--nline);font-size:var(--fs-m);line-height:1.5;color:var(--n1)}
+.sv-b .res::before{content:"";position:absolute;left:0;top:-1px;width:24px;height:1px;background:var(--acc)}
+.sv-b .go{margin-top:.25rem}
+@media (max-width:899px){
+  .svl{display:flex;flex-direction:column}
+  .sv{display:block;border-top:1px solid var(--line)}
+  .sv:last-child{border-bottom:1px solid var(--line)}
+  .sv-h,.sv:nth-child(8) .sv-h{border:0;grid-template-columns:2.4em minmax(0,1fr) 22px;padding:1rem 0}
+  .sv-h .ic{display:none}
+  .sv-h .pl{display:block;position:relative;width:22px;height:22px}
+  .sv-h .pl::before,.sv-h .pl::after{content:"";position:absolute;left:5px;right:5px;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .35s var(--quint)}
+  .sv-h .pl::after{transform:rotate(90deg)}
+  .sv.on .sv-h .pl::after{transform:rotate(0)}
+  .sv.on .sv-h .t{transform:none}
+  .sv-h .n::before{display:none}
+  .sv-b{position:static;display:none;min-height:0;margin-bottom:1rem;padding:1.4rem}
+  .sv.on .sv-b{display:flex}
+  .sv-top{display:none}
+  .sv-b h3{display:none}
+  .sv-b .chips{flex-direction:column;gap:.45rem}
+  .sv-b .chips li{min-height:0;padding:0 0 0 1rem;background:none;box-shadow:none;border-radius:0;position:relative;color:var(--n2)}
+  .sv-b .chips li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;border-radius:50%;background:var(--n3)}
+}
+@media (prefers-reduced-motion:reduce){.sv-b>*,.sv-b .chips li{transition:none!important;opacity:1;transform:none}}
+
 /* ── 06 · полоса с фото ── */
 .strip{display:block;position:relative;margin-top:var(--sec);border-radius:var(--r);overflow:hidden;height:max(130px,15.2vw);max-height:420px;background:var(--half)}
 .strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
@@ -541,6 +593,19 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
 .rv .ln.m>.li{transform:translateY(105%);transition:transform 1.05s var(--quint);transition-delay:calc(var(--d,0ms) + 140ms + var(--j,0) * 90ms)}
 .rv.in .ln.m>.li{transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.kids>*{opacity:1;translate:none}.rv .ln.m>.li{transform:none}.js .hero{visibility:visible}html{scroll-behavior:auto}}
+/* ── мобилка: один ритм отступов между блоками, как в приложении; второстепенный текст скрыт ── */
+@media (max-width:899px){
+  :root{--sm:3.5rem;--sbox:2.5rem}
+  main>section,main>.strip{margin-top:0!important;margin-bottom:0!important}
+  main>section:not(.hero){padding-top:var(--sm)!important;padding-bottom:0!important}
+  main>#riski,main>#otzyvy{margin-top:var(--sm)!important;padding-top:var(--sbox)!important;padding-bottom:var(--sbox)!important}
+  main>.strip{margin-top:var(--sm)!important}
+  body>footer{margin-top:var(--sm)!important}
+  .risks .top .lead{display:none}
+  .cs .pr{display:none}
+  .cs .eq{margin-top:.25rem}
+  .tr:not(.hero-tr) .did{display:none}
+}
 </style>
 </head>
 <body>
@@ -670,17 +735,104 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
     <div class="top rv">
       <span class="tag">Мои услуги</span>
       <div class="hd"><h2 style="--km:14.4" aria-label="Решения для онлайн-бизнеса, которые закрывают ключевые юридические риски"><span class="dsk" aria-hidden="true"><span class="ln">Решения для онлайн&#8209;бизнеса, которые</span><span class="ln">закрывают ключевые юридические риски</span></span><span class="mob" aria-hidden="true"><span class="ln">Решения для онлайн&#8209;бизнеса,</span><span class="ln">которые закрывают ключевые</span><span class="ln">юридические риски</span></span></h2></div>
-      <span class="mono hint">тяните вправо →</span>
     </div>
-    <div class="rail">
-      <article class="svc"><h3>Юридическая упаковка&nbsp;онлайн&#8209;бизнеса</h3><p class="why">Чтобы возвраты, претензии и споры не превращались в потерю выручки</p><h4>Что входит</h4><ul><li>оферта</li><li>договоры</li><li>согласия</li><li>политика конфиденциальности</li><li>документы под онлайн-продажи</li></ul><p class="res"><span class="eq">=</span><span>Бизнес работает по закону и защищён от претензий клиентов и проверок.</span></p><button class="btn full" type="button" data-lead="Юридическая упаковка онлайн-бизнеса">Узнать подробнее<i>↗</i></button></article>
-      <article class="svc"><h3>Защита команды и внутренних процессов</h3><p class="why">Чтобы сотрудники, подрядчики и партнёры не уносили материалы, клиентов и деньги</p><h4>Что входит</h4><ul><li>договоры с командой</li><li>NDA</li><li>передача прав</li><li>защита материалов проекта</li></ul><p class="res"><span class="eq">=</span><span>Все права, роли и ответственность закреплены юридически.</span></p><button class="btn full" type="button" data-lead="Защита команды и внутренних процессов">Узнать подробнее<i>↗</i></button></article>
-      <article class="svc"><h3>Постоянный юрист для онлайн&#8209;бизнеса</h3><p class="why">Чтобы любые юридические вопросы решались сразу — без пауз в работе, потери денег и поиска решений в последний момент</p><h4>Что входит</h4><ul><li>регулярные консультации</li><li>разбор претензий, спорных ситуаций</li><li>ответы по рекламе, возвратам</li><li>консультации по команде, продажам</li></ul><p class="res"><span class="eq">=</span><span>Вы принимаете решения быстрее, а юридические риски не тормозят рост</span></p><button class="btn full" type="button" data-lead="Постоянный юрист для онлайн-бизнеса">Узнать подробнее<i>↗</i></button></article>
-      <article class="svc"><h3>Сопровождение рекламной кампании</h3><p class="why">Чтобы одна формулировка в рекламе не обернулась штрафом или жалобой</p><h4>Что входит</h4><ul><li>проверка рекламных материалов</li><li>маркировка рекламы</li><li>аудит обещаний результата</li></ul><p class="res"><span class="eq">=</span><span>Реклама выходит безопасно и без юридических рисков.</span></p><button class="btn full" type="button" data-lead="Сопровождение рекламной кампании">Узнать подробнее<i>↗</i></button></article>
-      <article class="svc"><h3>Образовательная лицензия под ключ</h3><p class="why">Чтобы обучать официально, выдавать документы установленного образца и избежать штрафов до 500 000 ₽</p><h4>Что входит</h4><ul><li>аудит вашей модели обучения</li><li>подготовка полного пакета документов</li><li>оформление программ и локальных актов</li><li>сопровождение подачи документов</li><li>взаимодействие с госорганами до получения лицензии</li></ul><p class="res"><span class="eq">=</span><span>Повышение доверия клиентов и партнёров. И защита от штрафов</span></p><button class="btn full" type="button" data-lead="Образовательная лицензия под ключ">Узнать подробнее<i>↗</i></button></article>
-      <article class="svc"><h3>Регистрация товарного знака</h3><p class="why">Чтобы бренд, название курса и продукт не копировали конкуренты</p><h4>Что входит</h4><ul><li>проверка товарного знака</li><li>подбор классов</li><li>подача заявки</li><li>сопровождение регистрации</li></ul><p class="res"><span class="eq">=</span><span>Получаете право использовать название в определённой сфере</span></p><button class="btn full" type="button" data-lead="Регистрация товарного знака">Узнать подробнее<i>↗</i></button></article>
-      <article class="svc"><h3>ВИП упаковка&nbsp;онлайн&#8209;бизнеса</h3><p class="why">Юридическая система запуска для онлайн-школ и масштабных продаж</p><h4>Что входит</h4><ul><li>несколько оферт или многоуровневая оферта</li><li>документы под сайт, бота, Telegram, Instagram</li><li>документы для возвратов</li><li>договор с командой</li><li>NDA</li></ul><p class="res"><span class="eq">=</span><span>Бизнес выстроен юридически под рост, масштабирование и работу без хаоса.</span></p><button class="btn full" type="button" data-lead="ВИП упаковка онлайн-бизнеса">Узнать подробнее<i>↗</i></button></article>
-      <article class="svc"><h3>Сопровождение запуска перед стартом продаж</h3><p class="why">Чтобы до запуска увидеть слабые места, которые потом превращаются в возвраты и штрафы</p><h4>Что входит</h4><ul><li>аудит документов</li><li>проверка рекламы</li><li>анализ схемы продаж</li><li>PDF-отчёт с рисками</li></ul><p class="res"><span class="eq">=</span><span>Понимание, что нужно исправить до старта, чтобы не терять деньги после запуска.</span></p><button class="btn full" type="button" data-lead="Сопровождение запуска перед стартом продаж">Узнать подробнее<i>↗</i></button></article>
+    <div class="svl rv">
+      <article class="sv on" style="--r:1">
+        <button class="sv-h" type="button" aria-expanded="true"><span class="n mono">01</span><span class="t">Юридическая упаковка&nbsp;онлайн&#8209;бизнеса</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20Z"/><path d="M14 3.5V8h4"/><path d="m10 14 2 2 3.5-4"/></svg><span class="pl" aria-hidden="true"></span></button>
+        <div class="sv-b">
+          <div class="sv-top" style="--j:0"><svg class="big" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20Z"/><path d="M14 3.5V8h4"/><path d="m10 14 2 2 3.5-4"/></svg><span class="mono">01 / 08</span></div>
+          <h3 style="--j:1">Юридическая упаковка&nbsp;онлайн&#8209;бизнеса</h3>
+          <p class="why" style="--j:2">Чтобы возвраты, претензии и споры не превращались в потерю выручки</p>
+          <span class="lab mono" style="--j:3">Что входит</span>
+          <ul class="chips"><li style="--j:4">оферта</li><li style="--j:5">договоры</li><li style="--j:6">согласия</li><li style="--j:7">политика конфиденциальности</li><li style="--j:8">документы под онлайн-продажи</li></ul>
+          <p class="res" style="--j:10">Бизнес работает по закону и защищён от претензий клиентов и проверок.</p>
+          <div class="go" style="--j:11"><button class="btn w" type="button" data-lead="Юридическая упаковка онлайн-бизнеса">Узнать подробнее<i>↗</i></button></div>
+        </div>
+      </article>
+      <article class="sv" style="--r:2">
+        <button class="sv-h" type="button" aria-expanded="false"><span class="n mono">02</span><span class="t">Защита команды и внутренних процессов</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15.4 14.4c2.6-.3 4.6 1.3 5.1 4.1"/></svg><span class="pl" aria-hidden="true"></span></button>
+        <div class="sv-b">
+          <div class="sv-top" style="--j:0"><svg class="big" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15.4 14.4c2.6-.3 4.6 1.3 5.1 4.1"/></svg><span class="mono">02 / 08</span></div>
+          <h3 style="--j:1">Защита команды и внутренних процессов</h3>
+          <p class="why" style="--j:2">Чтобы сотрудники, подрядчики и партнёры не уносили материалы, клиентов и деньги</p>
+          <span class="lab mono" style="--j:3">Что входит</span>
+          <ul class="chips"><li style="--j:4">договоры с командой</li><li style="--j:5">NDA</li><li style="--j:6">передача прав</li><li style="--j:7">защита материалов проекта</li></ul>
+          <p class="res" style="--j:9">Все права, роли и ответственность закреплены юридически.</p>
+          <div class="go" style="--j:10"><button class="btn w" type="button" data-lead="Защита команды и внутренних процессов">Узнать подробнее<i>↗</i></button></div>
+        </div>
+      </article>
+      <article class="sv" style="--r:3">
+        <button class="sv-h" type="button" aria-expanded="false"><span class="n mono">03</span><span class="t">Постоянный юрист для онлайн&#8209;бизнеса</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16A2.5 2.5 0 0 1 4 13.5Z"/><path d="M8.5 9h7M8.5 12h4"/></svg><span class="pl" aria-hidden="true"></span></button>
+        <div class="sv-b">
+          <div class="sv-top" style="--j:0"><svg class="big" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16A2.5 2.5 0 0 1 4 13.5Z"/><path d="M8.5 9h7M8.5 12h4"/></svg><span class="mono">03 / 08</span></div>
+          <h3 style="--j:1">Постоянный юрист для онлайн&#8209;бизнеса</h3>
+          <p class="why" style="--j:2">Чтобы любые юридические вопросы решались сразу — без пауз в работе, потери денег и поиска решений в последний момент</p>
+          <span class="lab mono" style="--j:3">Что входит</span>
+          <ul class="chips"><li style="--j:4">регулярные консультации</li><li style="--j:5">разбор претензий, спорных ситуаций</li><li style="--j:6">ответы по рекламе, возвратам</li><li style="--j:7">консультации по команде, продажам</li></ul>
+          <p class="res" style="--j:9">Вы принимаете решения быстрее, а юридические риски не тормозят рост</p>
+          <div class="go" style="--j:10"><button class="btn w" type="button" data-lead="Постоянный юрист для онлайн-бизнеса">Узнать подробнее<i>↗</i></button></div>
+        </div>
+      </article>
+      <article class="sv" style="--r:4">
+        <button class="sv-h" type="button" aria-expanded="false"><span class="n mono">04</span><span class="t">Сопровождение рекламной кампании</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4.5v-13L7 10Z"/><path d="M17.5 9a4 4 0 0 1 0 6"/><path d="M7 14l1.2 5h2.3L9.6 14.6"/></svg><span class="pl" aria-hidden="true"></span></button>
+        <div class="sv-b">
+          <div class="sv-top" style="--j:0"><svg class="big" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4.5v-13L7 10Z"/><path d="M17.5 9a4 4 0 0 1 0 6"/><path d="M7 14l1.2 5h2.3L9.6 14.6"/></svg><span class="mono">04 / 08</span></div>
+          <h3 style="--j:1">Сопровождение рекламной кампании</h3>
+          <p class="why" style="--j:2">Чтобы одна формулировка в рекламе не обернулась штрафом или жалобой</p>
+          <span class="lab mono" style="--j:3">Что входит</span>
+          <ul class="chips"><li style="--j:4">проверка рекламных материалов</li><li style="--j:5">маркировка рекламы</li><li style="--j:6">аудит обещаний результата</li></ul>
+          <p class="res" style="--j:8">Реклама выходит безопасно и без юридических рисков.</p>
+          <div class="go" style="--j:9"><button class="btn w" type="button" data-lead="Сопровождение рекламной кампании">Узнать подробнее<i>↗</i></button></div>
+        </div>
+      </article>
+      <article class="sv" style="--r:5">
+        <button class="sv-h" type="button" aria-expanded="false"><span class="n mono">05</span><span class="t">Образовательная лицензия под ключ</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14Z"/><path d="M6.5 11.6v4.2c1.4 1.4 3.3 2.2 5.5 2.2s4.1-.8 5.5-2.2v-4.2"/><path d="M21.5 9.5v5"/></svg><span class="pl" aria-hidden="true"></span></button>
+        <div class="sv-b">
+          <div class="sv-top" style="--j:0"><svg class="big" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14Z"/><path d="M6.5 11.6v4.2c1.4 1.4 3.3 2.2 5.5 2.2s4.1-.8 5.5-2.2v-4.2"/><path d="M21.5 9.5v5"/></svg><span class="mono">05 / 08</span></div>
+          <h3 style="--j:1">Образовательная лицензия под ключ</h3>
+          <p class="why" style="--j:2">Чтобы обучать официально, выдавать документы установленного образца и избежать штрафов до 500 000 ₽</p>
+          <span class="lab mono" style="--j:3">Что входит</span>
+          <ul class="chips"><li style="--j:4">аудит вашей модели обучения</li><li style="--j:5">подготовка полного пакета документов</li><li style="--j:6">оформление программ и локальных актов</li><li style="--j:7">сопровождение подачи документов</li><li style="--j:8">взаимодействие с госорганами до получения лицензии</li></ul>
+          <p class="res" style="--j:10">Повышение доверия клиентов и партнёров. И защита от штрафов</p>
+          <div class="go" style="--j:11"><button class="btn w" type="button" data-lead="Образовательная лицензия под ключ">Узнать подробнее<i>↗</i></button></div>
+        </div>
+      </article>
+      <article class="sv" style="--r:6">
+        <button class="sv-h" type="button" aria-expanded="false"><span class="n mono">06</span><span class="t">Регистрация товарного знака</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 16.5v-9h2.8a2.6 2.6 0 0 1 0 5.2H10M12.6 12.7l2.6 3.8"/></svg><span class="pl" aria-hidden="true"></span></button>
+        <div class="sv-b">
+          <div class="sv-top" style="--j:0"><svg class="big" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 16.5v-9h2.8a2.6 2.6 0 0 1 0 5.2H10M12.6 12.7l2.6 3.8"/></svg><span class="mono">06 / 08</span></div>
+          <h3 style="--j:1">Регистрация товарного знака</h3>
+          <p class="why" style="--j:2">Чтобы бренд, название курса и продукт не копировали конкуренты</p>
+          <span class="lab mono" style="--j:3">Что входит</span>
+          <ul class="chips"><li style="--j:4">проверка товарного знака</li><li style="--j:5">подбор классов</li><li style="--j:6">подача заявки</li><li style="--j:7">сопровождение регистрации</li></ul>
+          <p class="res" style="--j:9">Получаете право использовать название в определённой сфере</p>
+          <div class="go" style="--j:10"><button class="btn w" type="button" data-lead="Регистрация товарного знака">Узнать подробнее<i>↗</i></button></div>
+        </div>
+      </article>
+      <article class="sv" style="--r:7">
+        <button class="sv-h" type="button" aria-expanded="false"><span class="n mono">07</span><span class="t">ВИП упаковка&nbsp;онлайн&#8209;бизнеса</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg><span class="pl" aria-hidden="true"></span></button>
+        <div class="sv-b">
+          <div class="sv-top" style="--j:0"><svg class="big" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg><span class="mono">07 / 08</span></div>
+          <h3 style="--j:1">ВИП упаковка&nbsp;онлайн&#8209;бизнеса</h3>
+          <p class="why" style="--j:2">Юридическая система запуска для онлайн-школ и масштабных продаж</p>
+          <span class="lab mono" style="--j:3">Что входит</span>
+          <ul class="chips"><li style="--j:4">несколько оферт или многоуровневая оферта</li><li style="--j:5">документы под сайт, бота, Telegram, Instagram</li><li style="--j:6">документы для возвратов</li><li style="--j:7">договор с командой</li><li style="--j:8">NDA</li></ul>
+          <p class="res" style="--j:10">Бизнес выстроен юридически под рост, масштабирование и работу без хаоса.</p>
+          <div class="go" style="--j:11"><button class="btn w" type="button" data-lead="ВИП упаковка онлайн-бизнеса">Узнать подробнее<i>↗</i></button></div>
+        </div>
+      </article>
+      <article class="sv" style="--r:8">
+        <button class="sv-h" type="button" aria-expanded="false"><span class="n mono">08</span><span class="t">Сопровождение запуска перед стартом продаж</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 4.5c2.6-.9 4.6-1 5-.5.5.4.4 2.4-.5 5L13 15l-4-4Z"/><path d="M9 11 6 10.5 4 12.5l3.5 1M13 15l.5 3 -2 2-1-3.5"/><path d="M7.5 16.5 4 20"/><circle cx="15.5" cy="8.5" r="1.3"/></svg><span class="pl" aria-hidden="true"></span></button>
+        <div class="sv-b">
+          <div class="sv-top" style="--j:0"><svg class="big" aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 4.5c2.6-.9 4.6-1 5-.5.5.4.4 2.4-.5 5L13 15l-4-4Z"/><path d="M9 11 6 10.5 4 12.5l3.5 1M13 15l.5 3 -2 2-1-3.5"/><path d="M7.5 16.5 4 20"/><circle cx="15.5" cy="8.5" r="1.3"/></svg><span class="mono">08 / 08</span></div>
+          <h3 style="--j:1">Сопровождение запуска перед стартом продаж</h3>
+          <p class="why" style="--j:2">Чтобы до запуска увидеть слабые места, которые потом превращаются в возвраты и штрафы</p>
+          <span class="lab mono" style="--j:3">Что входит</span>
+          <ul class="chips"><li style="--j:4">аудит документов</li><li style="--j:5">проверка рекламы</li><li style="--j:6">анализ схемы продаж</li><li style="--j:7">PDF-отчёт с рисками</li></ul>
+          <p class="res" style="--j:9">Понимание, что нужно исправить до старта, чтобы не терять деньги после запуска.</p>
+          <div class="go" style="--j:10"><button class="btn w" type="button" data-lead="Сопровождение запуска перед стартом продаж">Узнать подробнее<i>↗</i></button></div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -970,6 +1122,18 @@ document.querySelectorAll("[data-vk]").forEach(b => b.addEventListener("click", 
 vkd.querySelector(".x").onclick = () => vkd.close();
 vkd.addEventListener("click", e => { if (e.target === vkd) vkd.close(); });
 vkd.addEventListener("close", () => { vkd.querySelector(".fr").innerHTML = ""; });
+
+/* услуги: выбор в списке */
+document.querySelectorAll(".svl").forEach(list => {
+  const all = [...list.querySelectorAll(".sv")];
+  all.forEach(sv => sv.querySelector(".sv-h").addEventListener("click", () => {
+    const mob = innerWidth < 900, was = sv.classList.contains("on");
+    all.forEach(x => { x.classList.remove("on"); x.querySelector(".sv-h").setAttribute("aria-expanded", "false"); });
+    if (mob && was) return;
+    sv.classList.add("on"); sv.querySelector(".sv-h").setAttribute("aria-expanded", "true");
+    if (mob) setTimeout(() => { const t = sv.getBoundingClientRect().top; if (t < 60) scrollBy({ top: t - 70, behavior: "smooth" }); }, 50);
+  }));
+});
 
 /* шапка на телефоне */
 const mh = document.getElementById("mhead"); let ly = 0, tick = false;
