@@ -665,14 +665,14 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
     </div>
     <div class="photo">
       <div class="cpill"><a class="tel" href="tel:+79029748535">+7 (902) 974-85-35</a><span class="msg" data-msg></span></div>
-      <img src="assets/img/hero-x-1680.jpg" srcset="assets/img/hero-x-800.jpg 800w, assets/img/hero-x-1200.jpg 1200w, assets/img/hero-x-1680.jpg 1680w, assets/img/hero-x-2200.jpg 2200w" sizes="(max-width:899px) 100vw, min(44vw, 840px)" alt="Полина Шумилова" width="2200" height="2748" fetchpriority="high">
+      <img data-eyes="58,28" src="assets/img/hero-x-1680.jpg" srcset="assets/img/hero-x-800.jpg 800w, assets/img/hero-x-1200.jpg 1200w, assets/img/hero-x-1680.jpg 1680w, assets/img/hero-x-2200.jpg 2200w" sizes="(max-width:899px) 100vw, min(44vw, 840px)" alt="Полина Шумилова" width="2200" height="2748" fetchpriority="high">
       <div class="b"><span class="pill" style="--i:0"><svg aria-hidden="true"><use href="#i-star"/></svg>Яндекс 4.9</span><span class="pill" style="--i:1"><svg aria-hidden="true"><use href="#i-cap"/></svg>Красный диплом магистра по&nbsp;цифровому праву</span><span class="pill" style="--i:2"><svg aria-hidden="true"><use href="#i-tv"/></svg>Эксперт на&nbsp;ТВ</span></div>
     </div>
   </section>
 
   <!-- 02 · обо мне -->
   <section class="about" id="obo-mne">
-    <div class="ph rv"><img src="assets/img/about-1680.jpg" srcset="assets/img/about-800.jpg 800w, assets/img/about-1200.jpg 1200w, assets/img/about-1680.jpg 1680w, assets/img/about-2400.jpg 2400w, assets/img/about-2667.jpg 2667w" sizes="(max-width:899px) 100vw, 42vw" alt="Полина Шумилова в офисе" width="2667" height="4000" loading="lazy" decoding="async"></div>
+    <div class="ph rv"><img data-eyes="54,18" src="assets/img/about-1680.jpg" srcset="assets/img/about-800.jpg 800w, assets/img/about-1200.jpg 1200w, assets/img/about-1680.jpg 1680w, assets/img/about-2400.jpg 2400w, assets/img/about-2667.jpg 2667w" sizes="(max-width:899px) 100vw, 42vw" alt="Полина Шумилова в офисе" width="2667" height="4000" loading="lazy" decoding="async"></div>
     <div class="tx">
       <div class="hd rv">
         <span class="who"><svg><use href="#crown"/></svg><span>Полина Шумилова</span></span>
@@ -951,7 +951,7 @@ dialog.lead[open]::backdrop{animation:fade .3s ease both}
       <form class="lf rv" data-where="Финальный блок «Иногда один короткий разговор…»" novalidate></form>
     </div>
     <div class="photo rv">
-      <img src="assets/img/final-1680.jpg" srcset="assets/img/final-800.jpg 800w, assets/img/final-1200.jpg 1200w, assets/img/final-1680.jpg 1680w, assets/img/final-2400.jpg 2400w, assets/img/final-3093.jpg 3093w" sizes="(max-width:899px) 100vw, 40vw" alt="Полина Шумилова на связи" width="3093" height="3440" loading="lazy" decoding="async">
+      <img data-eyes="44,27" src="assets/img/final-1680.jpg" srcset="assets/img/final-800.jpg 800w, assets/img/final-1200.jpg 1200w, assets/img/final-1680.jpg 1680w, assets/img/final-2400.jpg 2400w, assets/img/final-3093.jpg 3093w" sizes="(max-width:899px) 100vw, 40vw" alt="Полина Шумилова на связи" width="3093" height="3440" loading="lazy" decoding="async">
       <div class="b"><span class="pill s">20 минут бесплатная консультация</span><span class="pill s">Персональный план под ваш бизнес</span></div>
     </div>
   </section>
@@ -1274,6 +1274,29 @@ pmf.addEventListener("sent", async () => {
 });
 const hero = document.getElementById("hero");
 new IntersectionObserver(es => { if (!es[0].isIntersecting) pm.classList.add("on"); }, { threshold: 0 }).observe(hero);
+</script>
+<script>
+/* глаза Полины всегда в кадре: data-eyes="x,y" — точка глаз в % исходника.
+   Если при текущем object-position глаза уходят за край или в нижнюю треть (там чипы) — сдвигаем кадр так,
+   чтобы глаза встали на 34% высоты; без зума, значения в пределах 0–100%. */
+(() => {
+  const ims = [...document.querySelectorAll("img[data-eyes]")];
+  const fit = () => ims.forEach(im => {
+    im.style.objectPosition = "";
+    const W = im.clientWidth, H = im.clientHeight; if (!W || !H) return;
+    const iw = +im.getAttribute("width"), ih = +im.getAttribute("height");
+    const [ex, ey] = im.dataset.eyes.split(",").map(n => n / 100);
+    const k = Math.max(W / iw, H / ih), dw = iw * k, dh = ih * k;
+    const [px, py] = getComputedStyle(im).objectPosition.split(" ").map(v => parseFloat(v) / 100);
+    const x = (W - dw) * px + ex * dw, y = (H - dh) * py + ey * dh;
+    let nx = px, ny = py;
+    if (y < H * .1 || y > H * .6) ny = dh > H ? Math.min(1, Math.max(0, (H * .34 - ey * dh) / (H - dh))) : py;
+    if (x < W * .12 || x > W * .88) nx = dw > W ? Math.min(1, Math.max(0, (W * .5 - ex * dw) / (W - dw))) : px;
+    if (nx !== px || ny !== py) im.style.objectPosition = `${(nx * 100).toFixed(1)}% ${(ny * 100).toFixed(1)}%`;
+  });
+  let r; const q = () => { cancelAnimationFrame(r); r = requestAnimationFrame(fit); };
+  addEventListener("resize", q, { passive: true }); addEventListener("load", q); q();
+})();
 </script>
 </body>
 </html>
