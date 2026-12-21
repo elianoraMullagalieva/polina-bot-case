@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Полина Шумилова · ПК: 3 варианта</title>
+<style>
+/* ===== ТОКЕНЫ: Apple (сетка, шрифт, пилюли) × Titan (тёплые тона, кино-фото, стекло) × оттенки Полины ===== */
+:root{
+  --bg:#F5F5F4; --half:#ECECEA; --card:#FFFFFF;
+  --ink:#151414; --ink2:#5A5755; --mute:#8C8884; --line:rgba(21,20,20,.1);
+  --night:#151414; --night2:#1F1E1D; --night3:#2A2928; --n2:rgba(255,255,255,.72); --n3:rgba(255,255,255,.38);
+  --acc:#9E2836;                       /* бордо — только точки и линии */
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --serif:"New York",ui-serif,"Iowan Old Style",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  /* три радиуса на весь сайт */
+  --r-card:clamp(1.25rem,.9rem + 1vw,1.75rem);   /* 20→28 */
+  --r-in:clamp(.875rem,.7rem + .5vw,1.125rem);    /* 14→18 */
+  --r-pill:999px;
+  /* шкала отступов */
+  --s1:.5rem; --s2:.75rem; --s3:1rem; --s4:1.5rem; --s5:2rem; --s6:3rem; --s7:5rem; --s8:clamp(5rem,3rem + 6vw,9rem);
+  --side:clamp(1rem,.5rem + 2.5vw,3rem);
+  --wrap:min(100% - 2*var(--side), 1260px);
+  /* типографика: 4 размера */
+  --t-hero:clamp(2.4rem,1.2rem + 5.4vw,6rem);
+  --t-big:clamp(1.9rem,1rem + 3.6vw,4.5rem);
+  --t-h:clamp(1.35rem,1.05rem + 1vw,2rem);
+  --t-m:clamp(1rem,.95rem + .2vw,1.1875rem);
+  --t-s:.875rem;
+  --btn:3.25rem;                                    /* все кнопки и поля — 52 */
+  --ease:cubic-bezier(.16,1,.3,1);
+  --f-sans:var(--sf); --f-serif:var(--serif); --lh:.94; --tr:-.045em; --w:600;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:400 var(--t-m)/1.47 var(--f-sans);letter-spacing:-.011em}
+img{display:block;max-width:100%}
+.wrap{width:var(--wrap);margin-inline:auto}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lbl{font:500 .75rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);display:inline-flex;align-items:center;gap:.6em}
+.lbl i{width:6px;height:6px;border-radius:50%;background:var(--acc);display:inline-block}
+h1,h2,h3{font-weight:var(--w);text-wrap:balance}
+p{text-wrap:pretty}
+
+/* ===== кнопки ===== */
+.btn{height:var(--btn);border-radius:var(--r-pill);display:inline-flex;align-items:center;gap:var(--s4);padding:0 .375rem 0 1.5rem;font:500 1rem/1 var(--f-sans);letter-spacing:-.01em;border:0;cursor:pointer;text-decoration:none;transition:transform .5s var(--ease),background .3s}
+.btn .ar{width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.btn:hover .ar{transform:rotate(45deg)}
+.btn-d{background:var(--ink);color:#fff}.btn-d .ar{background:#fff;color:var(--ink)}
+.btn-l{background:#fff;color:var(--ink)}.btn-l .ar{background:var(--ink);color:#fff}
+.lnk{color:var(--ink);text-decoration:none;font-weight:500;display:inline-flex;gap:.35em;align-items:center}
+.lnk::after{content:'›';font-size:1.2em;transition:transform .4s var(--ease)}.lnk:hover::after{transform:translateX(3px)}
+
+/* ===== навигация: стеклянная пилюля ===== */
+.nav{position:sticky;top:var(--s3);z-index:20;width:var(--wrap);margin:var(--s3) auto 0;height:var(--btn);border-radius:var(--r-pill);display:flex;align-items:center;justify-content:space-between;padding:0 .375rem 0 1.25rem;background:rgba(255,255,255,.7);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 0 0 1px var(--line)}
+.nav b{font-weight:600;font-size:.95rem}
+.nav ul{display:none;list-style:none;gap:var(--s5);font-size:.875rem;color:var(--ink2)}
+.nav .btn{height:2.5rem;padding:0 1.1rem;font-size:.875rem}
+@media(min-width:900px){.nav ul{display:flex}}
+
+/* ===== 1. первый экран: обещание + фото как «продукт на сцене» ===== */
+.hero{padding-top:var(--s7);text-align:center}
+.hero h1{font-size:var(--t-hero);line-height:var(--lh);letter-spacing:var(--tr);margin:var(--s4) auto 0}
+@media(min-width:700px){.hero h1 .mask>span{white-space:nowrap}}
+.hero h1 .serif{font-weight:400;letter-spacing:-.03em}
+.hero .sub{color:var(--ink2);max-width:34rem;margin:var(--s4) auto 0}
+.hero .acts{display:flex;gap:var(--s4);justify-content:center;align-items:center;flex-wrap:wrap;margin-top:var(--s5)}
+.stage{margin-top:var(--s7);display:grid;gap:var(--s3);grid-template-columns:1fr}
+.ph{position:relative;border-radius:var(--r-card);overflow:hidden;background:var(--half)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph-main{aspect-ratio:4/5}
+.chips{position:absolute;left:var(--s3);right:var(--s3);bottom:var(--s3);display:flex;gap:var(--s1);flex-wrap:wrap}
+.chip{height:2.5rem;padding:0 1rem;border-radius:var(--r-pill);display:inline-flex;align-items:center;gap:.5em;font-size:.875rem;background:rgba(255,255,255,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tile{border-radius:var(--r-card);background:var(--card);padding:var(--s5);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s5);text-align:left}
+.tile .num{font-size:var(--t-big);font-weight:600;letter-spacing:-.04em;line-height:1}
+.tile p{color:var(--ink2);font-size:var(--t-s)}
+@media(min-width:900px){
+  .stage{grid-template-columns:.85fr 2fr .85fr;align-items:stretch}
+  .ph-main{aspect-ratio:auto;min-height:48rem}
+  .side{display:grid;gap:var(--s3);grid-template-rows:1fr 1fr}
+}
+.side{display:grid;gap:var(--s3)}
+.ph-side{min-height:16rem}
+
+/* ===== 2. крупная фраза-слайд (Apple: слова загораются при скролле) ===== */
+.say{background:var(--night);color:#fff;margin-top:var(--s8);padding-block:var(--s8)}
+.say .lbl{color:var(--n3)}
+.say h2{font-size:var(--t-big);line-height:calc(var(--lh) + .06);letter-spacing:calc(var(--tr) + .01em);margin-top:var(--s5);max-width:22ch}
+.say h2 span{color:#3E3C3B;transition:color .5s}
+.say h2 span.on{color:#fff}
+.say h2 .serif{font-weight:400}
+
+/* ===== 3. доказательства: чёрные плитки с цифрами ===== */
+.proof{background:var(--night);color:#fff;padding-bottom:var(--s8)}
+.pgrid{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media(min-width:900px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+.pt{background:var(--night2);border-radius:var(--r-card);padding:var(--s5);min-height:18rem;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.pt .num{white-space:nowrap;font-size:clamp(2.4rem,1.4rem + 2.4vw,3.75rem);font-weight:600;letter-spacing:-.045em;line-height:1}
+.pt .num small{font-size:.45em;letter-spacing:-.02em;color:var(--n2);font-weight:500;margin-left:.15em}
+.pt p{color:var(--n2);font-size:var(--t-s);max-width:26ch}
+.pt .lbl{color:var(--n3)}
+
+/* ===== 4. кейсы: светлые карточки Apple ===== */
+.cases{padding-block:var(--s8)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s6)}
+.head h2{font-size:var(--t-big);line-height:calc(var(--lh) + .04);letter-spacing:var(--tr);max-width:16ch}
+.cgrid{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media(min-width:900px){.cgrid{grid-template-columns:repeat(3,1fr)}}
+.cc{background:var(--card);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column}
+.cc .ph{border-radius:0;aspect-ratio:16/11}
+.cc .bd{padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);flex:1}
+.cc h3{font-size:var(--t-h);line-height:1.1;letter-spacing:-.025em}
+.cc p{color:var(--ink2);font-size:var(--t-s)}
+.eq{display:flex;align-items:center;gap:var(--s2);color:var(--ink);font-size:var(--t-s);font-weight:600;padding-top:var(--s3);border-top:1px solid var(--line);margin-top:auto}
+.eq i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+
+/* ===== 5. приглашение: тёмное стекло на фото (Titan) ===== */
+/* правило: глаза не перекрываются и не обрезаются — точка глаз data-eyes, кадр считает JS */
+.vpick{width:var(--wrap);margin:0 auto var(--s3);display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.vpick .seg{background:var(--half);box-shadow:none;grid-template-columns:repeat(3,auto)}
+.vpick .seg button{color:var(--ink2);padding:0 1rem;height:2.5rem}
+.vpick .seg button.on{background:var(--ink);color:#fff}
+.invite{position:relative;width:var(--wrap);margin:0 auto var(--s8);border-radius:var(--r-card);overflow:hidden;background:var(--night)}
+.invite .bg{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(40px) brightness(.62) saturate(1.1)}
+.shot{position:relative;overflow:hidden}
+.shot img,.strip img{position:absolute;max-width:none}
+.strip{display:none;position:relative;overflow:hidden;height:9rem;border-radius:var(--r-in);margin-bottom:var(--s1)}
+.strip .chip{position:absolute;left:.5rem;bottom:.5rem;height:2rem;font-size:.8125rem;color:var(--ink)}
+.strip .chip i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.invite[data-v=b] .strip{display:block}
+.invite[data-v=b] .panel>.lbl{display:none}
+/* мобилка */
+.invite[data-v=a] .shot{position:absolute;inset:0}
+.invite[data-v=a] .panel{margin:15rem var(--s3) var(--s3)}
+.invite[data-v=b] .shot{display:none}
+.invite[data-v=b] .panel{margin:var(--s3)}
+.invite[data-v=c] .shot{aspect-ratio:4/5}
+.invite[data-v=c] .panel{margin:-4rem var(--s3) var(--s3)}
+@media(min-width:900px){
+  .invite{min-height:46rem;display:flex;align-items:center;padding:var(--s6)}
+  .invite[data-v] .shot{display:block;position:absolute;inset:0 0 0 auto;width:62%;aspect-ratio:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+  .invite[data-v] .panel{margin:0}
+  .invite[data-v=b] .shot{display:none}
+  .invite[data-v=b]{justify-content:center}
+}
+.panel{position:relative;width:min(100%,38rem);border-radius:var(--r-card);padding:clamp(1.5rem,1rem + 2vw,3rem);background:rgba(21,20,20,.34);backdrop-filter:blur(28px) saturate(1.3);-webkit-backdrop-filter:blur(28px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;display:flex;flex-direction:column;gap:var(--s4)}
+.invite .panel{width:auto}
+@media(min-width:900px){.invite .panel{width:min(100%,38rem)}}
+.panel h2{font-size:var(--t-h);line-height:1.1;letter-spacing:-.025em}
+.panel .lbl{color:var(--n2)}
+.fld{display:flex;flex-direction:column;gap:var(--s1)}
+.fld>span{font-size:.8125rem;color:var(--n2)}
+.in{height:var(--btn);border-radius:var(--r-pill);background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);border:0;color:#fff;font:400 1rem var(--sf);padding:0 1.25rem}
+.in::placeholder{color:var(--n3)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:var(--r-pill);background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.seg button{height:2.75rem;border:0;border-radius:var(--r-pill);background:transparent;color:var(--n2);font:500 .875rem var(--sf);cursor:pointer;transition:background .4s var(--ease),color .3s}
+.seg button.on{background:#fff;color:var(--ink)}
+.chk{display:flex;gap:.65rem;font-size:.8125rem;color:var(--n2);align-items:flex-start;line-height:1.4}
+.chk i{flex:none;width:1.125rem;height:1.125rem;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);margin-top:1px}
+.panel .btn{justify-content:space-between;width:100%}
+
+/* ===== подвал ===== */
+.foot{width:var(--wrap);margin:0 auto var(--s3);border-radius:var(--r-card);background:var(--half);padding:var(--s5);display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;font-size:var(--t-s);color:var(--ink2)}
+
+/* оркестр: скрыто до входа */
+.o{opacity:0}
+.mask{display:block;overflow:hidden;padding:.04em 0 .14em;margin-bottom:-.18em}
+.mask>span{display:block}
+@media(max-width:560px){.seg{grid-template-columns:1fr 1fr;border-radius:var(--r-in)}.seg button{border-radius:calc(var(--r-in) - 4px)}}
+.btn{white-space:nowrap}
+
+
+/* ===== три ПК-варианта ===== */
+body:not([data-l=a]) .va, body:not([data-l=b]) .vb, body:not([data-l=c]) .vc{display:none}
+.h-a,.h-b,.h-c{padding-top:var(--s7)}
+.h-a h1,.h-b h1,.h-c h1{font-size:clamp(2.2rem,1rem + 3.6vw,4.6rem);line-height:var(--lh);letter-spacing:var(--tr);margin-top:var(--s4)}
+.h-a .sub,.h-b .sub,.h-c .sub{color:var(--ink2);max-width:30rem;margin-top:var(--s4)}
+.acts{display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap;margin-top:var(--s5)}
+.chips .chip{font-size:.8125rem;height:2.25rem}
+section.ab-a,section.ab-b,section.ab-c{padding-top:var(--s8)}
+.tile h2{font-size:var(--t-h);line-height:1.08;letter-spacing:-.025em}
+.tile.f b{font-weight:600;font-size:1.0625rem;letter-spacing:-.015em}
+/* А · плитка */
+.h-a{display:grid;gap:var(--s6);align-items:center}
+.bento{display:grid;gap:var(--s3);grid-template-columns:1.45fr 1fr;grid-template-rows:1fr 1fr;height:clamp(34rem,40vw,44rem)}
+.bento .big{grid-row:1/3}
+.bento .ph,.ab-a .ph{min-height:0;height:100%}
+.ab-a{display:grid;gap:var(--s3);grid-template-columns:1fr}
+.ab-a .tall{aspect-ratio:4/5}
+@media(min-width:900px){.h-a{grid-template-columns:1fr 1.15fr}
+ .ab-a{grid-template-columns:repeat(4,1fr)}.ab-a .tall{grid-row:1/3;aspect-ratio:auto;min-height:36rem}.ab-a .head-t{grid-column:2/4}}
+/* Б · линия взгляда */
+.h-b{text-align:center}.h-b .sub{margin-inline:auto}.h-b .acts{justify-content:center}
+.row{display:grid;gap:var(--s3);margin-top:var(--s7);grid-template-columns:1fr 1fr}
+.row .ph{height:clamp(22rem,30vw,34rem)}.row .tile{text-align:left}
+.row .w{grid-column:1/3}
+.cap{margin-top:var(--s3);font:500 .75rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+@media(min-width:900px){.row{grid-template-columns:1fr 1.7fr .9fr 1fr}.row .w{grid-column:auto}}
+.band{position:relative;overflow:hidden;border-radius:var(--r-card);height:clamp(11rem,16vw,15rem)}
+.band .chip{position:absolute;left:var(--s3);bottom:var(--s3);color:var(--ink)}
+.ab-b-in{display:grid;gap:var(--s6);margin-top:var(--s6)}
+.ab-b h2{font-size:var(--t-big);line-height:calc(var(--lh) + .04);letter-spacing:var(--tr);max-width:18ch}
+.facts{display:grid;gap:var(--s5) var(--s4);grid-template-columns:1fr 1fr}
+.facts>div{border-top:1px solid var(--line);padding-top:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.facts p{font-size:var(--t-s);color:var(--ink2)}
+@media(min-width:900px){.facts{grid-template-columns:repeat(4,1fr)}}
+/* В · фото в строке */
+.h-c h1{font-size:clamp(2.4rem,1rem + 4.6vw,6rem)}
+.ip{display:inline-block;position:relative;overflow:hidden;width:1.9em;height:.78em;border-radius:999px;vertical-align:-.02em;background:var(--half)}
+.split{display:grid;gap:var(--s5);margin-top:var(--s6);align-items:end}
+.split .wide{aspect-ratio:16/10}
+@media(min-width:900px){.split{grid-template-columns:1fr 1.9fr}}
+.ab-c{display:grid;gap:var(--s6)}
+.ab-c h2{font-size:var(--t-big);line-height:calc(var(--lh) + .04);letter-spacing:var(--tr);margin:var(--s4) 0 var(--s5)}
+.ab-c .ph{aspect-ratio:5/4}
+.r{list-style:none;display:flex;flex-direction:column}
+.r li{display:grid;grid-template-columns:3rem 1fr;gap:.25rem var(--s3);padding-block:var(--s5);border-top:1px solid var(--line)}
+.r li span{font:500 .75rem var(--mono);color:var(--mute);grid-row:1/3;padding-top:.5rem}
+.r b{font-size:var(--t-h);font-weight:var(--w);letter-spacing:-.025em}
+.r p{color:var(--ink2)}
+@media(min-width:900px){.ab-c{grid-template-columns:1fr 1fr;align-items:start}.ab-c .l{position:sticky;top:6rem}}
+/* переключатель раскладки */
+.lp{position:fixed;right:var(--s3);bottom:var(--s3);z-index:40;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 0 0 1px var(--line),0 8px 30px rgba(0,0,0,.08)}
+.lp button{height:2.5rem;padding:0 1rem;border:0;border-radius:999px;background:transparent;font:500 .8125rem var(--sf);color:var(--ink2);cursor:pointer}
+.lp button.on{background:var(--ink);color:#fff}
+@media(max-width:700px){.lp{left:var(--s3);right:var(--s3);bottom:4.25rem;overflow-x:auto}.lp button{flex:none}}
+@media(min-width:900px){.h-a{grid-template-columns:1.12fr 1fr}.h-a h1{font-size:clamp(2.2rem,1rem + 2.7vw,3.9rem)}}
+.bento .chip:nth-child(n+3){display:none}
+.ab-a .tile{min-height:12rem}
+.chip{white-space:nowrap}
+@media(max-width:700px){.chips .chip:nth-child(n+2){display:none}}
+/* ===== панель «поиграть со шрифтами» ===== */
+.fx{position:fixed;left:var(--s3);bottom:var(--s3);z-index:40;font:400 .8125rem/1.3 var(--sf);color:var(--ink)}
+.fx>button{height:2.75rem;padding:0 1.1rem;border:0;border-radius:var(--r-pill);background:rgba(255,255,255,.75);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 0 0 1px var(--line),0 8px 30px rgba(0,0,0,.08);font:500 .875rem var(--sf);cursor:pointer}
+.fx .box{display:none;position:absolute;left:0;bottom:3.25rem;width:min(20rem,calc(100vw - 2rem));padding:var(--s3);border-radius:var(--r-card);background:rgba(255,255,255,.82);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.14);flex-direction:column;gap:var(--s2)}
+.fx.open .box{display:flex}
+.fx .pairs{display:grid;gap:4px}
+.fx .pairs button{text-align:left;border:0;background:transparent;padding:.55rem .75rem;border-radius:var(--r-in);cursor:pointer;font-size:.9375rem;color:var(--ink)}
+.fx .pairs button.on{background:var(--ink);color:#fff}
+.fx label{display:grid;grid-template-columns:6.5rem 1fr 2.6rem;gap:.5rem;align-items:center;color:var(--ink2)}
+.fx input{accent-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.o{opacity:1}}
+</style>
+</head>
+<body data-l="a">
+
+<nav class="nav o"><b>Полина Шумилова</b><ul><li>Услуги</li><li>Кейсы</li><li>Обо мне</li><li>Контакты</li></ul><a class="btn btn-d" href="#invite">Разбор ситуации</a></nav>
+
+<!-- ===== ВАРИАНТ А · ПЛИТКА ===== -->
+<header class="va h-a wrap">
+  <div class="txt"><span class="lbl o"><i></i>Полина Шумилова</span><h1><span class="mask"><span class="o">Юрист для онлайн-бизнеса,</span></span><span class="mask"><span class="o">который защищает <span class="serif">ваш</span> доход</span></span><span class="mask"><span class="o">от&nbsp;возвратов, штрафов</span></span><span class="mask"><span class="o"><span class="serif">и</span> претензий клиентов</span></span></h1><p class="sub o">На&nbsp;консультации разберём вашу ситуацию, найдём уязвимости и&nbsp;составим план защиты.</p><div class="acts o"><a class="btn btn-d" href="#invite">Бесплатная консультация<span class="ar">↗</span></a><a class="lnk" href="#cases">Смотреть кейсы</a></div></div>
+  <div class="bento">
+    <div class="ph big o"><img src="img/hero-x-1680.jpg" alt="" data-eyes="52,28" data-at="50,30" ><div class="chips"><span class="chip">★ Яндекс 4,9</span><span class="chip">Красный диплом магистра по&nbsp;цифровому праву</span><span class="chip">Эксперт на&nbsp;ТВ</span></div></div>
+    <div class="ph o"><img src="img/consult-1680.jpg" alt="" data-eyes="60,28" data-at="55,36" ></div>
+    <div class="tile o"><span class="lbl"><i></i>консультация</span><div><div class="num">20&nbsp;мин</div><p>бесплатно, чтобы увидеть самое уязвимое место</p></div></div>
+  </div>
+</header>
+<section class="va ab-a wrap">
+  <div class="ph tall o"><img src="img/about-1680.jpg" alt="" data-eyes="54,19" data-at="50,26" ></div>
+  <div class="tile head-t o"><span class="lbl"><i></i>обо мне</span><h2>Юрист, которому доверяют крупные региональные компании <span class="serif">и&nbsp;медиа</span></h2></div>
+  <div class="tile o"><span class="lbl"><i></i>практика</span><div><div class="num">6&nbsp;лет</div><p>в&nbsp;цифровом праве, сотни отзывов от&nbsp;онлайн-бизнеса</p></div></div>
+  <div class="tile f o"><b>ТВ</b><p>Веду экспертную рубрику на&nbsp;телевидении по&nbsp;юридическим вопросам</p></div><div class="tile f o"><b>Спикер</b><p>Выступаю на&nbsp;всероссийских профессиональных площадках</p></div><div class="tile f o"><b>Просто</b><p>Объясняю сложные юридические вопросы понятным языком</p></div>
+</section>
+
+<!-- ===== ВАРИАНТ Б · ЛИНИЯ ВЗГЛЯДА ===== -->
+<header class="vb h-b wrap">
+  <span class="lbl o"><i></i>Полина Шумилова</span><h1><span class="mask"><span class="o">Юрист для онлайн-бизнеса,</span></span><span class="mask"><span class="o">который защищает <span class="serif">ваш</span> доход</span></span><span class="mask"><span class="o">от&nbsp;возвратов, штрафов</span></span><span class="mask"><span class="o"><span class="serif">и</span> претензий клиентов</span></span></h1><p class="sub o">На&nbsp;консультации разберём вашу ситуацию, найдём уязвимости и&nbsp;составим план защиты.</p><div class="acts o"><a class="btn btn-d" href="#invite">Бесплатная консультация<span class="ar">↗</span></a><a class="lnk" href="#cases">Смотреть кейсы</a></div>
+  <div class="row">
+    <div class="ph o"><img src="img/about-1680.jpg" alt="" data-eyes="54,19" data-at="50,30" ></div>
+    <div class="ph w o"><img src="img/hero-x-1680.jpg" alt="" data-eyes="52,28" data-at="50,30" ><div class="chips"><span class="chip">★ Яндекс 4,9</span><span class="chip">Красный диплом магистра по&nbsp;цифровому праву</span><span class="chip">Эксперт на&nbsp;ТВ</span></div></div>
+    <div class="tile o"><span class="lbl"><i></i>консультация</span><div><div class="num">20&nbsp;мин</div><p>бесплатно, чтобы увидеть самое уязвимое место</p></div></div>
+    <div class="ph o"><img src="img/consult-1680.jpg" alt="" data-eyes="60,28" data-at="50,30" ></div>
+  </div>
+  <p class="cap o">все портреты выровнены по&nbsp;линии взгляда</p>
+</header>
+<section class="vb ab-b wrap">
+  <div class="band o"><img src="img/about-1680.jpg" alt="" data-eyes="54,19" data-at="50,48" data-zoom="1.05"><span class="chip">Выступления в&nbsp;СМИ ↘</span></div>
+  <div class="ab-b-in"><h2 class="o">Юрист, которому доверяют крупные региональные компании <span class="serif">и&nbsp;медиа</span></h2><div class="facts"><div class="o"><span class="lbl"><i></i>ТВ</span><p>Веду экспертную рубрику на&nbsp;телевидении по&nbsp;юридическим вопросам</p></div><div class="o"><span class="lbl"><i></i>Спикер</span><p>Выступаю на&nbsp;всероссийских профессиональных площадках</p></div><div class="o"><span class="lbl"><i></i>6 лет</span><p>Практики в&nbsp;цифровом праве, сотни отзывов от&nbsp;онлайн-бизнеса</p></div><div class="o"><span class="lbl"><i></i>Просто</span><p>Объясняю сложные юридические вопросы понятным языком</p></div></div></div>
+</section>
+
+<!-- ===== ВАРИАНТ В · ФОТО В СТРОКЕ ===== -->
+<header class="vc h-c wrap">
+  <span class="lbl o"><i></i>Полина Шумилова · юрист для онлайн-бизнеса</span>
+  <h1><span class="mask"><span class="o">Защищаю <span class="ip"><img src="img/hero-x-1680.jpg" alt="" data-eyes="52,28" data-at="50,50" data-zoom="3.2"></span> <span class="serif">ваш</span> доход</span></span><span class="mask"><span class="o">от&nbsp;возвратов, штрафов</span></span><span class="mask"><span class="o"><span class="serif">и</span> претензий <span class="ip"><img src="img/about-1680.jpg" alt="" data-eyes="54,19" data-at="50,50" data-zoom="3.4"></span> клиентов</span></span></h1>
+  <div class="split"><div><p class="sub o">На&nbsp;консультации разберём вашу ситуацию, найдём уязвимости и&nbsp;составим план защиты.</p><div class="acts o"><a class="btn btn-d" href="#invite">Бесплатная консультация<span class="ar">↗</span></a><a class="lnk" href="#cases">Смотреть кейсы</a></div></div><div class="ph wide o"><img src="img/final-1680.jpg" alt="" data-eyes="44,25" data-at="62,36" ><div class="chips"><span class="chip">★ Яндекс 4,9</span><span class="chip">Красный диплом магистра по&nbsp;цифровому праву</span><span class="chip">Эксперт на&nbsp;ТВ</span></div></div></div>
+</header>
+<section class="vc ab-c wrap">
+  <div class="l"><span class="lbl o"><i></i>обо мне</span><h2 class="o">Юрист, <span class="ip"><img src="img/about-1680.jpg" alt="" data-eyes="54,19" data-at="50,50" data-zoom="3.6"></span> которому доверяют компании <span class="serif">и&nbsp;медиа</span></h2><div class="ph o"><img src="img/about-1680.jpg" alt="" data-eyes="54,19" data-at="50,28" ></div></div>
+  <ol class="r"><li class="o"><span>01</span><b>ТВ</b><p>Веду экспертную рубрику на&nbsp;телевидении по&nbsp;юридическим вопросам</p></li><li class="o"><span>02</span><b>Спикер</b><p>Выступаю на&nbsp;всероссийских профессиональных площадках</p></li><li class="o"><span>03</span><b>6 лет</b><p>Практики в&nbsp;цифровом праве, сотни отзывов от&nbsp;онлайн-бизнеса</p></li><li class="o"><span>04</span><b>Просто</b><p>Объясняю сложные юридические вопросы понятным языком</p></li></ol>
+</section>
+
+<!-- 2. КРУПНАЯ ФРАЗА -->
+<section class="say">
+  <div class="wrap">
+    <span class="lbl o"><i></i>почему ко мне приходят</span>
+    <h2 id="say">Мои клиенты приходят не&nbsp;потому, что уже случилась проблема. <span class="serif">А&nbsp;потому что</span> хотят заранее понимать, где&nbsp;бизнес может потерять деньги</h2>
+  </div>
+</section>
+
+<!-- 3. ДОКАЗАТЕЛЬСТВА -->
+<section class="proof">
+  <div class="wrap pgrid">
+    <div class="pt o"><span class="lbl"><i></i>онлайн-школа</span><div><div class="num">1&nbsp;000&nbsp;000<small>₽</small></div><p>риск штрафа, который закрыли офертой и&nbsp;согласиями</p></div></div>
+    <div class="pt o"><span class="lbl"><i></i>онлайн-сервис</span><div><div class="num">2&nbsp;000&nbsp;000<small>₽</small></div><p>штрафы, от&nbsp;которых защитили сервис ещё до&nbsp;выхода в&nbsp;рост</p></div></div>
+    <div class="pt o"><span class="lbl"><i></i>автор игрушек</span><div><div class="num">×&nbsp;плагиат</div><p>за&nbsp;плагиат дизайна игрушек ручной работы</p></div></div>
+  </div>
+</section>
+
+<!-- 4. КЕЙСЫ -->
+<section class="cases wrap" id="cases">
+  <div class="head"><h2 class="o">Работа начинается <span class="serif" style="font-weight:400">с&nbsp;конкретной</span> проблемы</h2><a class="lnk o" href="#">Все кейсы</a></div>
+  <div class="cgrid">
+    <article class="cc o"><div class="ph"><img src="img/case-school-1400.jpg" alt=""></div><div class="bd"><span class="lbl">кейс 01</span><h3>Помогла онлайн-школе избежать рисков на&nbsp;1&nbsp;000&nbsp;000&nbsp;₽</h3><p>Не было оферты, согласий и&nbsp;политики конфиденциальности.</p><div class="eq"><i></i>Решение: оферта с&nbsp;критериями качества услуги</div></div></article>
+    <article class="cc o"><div class="ph"><img src="img/case-stat-1400.jpg" alt=""></div><div class="bd"><span class="lbl">кейс 02</span><h3>Защитила онлайн-сервис от&nbsp;штрафов до&nbsp;2&nbsp;000&nbsp;000&nbsp;₽</h3><p>Сервис и&nbsp;приложение без&nbsp;пользовательского соглашения.</p><div class="eq"><i></i>Решение: полный пакет юридической упаковки</div></div></article>
+    <article class="cc o"><div class="ph"><img src="img/case-anya.webp" alt="" style="object-position:50% 22%"></div><div class="bd"><span class="lbl">кейс 03</span><h3>Взыскала компенсацию за&nbsp;плагиат дизайна игрушек</h3><p>Работы автора копировали другие люди.</p><div class="eq"><i></i>Решение: претензии нарушителям</div></div></article>
+  </div>
+</section>
+
+<!-- 5. ПРИГЛАШЕНИЕ -->
+<div class="vpick"><span class="lbl"><i></i>вариант формы</span><div class="seg" data-pick><button type="button" class="on" data-v="a">А · глаза над формой</button><button type="button" data-v="b">Б · глаза в форме</button><button type="button" data-v="c">В · лицо целиком</button></div></div>
+<section class="invite" id="invite" data-v="a">
+  <img class="bg" src="img/final-1680.jpg" alt="" aria-hidden="true">
+  <div class="shot"><img src="img/final-1680.jpg" alt="Полина Шумилова" data-eyes="44,25" data-at="52,9.5rem" data-zoom-m="1.25" data-at-d="62,36"></div>
+  <form class="panel o" onsubmit="return false">
+    <div class="strip"><img src="img/final-1680.jpg" alt="" data-eyes="44,25" data-at="58,36" data-zoom="2.4" data-zoom-d="1.5"><span class="chip"><i></i>Бесплатная консультация · 20 мин</span></div>
+    <span class="lbl"><i></i>бесплатная консультация</span>
+    <h2>Иногда один короткий разговор помогает увидеть риск, который потом стоил&nbsp;бы гораздо дороже</h2>
+    <label class="fld"><span>Ваш телефон</span><input class="in" placeholder="+7 (000) 000-00-00" inputmode="tel"></label>
+    <div class="fld"><span>Где удобнее связаться</span><div class="seg"><button type="button" class="on">Telegram</button><button type="button">WhatsApp</button><button type="button">MAX</button><button type="button">Звонок</button></div></div>
+    <div class="chk"><i></i>Я даю согласие на&nbsp;обработку персональных данных</div>
+    <button class="btn btn-l">Получить разбор<span class="ar">↗</span></button>
+  </form>
+</section>
+
+<footer class="foot"><span>Полина Шумилова · юрист для онлайн-бизнеса</span><span>ПК · 3 варианта · Элианора</span></footer>
+
+<div class="lp" id="lp"><button data-l="a" class="on">А · Плитка</button><button data-l="b">Б · Линия взгляда</button><button data-l="c">В · Фото в строке</button></div>
+<div class="fx" id="fx"><button type="button">Аа · шрифты</button><div class="box">
+<div class="pairs" id="pairs"></div>
+<label>Межстрочный<input type="range" id="lh" min=".82" max="1.12" step=".01"><b id="lhv"></b></label>
+<label>Трекинг<input type="range" id="tr" min="-.07" max="0" step=".005"><b id="trv"></b></label>
+<label>Насыщенность<input type="range" id="wt" min="400" max="700" step="100"><b id="wtv"></b></label>
+</div></div>
+<script>
+/* сегмент-переключатель */
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+
+/* оркестр: элементы входят внахлёст, строки заголовка — из-под маски, фото — подъём + лёгкий blur */
+const E='cubic-bezier(.16,1,.3,1)', k=matchMedia('(max-width:700px)').matches?.7:1;
+function play(el,d){
+  let kf;
+  if(el.parentElement.classList.contains('mask')) kf=[{transform:'translateY(105%)',opacity:1},{transform:'none',opacity:1}];
+  else if(el.hasAttribute('data-photo')||el.classList.contains('ph')) kf=[{transform:`translateY(${40*k}px)`,filter:'blur(8px)',opacity:0},{transform:'none',filter:'blur(0)',opacity:1}];
+  else kf=[{transform:`translateY(${16*k}px)`,opacity:0},{transform:'none',opacity:1}];
+  el.animate(kf,{duration:1100,delay:d,easing:E,fill:'both'});
+}
+const io=new IntersectionObserver(es=>{
+  const vis=es.filter(e=>e.isIntersecting).map(e=>e.target);
+  vis.sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1).forEach((el,i)=>{play(el,i*(el.parentElement.classList.contains('mask')?110:80));io.unobserve(el)});
+},{rootMargin:'0px 0px -8% 0px'});
+if(!location.search.includes('static'))document.querySelectorAll('.o').forEach(el=>io.observe(el));
+
+/* крупная фраза: слова загораются по мере прокрутки */
+const h=document.getElementById('say');
+const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.textContent=w;f.append(s)});c.replaceWith(f)}else if(c.nodeType===1&&!c.matches('span:not(.serif)')){walk(c)}})};
+walk(h);
+const words=[...h.querySelectorAll('span:not(.serif)')];
+function lit(){const r=h.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n))}
+addEventListener('scroll',lit,{passive:true});lit();
+if(location.search.includes('static')){document.querySelectorAll('.o').forEach(e=>e.style.opacity=1);words.forEach(w=>w.classList.add('on'))}
+
+/* ===== глаза: кадр считается от точки глаз (data-eyes="x%,y%"), цель data-at (на ПК data-at-d); y можно в rem ===== */
+function fitEyes(){
+  const desk=innerWidth>=900;
+  document.querySelectorAll('img[data-eyes]').forEach(img=>{
+    const box=img.parentElement, cw=box.clientWidth, ch=box.clientHeight; if(!cw||!ch||!img.naturalWidth)return;
+    const [ex,ey]=img.dataset.eyes.split(',').map(v=>v/100);
+    const at=((desk&&img.dataset.atD)||img.dataset.at||'50,35').split(',');
+    const tx=parseFloat(at[0])/100*cw, ty=/rem/.test(at[1])?parseFloat(at[1])*16:parseFloat(at[1])/100*ch;
+    const z=+((desk?img.dataset.zoomD:img.dataset.zoomM)||img.dataset.zoom||1), sc=Math.max(cw/img.naturalWidth,ch/img.naturalHeight)*z;
+    const dw=img.naturalWidth*sc, dh=img.naturalHeight*sc;
+    const cl=(v,lo)=>Math.min(0,Math.max(lo,v));
+    Object.assign(img.style,{position:'absolute',maxWidth:'none',width:dw+'px',height:dh+'px',objectFit:'fill',left:cl(tx-ex*dw,cw-dw)+'px',top:cl(ty-ey*dh,ch-dh)+'px'});
+  });
+}
+document.querySelectorAll('img[data-eyes]').forEach(i=>i.complete?0:i.addEventListener('load',fitEyes));
+addEventListener('resize',fitEyes); new ResizeObserver(fitEyes).observe(document.body); fitEyes();
+
+/* варианты формы А/Б/В */
+const inv=document.getElementById('invite'), q=new URLSearchParams(location.search);
+function setV(v){inv.dataset.v=v;document.querySelectorAll('[data-pick] button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));requestAnimationFrame(fitEyes)}
+document.querySelector('[data-pick]').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setV(b.dataset.v)});
+if(q.get('v'))setV(q.get('v'));
+
+/* шрифты: пары с кириллицей, всё запоминается */
+const PAIRS=[
+ ['Apple · SF + New York',null,'var(--sf)','var(--serif)'],
+ ['Inter Tight + Cormorant','family=Inter+Tight:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500','"Inter Tight",sans-serif','"Cormorant Garamond",serif'],
+ ['Manrope + Playfair','family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400','"Manrope",sans-serif','"Playfair Display",serif'],
+ ['Onest + Lora','family=Onest:wght@400;500;600;700&family=Lora:ital,wght@1,400','"Onest",sans-serif','"Lora",serif'],
+ ['Geologica + Spectral','family=Geologica:wght@400;500;600;700&family=Spectral:ital,wght@1,300;1,400','"Geologica",sans-serif','"Spectral",serif'],
+ ['Golos — без засечек','family=Golos+Text:wght@400;500;600;700','"Golos Text",sans-serif','"Golos Text",sans-serif'],
+];
+const R=document.documentElement.style, st=JSON.parse(localStorage.fx2||'{}');
+const S={p:+(q.get('f')??st.p??0),lh:st.lh??.94,tr:st.tr??-.045,wt:st.wt??600};
+const pb=document.getElementById('pairs');
+PAIRS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p[0];b.onclick=()=>{S.p=i;apply()};pb.append(b)});
+function apply(){
+  const p=PAIRS[S.p]||PAIRS[0];
+  if(p[1]&&!document.getElementById('gf'+S.p)){const l=document.createElement('link');l.id='gf'+S.p;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+p[1]+'&display=swap&subset=cyrillic';document.head.append(l)}
+  R.setProperty('--f-sans',p[2]);R.setProperty('--f-serif',p[3]);
+  R.setProperty('--lh',S.lh);R.setProperty('--tr',S.tr+'em');R.setProperty('--w',S.wt);
+  [...pb.children].forEach((b,i)=>b.classList.toggle('on',i===S.p));
+  lh.value=S.lh;tr.value=S.tr;wt.value=S.wt;lhv.textContent=(+S.lh).toFixed(2);trv.textContent=(+S.tr).toFixed(3);wtv.textContent=S.wt;
+  localStorage.fx2=JSON.stringify(S);
+}
+lh.oninput=e=>{S.lh=+e.target.value;apply()};tr.oninput=e=>{S.tr=+e.target.value;apply()};wt.oninput=e=>{S.wt=+e.target.value;apply()};
+document.querySelector('#fx>button').onclick=()=>fx.classList.toggle('open');
+apply();
+
+/* раскладка А/Б/В */
+function setL(l){document.body.dataset.l=l;document.querySelectorAll('#lp button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));requestAnimationFrame(fitEyes);if(!location.search.includes('static'))document.querySelectorAll('.v'+l+' .o').forEach(el=>{el.style.opacity=1})}
+lp.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setL(b.dataset.l)});
+if(q.get('l'))setL(q.get('l'));
+</script>
+</body>
+</html>
