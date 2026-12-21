@@ -1,0 +1,582 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Полина · стили сайта: живой кит</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;700&family=Literata:opsz,wght@7..72,300;7..72,400&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Onest,system-ui,sans-serif;background:#f1f1ef;color:#141414;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+:root{--pad:clamp(1rem,3vw,3rem)}
+
+/* ───────── доска ───────── */
+.hub{padding:var(--pad);max-width:2400px;margin:0 auto}
+.hub h1{font-weight:400;font-size:clamp(1.9rem,3.2vw,3rem);letter-spacing:-.03em;line-height:1.05}
+.hub .lead{color:#666;max-width:44rem;margin:.75rem 0 clamp(1.5rem,3vw,2.5rem);line-height:1.45}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,30rem),1fr));gap:clamp(.75rem,1.4vw,1.5rem)}
+.tile{display:flex;flex-direction:column;background:#fff;border-radius:24px;padding:10px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(0,0,0,.25)}
+.tile .pv{border-radius:16px;aspect-ratio:1090/300;object-fit:cover;object-position:top;width:100%;background:#eee}
+.tile .tm{padding:16px 14px 6px;display:flex;flex-direction:column;gap:.4rem}
+.tile .n{font:12px 'IBM Plex Mono',monospace;color:#888;text-transform:uppercase;letter-spacing:.04em}
+.tile h2{font-weight:500;font-size:1.45rem;letter-spacing:-.02em}
+.tile p{color:#555;line-height:1.45;font-size:.95rem}
+.tile .mini{margin-top:10px;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tile .go{margin:12px 4px 4px;display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 6px 0 20px;border-radius:999px;background:#141414;color:#fff;font-size:15px}
+.tile .go i{width:40px;height:40px;border-radius:50%;background:#fff;color:#141414;display:grid;place-items:center;font-style:normal}
+.tile.now .go{background:#ecece8;color:#141414}.tile.now .go i{background:#141414;color:#fff}
+
+/* ───────── переключатель стилей (служебный) ───────── */
+.bar{position:sticky;top:0;z-index:60;display:flex;gap:6px;align-items:center;padding:10px var(--pad);overflow-x:auto;scrollbar-width:none;background:rgba(241,241,239,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.06)}
+.bar::-webkit-scrollbar{display:none}
+.bar a{flex:none;height:36px;display:flex;align-items:center;padding:0 14px;border-radius:999px;font-size:14px;color:#555;white-space:nowrap}
+.bar a:hover{background:rgba(0,0,0,.05)}
+.bar a.on{background:#141414;color:#fff}
+.bar .back{color:#141414;margin-right:6px}
+[hidden]{display:none!important}
+
+/* ───────── каркас страницы стиля ───────── */
+.kit{background:var(--bg);color:var(--fg);font-family:var(--fb);min-height:100vh;transition:background .3s}
+.kw{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.sec{padding:clamp(2.5rem,6vw,5.5rem) 0 0}
+.sec:last-child{padding-bottom:clamp(3rem,7vw,6rem)}
+.sh{display:flex;align-items:baseline;gap:1rem;margin-bottom:clamp(1rem,2vw,1.75rem);padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+.sh .k{font:12px/1 'IBM Plex Mono',monospace;color:var(--mut);letter-spacing:.04em}
+.sh h2{font:var(--hw) clamp(1.35rem,2.2vw,2rem)/1.1 var(--fh);letter-spacing:var(--hls)}
+.sh p{margin-left:auto;color:var(--mut);font-size:14px;max-width:30rem;text-align:right}
+.cap{font:11px/1.2 'IBM Plex Mono',monospace;color:var(--mut);letter-spacing:.03em;text-transform:uppercase;display:block;margin-bottom:.6rem}
+
+/* шапка стиля */
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);padding-top:clamp(2rem,5vw,4rem);align-items:end}
+.intro .n{font:12px 'IBM Plex Mono',monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.intro h1{font:var(--hw) clamp(2.4rem,6vw,5.2rem)/1 var(--fh);letter-spacing:var(--hls);margin:.6rem 0 1rem}
+.intro .d{color:var(--fg2);font-size:clamp(1rem,1.2vw,1.15rem);line-height:1.5;max-width:36rem}
+.spec{display:grid;gap:1rem}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw span{display:flex;flex-direction:column;gap:6px;font:11px 'IBM Plex Mono',monospace;color:var(--mut)}
+.sw i{width:clamp(44px,5vw,64px);height:clamp(44px,5vw,64px);border-radius:var(--r-sw);box-shadow:inset 0 0 0 1px var(--line)}
+.tok{display:grid;grid-template-columns:6.5rem 1fr;gap:.45rem 1rem;font-size:14px;color:var(--fg2)}
+.tok b{font-weight:400;color:var(--mut)}
+.type{display:grid;gap:.9rem;padding:clamp(1.25rem,2vw,2rem);border-radius:var(--r-card);background:var(--s1)}
+.type .t1{font:var(--hw) clamp(2rem,3.6vw,3.2rem)/1.02 var(--fh);letter-spacing:var(--hls)}
+.type .t2{font:var(--hw) clamp(1.3rem,2vw,1.8rem)/1.1 var(--fh);letter-spacing:var(--hls)}
+.type .t3{font-size:16px;line-height:1.5;color:var(--fg2);max-width:34rem}
+.type .t4{font:12px 'IBM Plex Mono',monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+
+/* ── окно сайта: меню + первый экран ── */
+.frame{position:relative;overflow:hidden;border-radius:clamp(14px,1.4vw,22px);background:var(--bg);box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(0,0,0,.35);container-type:inline-size}
+.chrome{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--s1);border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.chrome span{margin:0 auto;font:11px 'IBM Plex Mono',monospace;color:var(--mut)}
+.ribbon{display:none}
+.nav{position:relative;z-index:3;display:flex;align-items:center;gap:clamp(1rem,2.4cqi,2rem);padding:clamp(14px,2cqi,22px) clamp(16px,3cqi,32px)}
+.logo{font:var(--hw) 20px/1 var(--fh);letter-spacing:var(--hls);white-space:nowrap}
+.links{display:flex;gap:clamp(1rem,2.4cqi,2rem);margin-left:auto;font-size:15px}
+.links a{color:var(--fg2);transition:color .2s}
+.links a:hover,.links a.on{color:var(--fg)}
+.nav .btn{flex:none}
+.burger{display:flex;align-items:center;gap:10px;height:44px;padding:0 6px;color:var(--fg)}
+.burger .ln2{display:grid;gap:6px;width:24px}
+.burger .ln2 i{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.burger .lab{font-size:14px}
+.burger .mk{display:none}
+.frame.open .burger .ln2 i:first-child{transform:translateY(4px) rotate(45deg)}
+.frame.open .burger .ln2 i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(1rem,3cqi,3rem);padding:clamp(8px,2cqi,24px) clamp(16px,3cqi,32px) clamp(16px,3cqi,32px);align-items:end}
+.hero h3{font:var(--hw) clamp(2rem,6cqi,4.4rem)/1 var(--fh);letter-spacing:var(--hls)}
+.hero p{color:var(--fg2);margin:1rem 0 1.5rem;max-width:30rem;line-height:1.5}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.hero .ph{border-radius:var(--r-ph);overflow:hidden;aspect-ratio:4/5;background:var(--s1)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.menu{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:1.5rem;padding:90px clamp(16px,3cqi,32px) clamp(20px,3cqi,32px);background:var(--menu-bg);color:var(--menu-fg);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1),visibility 0s .5s}
+.frame.open .menu{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1)}
+.frame.open .nav{color:var(--menu-fg)}
+.frame.open .nav .burger{color:var(--menu-fg)}
+.menu ol{list-style:none;display:grid}
+.menu li a{display:flex;align-items:baseline;gap:1rem;padding:.55rem 0;font:var(--hw) clamp(1.8rem,5cqi,3.2rem)/1.05 var(--fh);letter-spacing:var(--hls)}
+.menu li a small{font:12px 'IBM Plex Mono',monospace;opacity:.5}
+.menu .mf{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;font-size:14px;opacity:.75}
+.frame.open li{animation:mi .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 60ms + 80ms)}
+@keyframes mi{from{opacity:0;transform:translateY(14px)}}
+@container (max-width:780px){
+  .links,.nav .btn{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero .ph{aspect-ratio:4/3}
+}
+
+/* ── кнопки ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h-btn);padding:0 var(--px-btn);border-radius:var(--r-btn);font:var(--btn-w) var(--btn-fs)/1 var(--btn-f);letter-spacing:var(--btn-ls);text-transform:var(--btn-tt);white-space:nowrap;transition:background .25s,color .25s,border-color .25s,transform .15s,opacity .25s;-webkit-tap-highlight-color:transparent}
+.btn svg,.ci svg,.ok .ic svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ok .ic svg{width:26px;height:26px}
+.cd .b3{align-self:flex-start}
+.th-odyssee .fld.err .in,.th-odyssee .in.is-e{border-bottom-width:2px}
+.btn:active,.btn.is-a{transform:scale(.97)}
+.btn:disabled,.btn.is-d{opacity:.35;pointer-events:none}
+.btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.b1{background:var(--b1-bg);color:var(--b1-fg);border:1px solid var(--b1-bd,transparent)}
+.b1:hover,.b1.is-h{background:var(--b1-hv)}
+.b2{background:var(--b2-bg);color:var(--b2-fg);border:1px solid var(--b2-bd)}
+.b2:hover,.b2.is-h{background:var(--b2-hv);border-color:var(--b2-hvbd,var(--b2-bd))}
+.b3{height:auto;padding:4px 0;background:none;color:var(--fg);border-radius:0;background-image:linear-gradient(currentColor,currentColor);background-size:100% 1px;background-position:0 100%;background-repeat:no-repeat}
+.b3:hover,.b3.is-h{background-size:0 1px;background-position:100% 100%;transition:background-size .4s}
+.b2 .ci{display:none}
+.bi{width:var(--h-btn);padding:0;background:var(--b2-bg);border:1px solid var(--b2-bd);color:var(--fg)}
+.bi:hover,.bi.is-h{background:var(--b2-hv)}
+.sm{--h-btn:44px;--px-btn:18px;--btn-fs:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,2vw,2rem)}
+.panel{background:var(--s1);border-radius:var(--r-card);padding:clamp(1.25rem,2.4vw,2.25rem)}
+.states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.states>div{display:flex;flex-direction:column;align-items:flex-start}
+
+/* ── форма ── */
+.form{display:grid;gap:1.1rem;max-width:34rem}
+.form h3{font:var(--hw) clamp(1.5rem,2.4vw,2.2rem)/1.08 var(--fh);letter-spacing:var(--hls)}
+.fld{display:grid;gap:.5rem}
+.lbl{font-size:13px;color:var(--mut)}
+.in{width:100%;height:var(--h-in);padding:0 var(--px-in);background:var(--in-bg);border:1px solid var(--in-bd);border-radius:var(--r-in);font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+textarea.in{height:auto;min-height:110px;padding-top:14px;padding-bottom:14px;resize:vertical;line-height:1.45}
+.in::placeholder{color:var(--mut);opacity:1}
+.in:hover{border-color:var(--in-hv)}
+.in:focus,.in.is-f{border-color:var(--fg);box-shadow:var(--in-ring)}
+.fld.err .in,.in.is-e{border-color:var(--err)}
+.msg{font-size:12.5px;color:var(--err);display:none}
+.fld.err .msg,.msg.show{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:var(--h-chip);padding:0 16px;display:inline-flex;align-items:center;border-radius:var(--r-chip);border:1px solid var(--in-bd);background:var(--chip-bg);color:var(--fg2);font:var(--chip-font);text-transform:var(--chip-tt);letter-spacing:var(--chip-ls);transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--in-hv);color:var(--fg)}
+.chip.on{background:var(--chip-on);color:var(--chip-onfg);border-color:var(--chip-on)}
+.cb{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--fg2);cursor:pointer}
+.cb input{position:absolute;opacity:0;pointer-events:none}
+.cb i{flex:none;width:22px;height:22px;border-radius:var(--r-cb);border:1px solid var(--in-hv);display:grid;place-items:center;transition:background .2s,border-color .2s;margin-top:-1px}
+.cb i svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:.25s cubic-bezier(.2,.8,.2,1);color:var(--chip-onfg)}
+.cb input:checked+i{background:var(--chip-on);border-color:var(--chip-on)}
+.cb input:checked+i svg{opacity:1;transform:none}
+.cb input:focus-visible+i{outline:2px solid var(--focus);outline-offset:2px}
+.cb.err i{border-color:var(--err)}
+.cb u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ok{display:none;gap:1rem;align-content:start}
+.ok .ic{width:56px;height:56px}
+.sent .ok{display:grid}.sent .form-in{display:none}
+.fstates{display:grid;gap:1.1rem}
+
+/* ── иконки ── */
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:clamp(.5rem,1vw,1rem)}
+.icons figure{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:1.1rem .5rem;border-radius:var(--r-card);background:var(--s1);transition:background .2s}
+.icons figure:hover{background:var(--s2)}
+.icons figcaption{font-size:12.5px;color:var(--mut);text-align:center}
+.ic{display:grid;place-items:center;width:var(--ic-box);height:var(--ic-box);border-radius:var(--ic-r);background:var(--ic-bg);color:var(--ic-fg);box-shadow:var(--ic-sh)}
+.ic svg{width:var(--ic-s);height:var(--ic-s);fill:none;stroke:currentColor;stroke-width:var(--ic-sw);stroke-linecap:round;stroke-linejoin:round}
+.inote{margin-top:1rem;color:var(--mut);font-size:14px;max-width:44rem;line-height:1.5}
+
+/* ── карточки ── */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));gap:clamp(.75rem,1.4vw,1.25rem);align-items:start}
+.cd{background:var(--card);border-radius:var(--r-card);padding:var(--p-card);display:flex;flex-direction:column;gap:.9rem;box-shadow:var(--card-sh);border:1px solid var(--card-bd);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.cd:hover{transform:translateY(-3px)}
+.cd .top{display:flex;justify-content:space-between;align-items:center}
+.cd .no{font:12px 'IBM Plex Mono',monospace;color:var(--mut)}
+.cd h4{font:var(--hw) clamp(1.2rem,1.5vw,1.4rem)/1.15 var(--fh);letter-spacing:var(--hls)}
+.cd p{font-size:14.5px;line-height:1.5;color:var(--fg2)}
+.cd .chips .chip{--h-chip:30px;padding:0 12px;font-size:12.5px;pointer-events:none}
+.cd .ph{margin:calc(var(--p-card) * -1) calc(var(--p-card) * -1) .2rem;aspect-ratio:16/11;overflow:hidden;border-radius:var(--r-card) var(--r-card) 0 0}
+.cd .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.tag{align-self:flex-start;height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:var(--r-chip);border:1px solid var(--in-bd);font-size:12.5px;color:var(--fg2)}
+.res{display:flex;gap:.6rem;align-items:baseline;padding-top:.8rem;border-top:1px solid var(--line);font-size:14px;color:var(--fg)}
+.big{font:var(--hw) clamp(2.6rem,4.4vw,4rem)/1 var(--fnum);letter-spacing:-.03em}
+.who{display:flex;gap:.75rem;align-items:center;margin-top:auto;padding-top:.4rem}
+.av{width:44px;height:44px;border-radius:var(--r-av);overflow:hidden;background:var(--s2);display:grid;place-items:center;font-size:14px;flex:none}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.who b{font-weight:500;font-size:14.5px;display:block}.who span{font-size:13px;color:var(--mut)}
+.q{font:var(--qw) clamp(1.05rem,1.3vw,1.2rem)/1.4 var(--fq)!important;color:var(--fg)!important}
+.cd.metric{background:var(--metric-bg);min-height:15rem;justify-content:space-between}
+
+/* ── раскрывашка ── */
+.acc{border-top:1px solid var(--line)}
+.ai{border-bottom:1px solid var(--line)}
+.ai>button{width:100%;display:grid;grid-template-columns:3rem minmax(0,1fr) auto;gap:1rem;align-items:center;padding:clamp(1rem,1.8vw,1.5rem) 0;text-align:left}
+.ai .an{font:12px 'IBM Plex Mono',monospace;color:var(--mut)}
+.ai .at{font:var(--acc-w) clamp(1.15rem,1.8vw,1.6rem)/1.15 var(--fh);letter-spacing:var(--hls);transition:opacity .25s}
+.ai .pm{width:36px;height:36px;border-radius:var(--r-btn);border:1px solid var(--line);position:relative;transition:background .25s,transform .4s}
+.ai .pm::before,.ai .pm::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ai .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.ai.on .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.ai .ab{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)}
+.ai.on .ab{grid-template-rows:1fr}
+.ai .ab>div{overflow:hidden}
+.ai .ab p{padding:0 0 clamp(1rem,1.8vw,1.5rem) 4rem;color:var(--fg2);line-height:1.55;max-width:46rem}
+
+@media (max-width:899px){
+  .intro,.grid2{grid-template-columns:1fr}
+  .states{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sh{flex-wrap:wrap}.sh p{margin-left:0;text-align:left;flex-basis:100%}
+  .ai>button{grid-template-columns:2.2rem minmax(0,1fr) auto}.ai .ab p{padding-left:3.2rem}
+}
+
+/* ═════════ 1 · TITAN ═════════ */
+.th-titan{--bg:#fdfefa;--s1:#f6f7f3;--s2:#ecece8;--fg:#12100e;--fg2:#595755;--mut:#878784;--line:#e2e2de;
+ --fh:Onest,sans-serif;--fb:Onest,sans-serif;--fq:Onest,sans-serif;--fnum:Onest,sans-serif;--hw:400;--hls:-.03em;--qw:400;--acc-w:400;
+ --r-btn:999px;--r-in:999px;--r-chip:999px;--r-card:32px;--r-ph:16px;--r-sw:50%;--r-cb:7px;--r-av:50%;
+ --h-btn:52px;--px-btn:24px;--btn-f:Onest,sans-serif;--btn-w:400;--btn-fs:16px;--btn-ls:0;--btn-tt:none;
+ --b1-bg:#1d1b19;--b1-fg:#f6f7f3;--b1-hv:#403e3c;--b2-bg:transparent;--b2-fg:#12100e;--b2-bd:#d0d0cc;--b2-hv:#f0f0ec;
+ --h-in:52px;--px-in:22px;--in-bg:#fff;--in-bd:#e2e2de;--in-hv:#c4c4bf;--in-ring:0 0 0 4px rgba(29,27,25,.06);--err:#8a3b2e;--focus:#d0d0cc;
+ --h-chip:42px;--chip-bg:#fff;--chip-on:#1d1b19;--chip-onfg:#f6f7f3;--chip-font:400 14px Onest;--chip-tt:none;--chip-ls:0;
+ --ic-box:48px;--ic-s:22px;--ic-r:50%;--ic-bg:transparent;--ic-fg:#12100e;--ic-sw:1.5;--ic-sh:inset 0 0 0 1px #e2e2de;
+ --card:#fff;--card-bd:transparent;--card-sh:0 1px 2px rgba(18,16,14,.04);--p-card:clamp(1.4rem,2vw,2rem);--metric-bg:#1d1b19;
+ --menu-bg:rgba(29,27,25,.94);--menu-fg:#fdfefa}
+.th-titan .cd.metric{color:#fdfefa}.th-titan .cd.metric p{color:rgba(253,254,250,.7)}
+.th-titan .menu{backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}
+.th-titan .burger .ln2 i{width:22px;height:2.6px}.th-titan .burger .ln2 i:last-child{width:14px}
+.th-titan .frame.open .burger .ln2 i:last-child{width:22px}
+.th-titan .logo{font-size:22px;font-weight:500}
+.th-titan .links{margin-left:auto}
+
+/* ═════════ 2 · ATLAS ═════════ */
+.th-atlas{--bg:#000;--s1:#141414;--s2:#1e1e1e;--fg:#f8f8f8;--fg2:#a6a6a6;--mut:#808080;--line:#272727;
+ --fh:Onest,sans-serif;--fb:Onest,sans-serif;--fq:Onest,sans-serif;--fnum:Onest,sans-serif;--hw:500;--hls:-.04em;--qw:300;--acc-w:300;
+ --r-btn:999px;--r-in:18px;--r-chip:999px;--r-card:24px;--r-ph:24px;--r-sw:16px;--r-cb:6px;--r-av:12px;
+ --h-btn:48px;--px-btn:22px;--btn-f:Onest,sans-serif;--btn-w:700;--btn-fs:15px;--btn-ls:-.01em;--btn-tt:none;
+ --b1-bg:linear-gradient(#efe9e1,#968c7c);--b1-fg:#0f0f0f;--b1-bd:rgba(255,255,255,.32);--b1-hv:linear-gradient(#fff,#a89d8b);
+ --b2-bg:#1e1e1e;--b2-fg:#f8f8f8;--b2-bd:#1e1e1e;--b2-hv:#272727;
+ --h-in:56px;--px-in:20px;--in-bg:#141414;--in-bd:#272727;--in-hv:#3a3a3a;--in-ring:0 0 0 4px rgba(255,255,255,.06);--err:#d98b7a;--focus:#00afff;
+ --h-chip:42px;--chip-bg:#1e1e1e;--chip-on:#e9e4dc;--chip-onfg:#0f0f0f;--chip-font:400 14px Onest;--chip-tt:none;--chip-ls:0;
+ --ic-box:52px;--ic-s:24px;--ic-r:14px;--ic-bg:#1e1e1e;--ic-fg:#e9e4dc;--ic-sw:2.1;--ic-sh:none;
+ --card:#141414;--card-bd:#1e1e1e;--card-sh:none;--p-card:clamp(1.4rem,2vw,1.9rem);--metric-bg:#141414;
+ --menu-bg:#000;--menu-fg:#f8f8f8}
+.th-atlas .chip{border-color:transparent}
+.th-atlas .intro h1,.th-atlas .hero h3,.th-atlas .type .t1,.th-atlas .big,.th-atlas .tile-h{background:linear-gradient(180deg,#fff 20%,#9c9c9c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.th-atlas .b2{height:64px;border-radius:18px;font-weight:400;font-size:17px;padding:0 10px 0 24px;gap:16px}
+.th-atlas .b2 .ci{width:40px;height:40px;border-radius:50%;background:#272727;display:grid;place-items:center}
+.th-atlas .nav{justify-content:center}
+.th-atlas .logo,.th-atlas .links,.th-atlas .nav>.btn{display:none}
+.th-atlas .burger{width:64px;height:64px;justify-content:center;padding:0;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(50px);-webkit-backdrop-filter:blur(50px);box-shadow:0 4px 64px rgba(0,0,0,.16)}
+.th-atlas .burger:hover{background:rgba(255,255,255,.14)}
+.th-atlas .burger .ln2,.th-atlas .burger .lab{display:none}
+.th-atlas .burger .mk{display:block;font:500 17px/1 Onest;letter-spacing:-.03em;background:linear-gradient(#fff,#9c9c9c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.th-atlas .frame.open .burger .mk{font-size:22px;font-weight:300}
+.th-atlas .hero{text-align:center;grid-template-columns:1fr;justify-items:center}
+.th-atlas .hero .acts{justify-content:center}
+.th-atlas .hero p{margin-left:auto;margin-right:auto}
+.th-atlas .hero .ph{aspect-ratio:21/9;width:100%;order:-1}
+.th-atlas .menu li a{font-weight:300;border-top:1px solid #272727;padding:1rem 0;justify-content:space-between;flex-direction:row-reverse}
+.th-atlas .ai .at{font-weight:300}
+.th-atlas .ai .pm{border-color:transparent}
+.th-atlas .tag{background:#1e1e1e;border-color:transparent}
+
+/* ═════════ 3 · DEEPJUDGE ═════════ */
+.th-deepjudge{--bg:#ede9e5;--s1:#e6e0db;--s2:#dcd5cf;--fg:#1a1a1a;--fg2:#4a4846;--mut:#8a8682;--line:#d2ccc6;
+ --fh:Literata,serif;--fb:Onest,sans-serif;--fq:Onest,sans-serif;--fnum:Literata,serif;--hw:400;--hls:-.04em;--qw:400;--acc-w:400;
+ --r-btn:4px;--r-in:8px;--r-chip:4px;--r-card:8px;--r-ph:8px;--r-sw:4px;--r-cb:3px;--r-av:4px;
+ --h-btn:46px;--px-btn:20px;--btn-f:'IBM Plex Mono',monospace;--btn-w:400;--btn-fs:12.5px;--btn-ls:-.01em;--btn-tt:uppercase;
+ --b1-bg:#1a1a1a;--b1-fg:#fff;--b1-hv:#000;--b2-bg:#fff;--b2-fg:#1a1a1a;--b2-bd:#fff;--b2-hv:#f6f3f0;
+ --h-in:50px;--px-in:16px;--in-bg:#f2f0ed;--in-bd:#dcdad7;--in-hv:#bdb8b2;--in-ring:0 0 0 3px #cbc1f1;--err:#9b3f2c;--focus:#7b6cc4;
+ --h-chip:36px;--chip-bg:transparent;--chip-on:#1a1a1a;--chip-onfg:#fff;--chip-font:400 12px 'IBM Plex Mono';--chip-tt:uppercase;--chip-ls:.02em;
+ --ic-box:46px;--ic-s:22px;--ic-r:4px;--ic-bg:#cbc1f1;--ic-fg:#1a1a1a;--ic-sw:1.4;--ic-sh:none;
+ --card:#e6e0db;--card-bd:transparent;--card-sh:none;--p-card:clamp(1.1rem,1.6vw,1.6rem);--metric-bg:#e6e0db;
+ --menu-bg:#242422;--menu-fg:#ede9e5}
+.th-deepjudge .ribbon{display:flex;justify-content:center;align-items:center;height:34px;background:#cbc1f1;font-size:12px}
+.th-deepjudge .ribbon u{text-underline-offset:3px}
+.th-deepjudge .nav{margin:14px auto 0;max-width:min(740px,calc(100% - 24px));background:#1a1a1a;color:#fff;border-radius:8px;padding:6px 6px 6px 14px;gap:22px}
+.th-deepjudge .logo{font:400 18px/1 Literata;color:#fff}
+.th-deepjudge .links{font:12px/1 Onest;gap:20px}
+.th-deepjudge .links a{color:#b9b6b2}.th-deepjudge .links a:hover,.th-deepjudge .links a.on{color:#fff}
+.th-deepjudge .nav .btn{--b1-bg:#fff;--b1-fg:#1a1a1a;--b1-hv:#e6e0db;--h-btn:34px;--px-btn:12px;--btn-fs:11.5px}
+.th-deepjudge .burger{color:#fff;height:34px}.th-deepjudge .burger .lab{font:11.5px 'IBM Plex Mono';text-transform:uppercase}
+.th-deepjudge .frame.open .nav{color:#fff}
+.th-deepjudge .menu li a{font-family:Literata}
+.th-deepjudge .menu li a small{font-size:11px}
+.th-deepjudge .tag,.th-deepjudge .no,.th-deepjudge .lbl{font:11.5px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.02em}
+.th-deepjudge .cd.quote{background:rgba(237,233,229,.95);border:1px solid #dcd5cf}
+.th-deepjudge .cd .chips .chip{border-color:#cfc8c1}
+.th-deepjudge .ai .pm{border-radius:50%}
+.th-deepjudge .sh h2{font-family:Literata}
+
+/* ═════════ 4 · ODYSSÉE ═════════ */
+.th-odyssee{--bg:#fffcf8;--s1:#f7f2ea;--s2:#efe8de;--fg:#1e305e;--fg2:#4b5a7c;--mut:#8b93aa;--line:rgba(30,48,94,.18);
+ --fh:Literata,serif;--fb:Onest,sans-serif;--fq:Literata,serif;--fnum:Literata,serif;--hw:300;--hls:-.02em;--qw:300;--acc-w:300;
+ --r-btn:0;--r-in:0;--r-chip:0;--r-card:0;--r-ph:0;--r-sw:0;--r-cb:0;--r-av:0;
+ --h-btn:44px;--px-btn:0;--btn-f:Onest,sans-serif;--btn-w:400;--btn-fs:12.5px;--btn-ls:.03em;--btn-tt:uppercase;
+ --b1-bg:transparent;--b1-fg:#1e305e;--b1-hv:transparent;--b2-bg:transparent;--b2-fg:#1e305e;--b2-bd:transparent;--b2-hv:transparent;
+ --h-in:48px;--px-in:0;--in-bg:transparent;--in-bd:#d2d3d9;--in-hv:#9aa1b8;--in-ring:none;--err:#8a3b2e;--focus:#1e305e;
+ --h-chip:32px;--chip-bg:transparent;--chip-on:transparent;--chip-onfg:#1e305e;--chip-font:400 12px Onest;--chip-tt:uppercase;--chip-ls:.03em;
+ --ic-box:36px;--ic-s:20px;--ic-r:0;--ic-bg:transparent;--ic-fg:#1e305e;--ic-sw:1;--ic-sh:none;
+ --card:transparent;--card-bd:transparent;--card-sh:none;--p-card:0px;--metric-bg:transparent;
+ --menu-bg:#fffcf8;--menu-fg:#1e305e}
+.th-odyssee .in{border-width:0 0 1px}
+.th-odyssee .in:focus,.th-odyssee .in.is-f{border-color:#1e305e}
+.th-odyssee textarea.in{padding-top:10px}
+.th-odyssee .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+/* действие — слово с точкой */
+.th-odyssee .b1,.th-odyssee .b2,.th-odyssee .nav .btn{position:relative;padding-left:16px;height:auto;min-height:32px}
+.th-odyssee .b1::before,.th-odyssee .b2::before,.th-odyssee .nav .btn::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:currentColor;transition:transform .3s}
+.th-odyssee .b1:hover::before,.th-odyssee .b1.is-h::before{transform:scale(1.6)}
+.th-odyssee .b1 svg{display:none}
+.th-odyssee .b2{opacity:.55}.th-odyssee .b2:hover,.th-odyssee .b2.is-h{opacity:1}
+.th-odyssee .b2::before{background:none;box-shadow:inset 0 0 0 1px currentColor}
+.th-odyssee .b2 .ci{display:none}
+.th-odyssee .bi{width:auto;height:auto;padding:6px;border:0;background:none}
+.th-odyssee .chip{border:0;padding:0 0 0 12px;position:relative;opacity:.5;margin-right:12px}
+.th-odyssee .chip::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:currentColor;transform:scale(0);transition:transform .3s}
+.th-odyssee .chip.on{opacity:1}.th-odyssee .chip.on::before{transform:none}
+.th-odyssee .chip:hover{opacity:1}
+.th-odyssee .cb i{border-color:#1e305e;border-radius:50%}
+.th-odyssee .cb i svg{display:none}
+.th-odyssee .cb input:checked+i{background:transparent;box-shadow:inset 0 0 0 5px #fffcf8;background:#1e305e}
+.th-odyssee .nav{position:sticky;top:0;height:56px;padding-top:0;padding-bottom:0;border-bottom:1px solid var(--line)}
+.th-odyssee .logo{font:300 22px/1 Literata;letter-spacing:-.01em}
+.th-odyssee .links{gap:clamp(1.5rem,4cqi,3.75rem);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.th-odyssee .links a{position:relative;padding-left:12px}
+.th-odyssee .links a::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:currentColor;transform:scale(0);transition:transform .3s}
+.th-odyssee .links a.on::before,.th-odyssee .links a:hover::before{transform:none}
+.th-odyssee .burger .lab{font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.th-odyssee .burger .ln2{width:18px;gap:5px}.th-odyssee .burger .ln2 i{height:1px}
+.th-odyssee .frame.open .burger .ln2 i:first-child{transform:translateY(3px) rotate(45deg)}
+.th-odyssee .frame.open .burger .ln2 i:last-child{transform:translateY(-3px) rotate(-45deg)}
+.th-odyssee .menu li a{font-weight:300;border-bottom:1px solid var(--line);padding:.8rem 0}
+.th-odyssee .menu li a small{font:300 15px Literata;opacity:.6;order:-1;min-width:3rem}
+.th-odyssee .cd{gap:.7rem}
+.th-odyssee .cd .ph{margin:0 0 .3rem;border-radius:0}
+.th-odyssee .cd .no{font:300 15px Literata;color:var(--fg)}
+.th-odyssee .cd h4{font-weight:300}
+.th-odyssee .cd .chips{display:none}
+.th-odyssee .tag{border:0;padding:0;height:auto;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.th-odyssee .res{border-top:1px solid var(--line)}
+.th-odyssee .cd.svc .ic{display:none}
+.th-odyssee .cd.quote{border-top:1px solid var(--line);padding-top:1.2rem}
+.th-odyssee .cd.metric{border-top:1px solid var(--line);padding-top:1.2rem;min-height:0;gap:2rem}
+.th-odyssee .icons figure{background:none;border-top:1px solid var(--line);border-radius:0}
+.th-odyssee .ai .an{font:300 15px Literata;color:var(--fg)}
+.th-odyssee .ai:not(.on) .at{opacity:.45}
+.th-odyssee .ai:hover .at{opacity:1}
+.th-odyssee .ai .pm{border:0;width:20px}
+.th-odyssee .panel{background:none;padding:0;border-top:1px solid var(--line);padding-top:1.5rem}
+.th-odyssee .type{background:none;padding:0}
+.th-odyssee .intro h1{font-weight:300}
+.th-odyssee .chrome{background:#f7f2ea}
+
+/* мини-превью на доске */
+.mini .h{font:var(--hw) 26px/1.05 var(--fh);letter-spacing:var(--hls)}
+.mini .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mini .in{--h-in:48px}
+.mini{background:var(--bg);color:var(--fg);font-family:var(--fb)}
+</style></head><body>
+
+<!-- иконки: один набор, рисунок меняется правилами стиля (толщина, подложка, радиус) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 13.5l2 2 3.5-4"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.4-3 7.9-7 9.8-4-1.9-7-5.4-7-9.8V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+ <symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 005 0zM19 7l-2.5 6a2.5 2.5 0 005 0z"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/><path d="M8 10h8M8 13h5"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.8 4.6-2.3 1.4a11 11 0 005.5 5.5l1.4-2.3 4.6 1.8v3a2.5 2.5 0 01-2.5 2.5A15.5 15.5 0 014 6a2.5 2.5 0 012.5-2.5z"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 4L3 11.2l7 2.8 2.8 7z"/><path d="M10 14l11-10"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+ <symbol id="i-rub" viewBox="0 0 24 24"><path d="M8.5 20V4.5h5a4 4 0 010 8h-7M6.5 16h8"/></symbol>
+ <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><path d="M15.5 5.3a3.2 3.2 0 010 6.4M18 14.3c1.9.8 3 2.9 3 5.7"/></symbol>
+ <symbol id="i-tm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 16.5v-9h3.2a2.5 2.5 0 010 5H9.5M12.6 12.5l2.6 4"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+</svg>
+
+<!-- ═════════ ДОСКА ═════════ -->
+<main class="hub" id="hub">
+ <h1>Сайт Полины: четыре стиля вживую</h1>
+ <p class="lead">Нажмите на стиль — откроется его страница: меню (кнопка «Меню» работает), кнопки во всех состояниях, рабочая форма, набор иконок, карточки услуги, кейса и отзыва, раскрывающийся список. Тексты и фото — с сайта Полины.</p>
+ <div class="tiles" id="tiles"></div>
+</main>
+
+<!-- ═════════ СТРАНИЦА СТИЛЯ ═════════ -->
+<nav class="bar" id="bar" hidden></nav>
+<div class="kit" id="kit" hidden>
+ <div class="kw">
+
+  <section class="intro">
+   <div><span class="n" id="k-n"></span><h1 id="k-h"></h1><p class="d" id="k-d"></p></div>
+   <div class="spec"><div class="sw" id="k-sw"></div><div class="tok" id="k-tok"></div></div>
+  </section>
+
+  <section class="sec">
+   <div class="sh"><span class="k">01</span><h2>Шрифты</h2></div>
+   <div class="type"><span class="t4">Заголовок H1</span><div class="t1">Юрист для онлайн-бизнеса</div><span class="t4">Заголовок H2</span><div class="t2">Решения, которые закрывают ключевые юридические риски</div><span class="t4">Основной текст</span><p class="t3">Помогаю онлайн-школам, сервисам и блогерам работать по закону: оферта, договоры, согласия, товарный знак.</p></div>
+  </section>
+
+  <section class="sec">
+   <div class="sh"><span class="k">02</span><h2>Меню и первый экран</h2><p>Нажмите «Меню». Сузьте окно — ссылки спрячутся в меню, как на телефоне.</p></div>
+   <div class="frame" id="frame">
+    <div class="chrome"><i></i><i></i><i></i><span>polinashumilova.ru</span></div>
+    <div class="ribbon">Бесплатный чек-лист «5 юридических ошибок онлайн-бизнеса» —&nbsp;<u>забрать</u></div>
+    <header class="nav">
+     <a class="logo" href="#" onclick="return false">Полина Шумилова</a>
+     <nav class="links"><a class="on" href="#" onclick="return false">Услуги</a><a href="#" onclick="return false">Кейсы</a><a href="#" onclick="return false">Отзывы</a><a href="#" onclick="return false">Контакты</a></nav>
+     <a class="btn b1 sm" href="#k-form">Разбор ситуации</a>
+     <button class="burger" type="button" aria-expanded="false" aria-label="Меню"><span class="ln2"><i></i><i></i></span><span class="lab">Меню</span><b class="mk">ПШ</b></button>
+    </header>
+    <div class="menu" aria-hidden="true">
+     <ol><li style="--i:0"><a href="#" onclick="return false"><small>01</small>Услуги</a></li><li style="--i:1"><a href="#" onclick="return false"><small>02</small>Кейсы</a></li><li style="--i:2"><a href="#" onclick="return false"><small>03</small>Отзывы</a></li><li style="--i:3"><a href="#" onclick="return false"><small>04</small>Контакты</a></li></ol>
+     <div class="mf"><span>Telegram</span><span>WhatsApp</span><span>+7 (000) 000-00-00</span></div>
+    </div>
+    <div class="hero">
+     <div><h3>Юрист для онлайн-бизнеса</h3><p>Защищаю онлайн-школы, сервисы и блогеров от штрафов, претензий и споров до того, как они случились.</p>
+      <div class="acts"><a class="btn b1" href="#k-form">Получить разбор<svg><use href="#i-arrow"/></svg></a><a class="btn b2" href="#k-cards">Смотреть кейсы<span class="ci" hidden></span></a></div></div>
+     <div class="ph"><img src="фото/hero-x-1200.jpg" alt="Полина Шумилова"></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec">
+   <div class="sh"><span class="k">03</span><h2>Кнопки</h2><p>Верхний ряд живой — наведите и нажмите. Ниже состояния рядом.</p></div>
+   <div class="panel">
+    <div class="row" id="k-btns">
+     <button class="btn b1" type="button">Получить разбор<svg><use href="#i-arrow"/></svg></button>
+     <button class="btn b2" type="button">Смотреть кейсы<span class="ci"><svg><use href="#i-arrow"/></svg></span></button>
+     <a class="btn b3" href="#" onclick="return false">Все услуги</a>
+     <button class="btn bi" type="button" aria-label="Дальше"><svg><use href="#i-arrow"/></svg></button>
+     <button class="btn b1 sm" type="button">Маленькая</button>
+    </div>
+   </div>
+   <div class="states" style="margin-top:1rem">
+    <div><span class="cap">Обычная</span><button class="btn b1" type="button" tabindex="-1">Получить разбор</button></div>
+    <div><span class="cap">Наведение</span><button class="btn b1 is-h" type="button" tabindex="-1">Получить разбор</button></div>
+    <div><span class="cap">Нажата</span><button class="btn b1 is-h is-a" type="button" tabindex="-1">Получить разбор</button></div>
+    <div><span class="cap">Неактивна</span><button class="btn b1" type="button" disabled>Получить разбор</button></div>
+    <div><span class="cap">Вторая · обычная</span><button class="btn b2" type="button" tabindex="-1">Смотреть кейсы</button></div>
+    <div><span class="cap">Вторая · наведение</span><button class="btn b2 is-h" type="button" tabindex="-1">Смотреть кейсы</button></div>
+    <div><span class="cap">Ссылка · обычная</span><a class="btn b3" href="#" onclick="return false" tabindex="-1">Все услуги</a></div>
+    <div><span class="cap">Ссылка · наведение</span><a class="btn b3 is-h" href="#" onclick="return false" tabindex="-1">Все услуги</a></div>
+   </div>
+  </section>
+
+  <section class="sec" id="k-form">
+   <div class="sh"><span class="k">04</span><h2>Форма</h2><p>Заполните или отправьте пустой — увидите ошибки. Номер форматируется сам.</p></div>
+   <div class="grid2">
+    <div class="panel" id="fbox">
+     <form class="form form-in" id="form" novalidate>
+      <h3>Разберём вашу ситуацию</h3>
+      <label class="fld"><span class="lbl">Имя</span><input class="in" name="n" placeholder="Как к вам обращаться" autocomplete="off"><span class="msg">Напишите, как к вам обращаться</span></label>
+      <label class="fld"><span class="lbl">Телефон</span><input class="in" name="p" inputmode="tel" placeholder="+7 (000) 000-00-00" autocomplete="off"><span class="msg">Проверьте номер: нужно 11 цифр</span></label>
+      <div class="fld"><span class="lbl">Где удобнее связаться</span><div class="chips"><button type="button" class="chip on">Telegram</button><button type="button" class="chip">WhatsApp</button><button type="button" class="chip">MAX</button><button type="button" class="chip">Звонок</button></div></div>
+      <label class="fld"><span class="lbl">Коротко о ситуации</span><textarea class="in" placeholder="Например: запускаем курс, нужна оферта"></textarea></label>
+      <label class="cb" id="cbx"><input type="checkbox"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><span>Согласна на&nbsp;обработку персональных данных и&nbsp;с&nbsp;<u>политикой конфиденциальности</u></span></label>
+      <div><button class="btn b1" type="submit">Получить разбор ситуации<svg><use href="#i-arrow"/></svg></button></div>
+     </form>
+     <div class="ok"><span class="ic"><svg><use href="#i-check"/></svg></span><h3 style="font:var(--hw) clamp(1.5rem,2.4vw,2.2rem)/1.08 var(--fh);letter-spacing:var(--hls)">Заявка отправлена</h3><p style="color:var(--fg2);line-height:1.5">Полина напишет в&nbsp;течение рабочего дня в&nbsp;выбранный мессенджер.</p><div><button class="btn b2" type="button" id="again">Отправить ещё раз</button></div></div>
+    </div>
+    <div class="fstates">
+     <div><span class="cap">Поле · пустое</span><input class="in" placeholder="+7 (000) 000-00-00" tabindex="-1" readonly></div>
+     <div><span class="cap">Поле · в фокусе</span><input class="in is-f" placeholder="+7 (000) 000-00-00" tabindex="-1" readonly></div>
+     <div><span class="cap">Поле · заполнено</span><input class="in" value="+7 (912) 345-67-89" tabindex="-1" readonly></div>
+     <div><span class="cap">Поле · ошибка</span><input class="in is-e" value="+7 (912) 34" tabindex="-1" readonly><span class="msg show" style="margin-top:.45rem">Проверьте номер: нужно 11 цифр</span></div>
+     <div><span class="cap">Выбор · один из</span><div class="chips"><span class="chip on">Telegram</span><span class="chip">WhatsApp</span><span class="chip">Звонок</span></div></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec">
+   <div class="sh"><span class="k">05</span><h2>Иконки</h2><p id="k-icn"></p></div>
+   <div class="icons" id="icons"></div>
+  </section>
+
+  <section class="sec" id="k-cards">
+   <div class="sh"><span class="k">06</span><h2>Карточки</h2><p>Услуга, кейс, отзыв, цифра — в правилах стиля</p></div>
+   <div class="cards">
+    <article class="cd svc"><div class="top"><span class="ic"><svg><use href="#i-doc"/></svg></span><span class="no">01 / 08</span></div><h4>Юридическая упаковка онлайн-бизнеса</h4><p>Чтобы возвраты, претензии и споры не превращались в потерю выручки.</p><div class="chips"><span class="chip">оферта</span><span class="chip">договоры</span><span class="chip">согласия</span></div><a class="btn b3" href="#" onclick="return false">Подробнее</a></article>
+    <article class="cd case"><div class="ph"><img src="фото/case-anya.webp" alt="Аня Мартин с авторской игрушкой"></div><span class="tag">Кейс №3</span><h4>Взыскала компенсацию за плагиат дизайна игрушек ручной работы</h4><div class="res"><span>Нарушитель выплатил компенсацию и убрал копии</span></div></article>
+    <article class="cd quote"><span class="tag">Блогер · 45,2 тыс.</span><p class="q">«Мне выставили претензию на 30 миллионов за правду о составе продукта. Полина подготовила ответ, и в суд никто не пошёл.»</p><div class="who"><span class="av">ИТ</span><div><b>Илья Туров</b><span>научпоп о косметике</span></div></div></article>
+    <article class="cd metric"><span class="no">Претензия</span><div><div class="big">30 млн ₽</div><p style="margin-top:.6rem">Полный отказ, в суд не пошли</p></div></article>
+   </div>
+  </section>
+
+  <section class="sec">
+   <div class="sh"><span class="k">07</span><h2>Раскрывающийся список</h2><p>Для услуг и вопросов на телефоне</p></div>
+   <div class="acc" id="acc">
+    <div class="ai on"><button type="button" aria-expanded="true"><span class="an">01</span><span class="at">Регистрация товарного знака</span><span class="pm"></span></button><div class="ab"><div><p>Проверка товарного знака, подбор классов, подача заявки и сопровождение регистрации — чтобы бренд, название курса и продукт не копировали конкуренты.</p></div></div></div>
+    <div class="ai"><button type="button" aria-expanded="false"><span class="an">02</span><span class="at">Сопровождение рекламной кампании</span><span class="pm"></span></button><div class="ab"><div><p>Проверка рекламных текстов и креативов, маркировка, аудит обещаний результата — чтобы реклама приносила клиентов, а не штрафы.</p></div></div></div>
+    <div class="ai"><button type="button" aria-expanded="false"><span class="an">03</span><span class="at">Постоянный юрист для онлайн-бизнеса</span><span class="pm"></span></button><div class="ab"><div><p>Регулярные консультации, разбор претензий и спорных ситуаций, ответы по рекламе и возвратам — без пауз в работе.</p></div></div></div>
+   </div>
+  </section>
+
+ </div>
+</div>
+
+<script>
+const S={
+ titan:{n:'1 · Titan — управление капиталом · фаворит',t:'Titan',h:'Тихий институт с живыми людьми',d:'Слоновая бумага и тёплый почти-чёрный. Всё действие — гладкие пилюли, фото в мягкой рамке, карточки с крупным скруглением. Ближе всего к нынешнему сайту, но собрано в строгую систему.',
+  sw:[['#fdfefa','бумага'],['#f6f7f3','фон 2'],['#e2e2de','линия'],['#878784','подпись'],['#1d1b19','кнопка'],['#12100e','текст']],
+  tok:[['Радиусы','пилюля · фото 16 · карточки 32'],['Отступы','8 · 16 · 24 · 32 · 48 · 80 · 120'],['Шрифт','Onest 400, без капса'],['Высота','кнопки и поля 52']],
+  icn:'Тонкая линия 1,5 в круге с волосяной обводкой. Монохром, без цветных подложек.'},
+ atlas:{n:'2 · Atlas Card — закрытая карта',t:'Atlas',h:'Чёрная сцена, серебро',d:'Чёрный фон, кинематографичные фото, тёплая металлическая пилюля, заголовки как серебро. Меню — одна плавающая стеклянная плитка по центру. Самый смелый: сайт станет ночным.',
+  sw:[['#000000','сцена'],['#141414','панель'],['#1e1e1e','кнопка 2'],['#272727','линия'],['#808080','подпись'],['#f8f8f8','текст']],
+  tok:[['Радиусы','пилюля · поля 18 · карточки 24'],['Отступы','8 · 16 · 24 · 32 · 60 · 104 · 176'],['Шрифт','Onest 500/700, серебряный градиент'],['Высота','кнопка 48, вторая 64']],
+  icn:'Плотные силуэты 2,1 на тёмной скруглённой плитке. Плюс и минус — тонкой линией.'},
+ deepjudge:{n:'3 · DeepJudge — сервис для юрфирм',t:'DeepJudge',h:'Библиотека: засечки и бумага',d:'Тёплая бумага, антиква в заголовках и цифрах, подписи моноширинным капсом как в картотеке. Кнопки почти квадратные, меню — тёмная плавающая плашка. Звучит «юридически».',
+  sw:[['#ede9e5','бумага'],['#e6e0db','карточка'],['#dcdad7','линия'],['#cbc1f1','лаванда'],['#242422','уголь'],['#1a1a1a','текст']],
+  tok:[['Радиусы','кнопки 4 · поля и карточки 8'],['Отступы','8 · 16 · 24 · 32 · 64 · 80 · 160'],['Шрифт','Literata + Onest + Plex Mono'],['Высота','кнопка 46, поле 50']],
+  icn:'Тонкая линия на лавандовом квадрате 46 — только для блока гарантий и услуг, стрелки без подложки.'},
+ odyssee:{n:'4 · Odyssée — клиника эстетики',t:'Odyssée',h:'Журнальный разворот',d:'Без радиусов и без кнопок-плашек: действие — слово с точкой, поля — одна линия. Тонкая антиква, синие чернила по слоновой бумаге, номера (01) вместо иконок. Самый тихий люкс.',
+  sw:[['#fffcf8','бумага'],['#f7f2ea','фон 2'],['#d2d3d9','линия'],['#8b93aa','подпись'],['#28292a','эбен'],['#1e305e','чернила']],
+  tok:[['Радиусы','0 везде'],['Отступы','сетка 12 кол. · гаттер 10 · 120 между блоками'],['Шрифт','Literata 300 + Onest капсом 12'],['Действие','слово капсом с точкой']],
+  icn:'В этой системе иконок почти нет: вместо них точки, номера и тонкие линии. Если иконка нужна — волосяная линия 1, без подложки.'}
+};
+const ICONS=[['i-doc','Документ'],['i-shield','Защита'],['i-scales','Суд'],['i-chat','Консультация'],['i-phone','Звонок'],['i-send','Telegram'],['i-cal','Запись'],['i-rub','Стоимость'],['i-team','Команда'],['i-tm','Товарный знак'],['i-arrow','Перейти'],['i-check','Готово']];
+const kit=document.getElementById('kit'),hub=document.getElementById('hub'),bar=document.getElementById('bar');
+
+// доска
+document.getElementById('tiles').innerHTML =
+ `<a class="tile now" href="https://elianoramullagalieva.github.io/polina-bot-case/site/v5/" target="_blank" rel="noopener"><img class="pv" src="превью/сейчас.webp" alt=""><div class="tm"><span class="n">0 · как сейчас</span><h2>Текущая v5</h2><p>Живой сайт для сравнения: открывается в новой вкладке.</p></div><span class="go">Открыть сайт<i>↗</i></span></a>` +
+ Object.entries(S).map(([k,v])=>`<a class="tile" href="#${k}"><img class="pv" src="превью/${k==='atlas'?'atlas_card':k}.jpg" alt=""><div class="tm"><span class="n">${v.n}</span><h2>${v.h}</h2><p>${v.d}</p></div>
+  <div class="mini th-${k}"><div class="h tile-h">Разберём вашу ситуацию</div><input class="in" placeholder="+7 (000) 000-00-00" tabindex="-1" readonly><div class="r"><span class="btn b1 sm">Получить разбор</span>${[0,3,9].map(i=>`<span class="ic"><svg><use href="#${ICONS[i][0]}"/></svg></span>`).join('')}</div></div>
+  <span class="go">Открыть стиль ${v.t}<i>→</i></span></a>`).join('');
+
+bar.innerHTML=`<a class="back" href="#">← Все стили</a>`+Object.entries(S).map(([k,v])=>`<a href="#${k}" data-k="${k}">${v.t}</a>`).join('');
+document.getElementById('icons').innerHTML=ICONS.map(([id,t])=>`<figure><span class="ic"><svg><use href="#${id}"/></svg></span><figcaption>${t}</figcaption></figure>`).join('');
+
+function route(){
+ const k=location.hash.slice(1); const v=S[k];
+ hub.hidden=!!v; kit.hidden=!v; bar.hidden=!v;
+ if(!v){document.title='Полина · стили сайта: живой кит';return}
+ kit.className='kit th-'+k; document.title='Стиль '+v.t+' · Полина';
+ bar.querySelectorAll('[data-k]').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
+ document.getElementById('k-n').textContent=v.n;
+ document.getElementById('k-h').textContent=v.h;
+ document.getElementById('k-d').textContent=v.d;
+ document.getElementById('k-icn').textContent=v.icn;
+ document.getElementById('k-sw').innerHTML=v.sw.map(([c,t])=>`<span><i style="background:${c}"></i>${t}<br>${c}</span>`).join('');
+ document.getElementById('k-tok').innerHTML=v.tok.map(([a,b])=>`<b>${a}</b><span>${b}</span>`).join('');
+ frame.classList.remove('open');
+ window.scrollTo(0,0);
+}
+const frame=document.getElementById('frame');
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{ if(e.target.closest('a[href^="#k-"]')){e.preventDefault();document.querySelector(e.target.closest('a').getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'})} });
+
+// меню
+const bg=frame.querySelector('.burger');
+bg.onclick=()=>{const o=frame.classList.toggle('open');bg.setAttribute('aria-expanded',o);frame.querySelector('.menu').setAttribute('aria-hidden',!o)};
+
+// выбор
+document.querySelectorAll('#form .chips').forEach(c=>c.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;c.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))});
+
+// телефон
+const ph=document.querySelector('#form [name=p]');
+ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(d[0]==='8')d='7'+d.slice(1);if(d&&d[0]!=='7')d='7'+d;d=d.slice(0,11);
+ let s=d?'+7':'';if(d.length>1)s+=' ('+d.slice(1,4);if(d.length>=4)s+=')';if(d.length>4)s+=' '+d.slice(4,7);if(d.length>7)s+='-'+d.slice(7,9);if(d.length>9)s+='-'+d.slice(9,11);ph.value=s;ph.closest('.fld').classList.remove('err')});
+const form=document.getElementById('form'),fbox=document.getElementById('fbox'),cbx=document.getElementById('cbx');
+form.querySelector('[name=n]').addEventListener('input',e=>e.target.closest('.fld').classList.remove('err'));
+cbx.querySelector('input').onchange=()=>cbx.classList.remove('err');
+form.onsubmit=e=>{e.preventDefault();
+ const n=form.querySelector('[name=n]'),okN=n.value.trim().length>1,okP=ph.value.replace(/\D/g,'').length===11,okC=cbx.querySelector('input').checked;
+ n.closest('.fld').classList.toggle('err',!okN);ph.closest('.fld').classList.toggle('err',!okP);cbx.classList.toggle('err',!okC);
+ if(okN&&okP&&okC)fbox.classList.add('sent');};
+document.getElementById('again').onclick=()=>{form.reset();fbox.classList.remove('sent');form.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('on',i===0))};
+
+// раскрывашка
+document.querySelectorAll('#acc .ai>button').forEach(b=>b.onclick=()=>{const it=b.parentElement,o=!it.classList.contains('on');it.classList.toggle('on',o);b.setAttribute('aria-expanded',o)});
+
+// вторая кнопка Atlas — с кружком-стрелкой
+document.querySelectorAll('.b2 .ci[hidden]').forEach(c=>{c.hidden=false;c.innerHTML='<svg><use href="#i-arrow"/></svg>'});
+route();
+</script>
+</body></html>
