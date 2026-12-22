@@ -899,6 +899,9 @@ body.in-hero .pill-bot,body.ck-on .pill-bot{opacity:0!important;pointer-events:n
 .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);padding-top:var(--s3);border-top:1px solid var(--line);font-size:.8125rem;color:var(--mute)}
 .ft-bot a{color:var(--mute)}
 
+/* v6.1: cookie на мобилке в столбик, не больше 2 тостов */
+@media(max-width:600px){.cookie .row{grid-template-columns:1fr}.cookie .row .btn{width:100%;min-width:0;justify-content:center}}
+.toasts>.toast:nth-child(n+3){display:none}
 </style>
 </head>
 <body>
@@ -1322,7 +1325,7 @@ function showPlan(){
   const f=$('#lead'), ph=f.querySelector('.in');maskPhone(ph);
   f.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b))});
   f.querySelector('.chk').onclick=()=>f.querySelector('.chk').classList.toggle('on');
-  f.onsubmit=async e=>{e.preventDefault();if(!f.querySelector('.chk').classList.contains('on')){toast('Нужно согласие','Отметьте согласие на&nbsp;обработку данных','!');return}if(!phoneOk(ph.value)){ph.classList.add('err');toast('Проверьте номер','Не&nbsp;хватает цифр&nbsp;— нужно 11','!');return}ph.classList.remove('err');
+  f.onsubmit=async e=>{e.preventDefault();if(!f.querySelector('.chk').classList.contains('on')){toast('Нужно согласие','Отметьте согласие на&nbsp;обработку&nbsp;данных','!');return}if(!phoneOk(ph.value)){ph.classList.add('err');toast('Проверьте номер','Не&nbsp;хватает цифр&nbsp;— нужно 11','!');return}ph.classList.remove('err');
     const ok=await sendLead({phone:ph.value,via:f.querySelector('.seg .on').textContent,topic:'Квиз: '+tag.map(strip).join(', '),where:'квиз «заграница»',msg:label});
     if(ok){toast('План отправлен','Полина напишет в&nbsp;течение дня');f.classList.remove('open')}else toast('Не&nbsp;получилось отправить','Напишите мне в&nbsp;Telegram','!')};
   if(!STATIC)p.scrollIntoView({behavior:'smooth',block:'start'});
@@ -1382,7 +1385,7 @@ $$('[data-ck]').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
 const mf=$('#mainf'),mb=mf.querySelector('button[type=submit]'),mi=mf.querySelector('input'),mh=mf.querySelector('.hint');
 maskPhone(mi); mi.addEventListener('input',()=>{mi.classList.remove('er');mh.style.display='none'});
 mb.onclick=async()=>{if(!phoneOk(mi.value)){mi.classList.add('er');mh.style.display='block';toast('Проверьте номер','Не&nbsp;хватает цифр&nbsp;— нужно 11','!');return}
-  if(!$('#mainf [data-ck]').classList.contains('on')){toast('Нужно согласие','Отметьте согласие на&nbsp;обработку данных','!');return}
+  if(!$('#mainf [data-ck]').classList.contains('on')){toast('Нужно согласие','Отметьте согласие на&nbsp;обработку&nbsp;данных','!');return}
   mb.classList.add('load');mb.firstChild.textContent='Отправляем';
   const okL=await sendLead({phone:mi.value,via:mf.querySelector('.seg .on').textContent,where:'форма внизу'});
   if(!okL){mb.classList.remove('load');mb.firstChild.textContent='Получить разбор';toast('Не&nbsp;получилось отправить','Позвоните +7&nbsp;(902)&nbsp;974-85-35 или напишите в&nbsp;Telegram','!');return}
